@@ -1,5 +1,17 @@
 import java.util.ArrayList;
 
+/**
+ * User.java
+ * <p>
+ * A User class extending UserInterface.java that contains all the information that defines a user, along with the
+ * ability for a user to send and delete messages
+ * <p>
+ * Purdue University - CS180 - Fall 2024
+ *
+ * @author Sabine Kanz
+ * @version 10/30/2024
+ */
+
 public class User implements UserInterface {
     private ArrayList<User> friends; // an arraylist of friended Users
     private ArrayList<User> blocked; // an arraylist of blocked Users
@@ -53,10 +65,26 @@ public class User implements UserInterface {
         this.password = password;
     }
 
+    public boolean getVerified() {
+        return verified;
+    }
+
+    public void setVerified(boolean verified) {
+        this.verified = verified;
+    }
+
+    public boolean getMessageRestriction() {
+        return messageRestriction;
+    }
+
+    public void setMessageRestriction(boolean messageRestriction) {
+        this.messageRestriction = messageRestriction;
+    }
+
     public boolean addFriend(User f, boolean repeat) {
         if (!friends.contains(f) && !repeat) {
             friends.add(f);
-            f.add(this, true); // ASK: will this work?
+            f.addFriend(this, true); // ASK: will this work?
             return true;
         } else if (!friends.contains(f) && repeat) {
             friends.add(f); // stops from adding repeat friends, prevents constant loop
@@ -79,10 +107,8 @@ public class User implements UserInterface {
     }
 
     public boolean addBlockedUser(User u) {
-        if(friends.contains(u)) {
-            friends.remove(u);
-        }
-        if(!blocked.contains(u)){
+        friends.remove(u);
+        if (!blocked.contains(u)) {
             blocked.add(u);
             return true;
         } else {
@@ -95,7 +121,12 @@ public class User implements UserInterface {
     }
 
     public boolean sendMessage(String message, User toUser) {
-        //help
+        //TODO: FINISH THIS!
+        // check first if filename is alr created. If not, create one. Then
+    }
+
+    public boolean deleteMessage(String message, User toUser) {
+        //TODO: FINISH THIS!
     }
 
     public ArrayList<User> getPeopleDMing() {
@@ -106,17 +137,34 @@ public class User implements UserInterface {
         return DMFileNames;
     }
 
-    public void addPeopleDMing(User u, String filename) {
-        if(!peopleDMing.contains(u)){
+    public void addPeopleDMing(User u, String filename, boolean repeat) {
+        if (!peopleDMing.contains(u) && !repeat) {
+            peopleDMing.add(u);
+            DMFileNames.add(filename);
+            u.addPeopleDMing(this, filename, true);
+        } else if (!peopleDMing.contains(u)) {
             peopleDMing.add(u);
             DMFileNames.add(filename);
         }
     }
 
-    public
+    //overloading
+    public void addPeopleDMing(User u, String filename) {
+        if (!peopleDMing.contains(u)) {
+            peopleDMing.add(u);
+            DMFileNames.add(filename);
+            u.addPeopleDMing(this, filename, true);
+        }
+    }
 
-    // 2 users are equal if everything is equal?
+    // 2 users are equal username, pass, verified, & messageRestriction are equal. Doesn't check any arrayLists
     public boolean equals(User u) {
-        return this.username.equals(this.password) &&
+        return this.username.equals(u.getUsername()) && this.password.equals(u.getPassword()) &&
+                this.verified == u.getVerified() && this.messageRestriction == u.getMessageRestriction();
+    }
+
+    public String toString() { //TODO: What else should I add to display?
+        return "User: " + this.username + ", " + this.password + ", verified = " + this.verified +
+                ", messageRestriction = " + this.messageRestriction;
     }
 }

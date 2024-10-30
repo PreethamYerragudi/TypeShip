@@ -27,9 +27,9 @@ public interface UserInterface {
 
     public boolean removeFriend(User f);
 
-    public ArrayList<Users> getFriendsList();
+    public ArrayList<User> getFriends();
 
-    public ArrayList<Users> getBlockedList();
+    public ArrayList<User> getBlocked();
 
     public boolean addBlockedUser(User u);
 
@@ -39,11 +39,11 @@ public interface UserInterface {
 
     public boolean deleteMessage(String message, User toUser);
 
-    public ArrayList getPeopleDMing();
+    public ArrayList<User> getPeopleDMing();
 
-    public ArrayList getDMFileNames();
+    public ArrayList<String> getDMFileNames();
 
-    public void addPeople DMing(User u);
+    public void addPeopleDMing(User u, String filename, boolean repeat);
 
     public boolean getVerified();
 
@@ -51,7 +51,7 @@ public interface UserInterface {
 
     public boolean getMessageRestriction();
 
-    public void setMessageRestriction(String message);
+    public void setMessageRestriction(boolean messageRestriction);
 
     public boolean equals(User u);
 }
