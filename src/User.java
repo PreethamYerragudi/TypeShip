@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.io.*;
 
 /**
  * User.java
@@ -9,14 +10,14 @@ import java.util.ArrayList;
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
- * @version 10/30/2024
+ * @version 10/31/2024
  */
 
 public class User implements UserInterface {
     private ArrayList<User> friends; // an arraylist of friended Users
     private ArrayList<User> blocked; // an arraylist of blocked Users
     private ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
-    private ArrayList<String> DMFileNames; // a parallel arraylist of file names that correspond with Users the
+    private ArrayList<File> DMFiles; // a parallel arraylist of file names that correspond with Users the
     // the current User has previously DM'd
     private String username; // username of the User
     private String password; // password of the User
@@ -33,7 +34,7 @@ public class User implements UserInterface {
         this.friends = null;
         this.blocked = null;
         this.peopleDMing = null;
-        this.DMFileNames = null;
+        this.DMFiles = null;
         this.verified = false;
         this.messageRestriction = false;
     }
@@ -46,7 +47,7 @@ public class User implements UserInterface {
         ArrayList<User> friends = new ArrayList<User>();
         ArrayList<User> blocked = new ArrayList<User>();
         ArrayList<User> peopleDMing = new ArrayList<User>();
-        ArrayList<String> DMFileNames = new ArrayList<String>();
+        ArrayList<File> DMFiles = new ArrayList<File>();
     }
 
     public String getUsername() {
@@ -120,31 +121,86 @@ public class User implements UserInterface {
         return blocked.remove(u);
     }
 
-    public boolean sendMessage(String message, User toUser) {
-        //TODO: FINISH THIS!
-        // check first if filename is alr created. If not, create one. Then
+    public boolean sendMessage(String message, User toUser) { // TODO: Switch String to Message class
+        // check first if filename is alr created. If not, create one.
+        int index = -1;
+        File f;
+        if(!peopleDMing.contains(toUser)) {
+            String filename = this.username + "-" + toUser.getUsername();
+            this.addPeopleDMing(toUser, filename);
+            index = this.peopleDMing.size() -1;
+        } else {
+            index = peopleDMing.indexOf(toUser);
+        }
+        f = DMFiles.get(index);
+        //Now, we print the message to the filename
+        try(PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
+            pw.write(message);
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public boolean deleteMessage(String message, User toUser) {
         //TODO: FINISH THIS!
+        ArrayList<String> messages = new ArrayList<String>(); //TODO: change to message class
+        File f;
+        if(!peopleDMing.contains(toUser)) {
+            return false;
+        } else {
+            f = DMFiles.get(peopleDMing.indexOf(toUser));
+        }
+        try(BufferedReader bfr = new BufferedReader(new FileReader(f))){
+            while(true) {
+                String line = bfr.readLine();
+                if(line == null) {
+                    break;
+                }
+                messages.add(line);
+            }
+        } catch (IOException e) {
+            return false;
+        }
+        if(messages.isEmpty()) {
+            return false;
+        }
+        if(!messages.contains(message)) {
+            return false;
+        } else {
+            messages.remove(message);
+        }
+        try(PrintWriter pw = new PrintWriter(new FileWriter(f))){ // I want this to overwrite
+            for(String s : messages) {
+                pw.write(s);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
+
     }
 
     public ArrayList<User> getPeopleDMing() {
         return peopleDMing;
     }
 
-    public ArrayList<String> getDMFileNames() {
-        return DMFileNames;
+    public ArrayList<File> getDMFiles() {
+        return DMFiles;
     }
 
     public void addPeopleDMing(User u, String filename, boolean repeat) {
         if (!peopleDMing.contains(u) && !repeat) {
             peopleDMing.add(u);
-            DMFileNames.add(filename);
+            File f = new File(filename);
+            DMFiles.add(f);
             u.addPeopleDMing(this, filename, true);
         } else if (!peopleDMing.contains(u)) {
             peopleDMing.add(u);
-            DMFileNames.add(filename);
+            File f = new File(filename);
+            DMFiles.add(f);
         }
     }
 
@@ -152,7 +208,8 @@ public class User implements UserInterface {
     public void addPeopleDMing(User u, String filename) {
         if (!peopleDMing.contains(u)) {
             peopleDMing.add(u);
-            DMFileNames.add(filename);
+            File f = new File(filename);
+            DMFiles.add(f);
             u.addPeopleDMing(this, filename, true);
         }
     }

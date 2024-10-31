@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.io.*;
 
 /**
  * UserInterface.java
@@ -8,7 +9,7 @@ import java.util.ArrayList;
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
- * @version 10/30/2024
+ * @version 10/31/2024
  */
 
 public interface UserInterface {
@@ -41,7 +42,7 @@ public interface UserInterface {
 
     public ArrayList<User> getPeopleDMing();
 
-    public ArrayList<String> getDMFileNames();
+    public ArrayList<File> getDMFiles();
 
     public void addPeopleDMing(User u, String filename, boolean repeat);
 
