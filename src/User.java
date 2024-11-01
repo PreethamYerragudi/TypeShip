@@ -139,7 +139,7 @@ public class User implements UserInterface {
             return false;
         }
         if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
-            String filename = this.username + "-" + toUser.getUsername();
+            String filename = this.username + "-" + toUser.getUsername() + ".txt";
             this.addPeopleDMing(toUser, filename);
             index = this.peopleDMing.size() - 1;
         } else {
@@ -263,6 +263,8 @@ public class User implements UserInterface {
         System.out.println(evil.sendMessage("wanna be friends??", steve));
         System.out.println(steve.sendMessage("YES", evil));
         System.out.println(evil.addFriend(steve));
+        System.out.println("Evil friends: " + evil.getFriends());
+        System.out.println(steve.getFriends());
         System.out.println(evil.sendMessage("you stink!", steve));
         System.out.println(evil.deleteMessage("you stink!", steve));
         System.out.println(evil.sendMessage("hello devil child", sam));
