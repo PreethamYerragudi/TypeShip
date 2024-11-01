@@ -36,9 +36,9 @@ public interface UserInterface {
 
     public boolean removeBlockedUser(User u);
 
-    public boolean sendMessage(String message, User toUser);
+    public boolean sendMessage(Message message);
 
-    public boolean deleteMessage(String message, User toUser);
+    public boolean deleteMessage(Message message);
 
     public ArrayList<User> getPeopleDMing();
 

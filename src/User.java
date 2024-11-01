@@ -13,7 +13,7 @@ import java.io.*;
  * @version 10/31/2024
  */
 
-public class User implements UserInterface {
+public class User implements UserInterface{
     private ArrayList<User> friends; // an arraylist of friended Users
     private ArrayList<User> blocked; // an arraylist of blocked Users
     private ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
@@ -31,10 +31,11 @@ public class User implements UserInterface {
     public User() {
         this.username = "";
         this.password = "";
-        this.friends = null;
-        this.blocked = null;
-        this.peopleDMing = null;
-        this.DMFiles = null;
+        //these are not null to prevent NullPointerExceptions from throwing
+        this.friends = new ArrayList<User>();
+        this.blocked = new ArrayList<User>();
+        this.peopleDMing = new ArrayList<User>();
+        this.DMFiles = new ArrayList<File>();
         this.verified = false;
         this.messageRestriction = false;
     }
@@ -130,29 +131,30 @@ public class User implements UserInterface {
         return blocked.remove(u);
     }
 
-    public boolean sendMessage(String message, User toUser) { // TODO: Switch String to Message class
+    public boolean sendMessage(Message message) { // TODO: Switch String to Message class
+        //TODO: change so that I'm passing String version of method into txt file
         // check first if filename is alr created. If not, create one.
         int index = -1;
         File f;
+        User toUser = message.getToUser();
         if(toUser.getMessageRestriction() && !toUser.isFriend(this) ||
                 this.getMessageRestriction() && !this.isFriend(toUser)) {
             return false;
         }
+        if(toUser.getBlocked().contains(this) || this.getBlocked().contains(toUser)) {
+            return false;
+        }
         if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
-            String filename = this.username + "-" + toUser.getUsername() + ".txt";
+            String filename = this.username + "&" + toUser.getUsername() + "-DMFile.txt";
             this.addPeopleDMing(toUser, filename);
             index = this.peopleDMing.size() - 1;
         } else {
             index = peopleDMing.indexOf(toUser);
         }
         f = DMFiles.get(index);
-        if(!message.endsWith("\n")){
-            message += "\n";
-        }
-        message = this.getUsername() + ": " + message;
-        //Now, we print the message to the filename
+        //Now, we print the message toString to the filename
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
-            pw.write(message);
+            pw.print(message);
             return true;
         } catch (IOException e) {
             e.printStackTrace();
@@ -160,10 +162,12 @@ public class User implements UserInterface {
         }
     }
 
-    public boolean deleteMessage(String message, User toUser) {
-        //TODO: FINISH THIS!
-        ArrayList<String> messages = new ArrayList<String>(); //TODO: change to message class
+    public boolean deleteMessage(Message message) { //write in toString version, and then when you take it back, use String to Object method to check which Message is what
+//        TODO: SWITCH STRING TO MESSAGE
+//        ArrayList<Message> messages = new ArrayList<Message>();
+        ArrayList<String> strMessages = new ArrayList<String>();
         File f;
+        User toUser = message.getToUser();
         if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
             return false;
         } else {
@@ -172,28 +176,32 @@ public class User implements UserInterface {
         try (BufferedReader bfr = new BufferedReader(new FileReader(f))) {
             while (true) {
                 String line = bfr.readLine();
+                Message mess = null;
+
+//                mess = mess.convertToMessage(line);
+                //TODO: INSERT METHOD HERE FROM MESSAGE CLASS THAT CONVERTS toString TO MESSAGE OBJECT
+
                 if (line == null) {
                     break;
                 }
-                line = line.substring(line.indexOf(" ") + 1);
-                line += "\n";
-                messages.add(line);
+                strMessages.add(line);
             }
         } catch (IOException e) {
+            System.out.println("IO exception");
+            e.printStackTrace();
             return false;
         }
-        if (messages.isEmpty()) {
+        if (strMessages.isEmpty()) {
             return false;
         }
-        message += "\n";
-        if (!messages.contains(message)) {
+        if (!strMessages.contains(message.toString())) {
             return false;
         } else {
-            messages.remove(message);
+            strMessages.remove(message.toString());
         }
         try (PrintWriter pw = new PrintWriter(new FileWriter(f))) { // I want this to overwrite
-            for (String s : messages) {
-                pw.write(s);
+            for (String s : strMessages) {
+                pw.print(s);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -260,14 +268,20 @@ public class User implements UserInterface {
         User steve = new User("stevarino", "password", true, false);
         User evil = new User("MotherGothel", "motherKnowsBest", true, false);
         User basic = new User();
-        System.out.println(evil.sendMessage("wanna be friends??", steve));
-        System.out.println(steve.sendMessage("YES", evil));
+        Message one = new TextMessage("wanna be friends??", evil, steve);
+        System.out.println(evil.sendMessage(one));
+        Message two = new TextMessage("YES", steve, evil);
+        System.out.println(steve.sendMessage(two));
         System.out.println(evil.addFriend(steve));
         System.out.println("Evil friends: " + evil.getFriends());
         System.out.println(steve.getFriends());
-        System.out.println(evil.sendMessage("you stink!", steve));
-        System.out.println(evil.deleteMessage("you stink!", steve));
-        System.out.println(evil.sendMessage("hello devil child", sam));
-
+        Message three = new TextMessage("you stink!", evil, steve);
+        System.out.println(evil.sendMessage(three));
+        System.out.println(evil.deleteMessage(three)); //not working, why
+        Message four = new TextMessage("hello devil child", evil, sam);
+        System.out.println(evil.sendMessage(four));
+        System.out.println(sam.addBlockedUser(evil));
+        System.out.println("Sam blocked: " + sam.getBlocked());
+        System.out.println("Sam DM files: " + sam.getDMFiles());
     }
 }

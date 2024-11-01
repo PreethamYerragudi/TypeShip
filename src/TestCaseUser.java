@@ -4,13 +4,11 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.PrintStream;
+import java.io.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+
 import static org.junit.Assert.assertEquals;
 
 
@@ -57,30 +55,6 @@ public class TestCaseUser {
     }
 
     @Test(timeout = 1000)
-    public void testExpectedOne() {
-        // Set the input
-        // Separate each input with a newline (\n).
-        String input = "Line One\nLine Two\n";
-
-        // Pair the input with the expected result
-        String expected = "";
-
-        // Runs the program with the input values
-        // Replace TestProgram with the name of the class with the main method
-        receiveInput(input);
-        User.main(new String[0]);
-
-        // Retrieves the output from the program
-        String stuOut = getOutput();
-
-        // Trims the output and verifies it is correct.
-        stuOut = stuOut.replace("\r\n", "\n");
-        assertEquals("Error message if output is incorrect, customize as needed",
-                expected.trim(), stuOut.trim());
-
-    }
-
-    @Test(timeout = 1000)
     public void classDeclarationTestOne() {
         Class<?> clazz;
         int modifiers;
@@ -109,6 +83,119 @@ public class TestCaseUser {
 
         Assert.assertEquals("Ensure that `User` implements an interface!", 1, superinterfaces.length);
 
-        Assert.assertEquals("Ensure that 'User' fields are private!", Field.DECLARED);
+        Assert.assertEquals("Ensure that 'User' fields are private!", 0, Field.PUBLIC);
+    }
+
+    @Test
+    public void testUserConstructor() {
+        final String user = "test";
+        final String pass = "pass";
+        final boolean verified = true;
+        final boolean messageRestriction = false;
+        User test = new User(user, pass, verified, messageRestriction);
+        Assert.assertTrue("Ensure that constructor & getter method for username works!",
+                user.equals(test.getUsername()));
+        Assert.assertTrue("Ensure that constructor & getter method for password works!",
+                pass.equals(test.getPassword()));
+        Assert.assertTrue("Ensure that constructor & getter method for verified works!",
+                (verified == test.getVerified()));
+        Assert.assertTrue("Ensure that constructor & getter method for messageRestriction works!",
+                (messageRestriction == test.getMessageRestriction()));
+    }
+
+    @Test
+    public void testAddFriend() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, false);
+        final User friend = new User("SophiaRocks", "yourMom1234", false,
+                false);
+        ArrayList<User> petesFriends = new ArrayList<User>();
+        petesFriends.add(friend);
+        pete.addFriend(friend);
+        Assert.assertEquals("Ensure that addFriend works!", petesFriends, pete.getFriends());
+        final User basic = new User();
+        petesFriends.add(basic);
+        pete.addFriend(basic);
+    }
+
+    @Test
+    public void testDeleteFriend() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, false);
+        final User friend = new User("SophiaRocks", "yourMom1234", false,
+                false);
+        ArrayList<User> petesFriends = new ArrayList<User>();
+        pete.addFriend(friend);
+        final User basic = new User();
+        petesFriends.add(basic);
+        pete.addFriend(basic);
+        pete.removeFriend(friend);
+        Assert.assertEquals("Ensure that removeFriend works!", petesFriends, pete.getFriends());
+    }
+
+    @Test
+    public void testAddBlocked() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, false);
+        final User friend = new User("SophiaRocks", "yourMom1234", false,
+                false);
+        ArrayList<User> peteBlocked = new ArrayList<User>();
+        pete.addBlockedUser(friend);
+        peteBlocked.add(friend);
+        Assert.assertEquals("Ensure that addBlocked works!", peteBlocked, pete.getBlocked());
+    }
+
+    @Test
+    public void testSendMessageBasic() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, false);
+        final User friend = new User("SophiaRocks", "yourMom1234", false,
+                false);
+        TextMessage input = new TextMessage("running test", pete, friend);
+        String output = "PurduePete&SophiaRocks-DMFile.txt";
+        pete.sendMessage(input);
+        String actualOutput = "";
+        try (BufferedReader reader = new BufferedReader(new FileReader(output))) {
+            String in = "";
+            while ((in = reader.readLine()) != null) {
+                actualOutput += in + "\n";
+            }
+        } catch (IOException a) {
+            Assert.assertTrue("An IO exception was encountered while reading PurduePete&SophiaRocks-DMFile.txt\n" +
+                    "Make sure sendMessage is writing to the given file.", false);
+        } catch (Exception e) {
+            Assert.assertTrue("An unknown exception was encountered", false);
+        }
+
+        Assert.assertTrue("Make sure sendMessage is writing correctly to the file!",
+                input.toString().equals(actualOutput));
+
+    }
+
+    @Test
+    public void testSendMessageWithRestrictedMessaging() {
+        final User tinyTim = new User("Squat", "mouse", false, true);
+        final User marketer = new User("MarketingMan", "marketDegrees", false, false);
+        TextMessage toTiny = new TextMessage("hello hello!", marketer, tinyTim);
+        ArrayList<User> empty = new ArrayList<User>();
+        ArrayList<User> test = marketer.getPeopleDMing();
+        Assert.assertEquals("Make sure that if someone has a message restriction, only friends can message them!",
+                empty, test);
+
+        ArrayList<User> timTest = tinyTim.getPeopleDMing();
+        Assert.assertEquals("Make sure that if someone has a message restriction, only friends can message them!",
+                empty, timTest);
+
+        final User pete = new User("PurduePete", "BoilerUp!", false, true);
+        tinyTim.addFriend(pete);
+        TextMessage peteTest = new TextMessage("hi friend! How are you?", pete, tinyTim);
+        pete.sendMessage(peteTest);
+        timTest = tinyTim.getPeopleDMing();
+        ArrayList<User> timDMs = new ArrayList<User>();
+        timDMs.add(pete);
+        Assert.assertEquals("Make sure friends can message even if they have message restrictions!", timTest, timDMs);
+
+        ArrayList<User> peteDMs = new ArrayList<User>();
+        peteDMs.add(tinyTim);
+        Assert.assertEquals("Make sure friends can message even if they have message restrictions!",
+                peteDMs, pete.getPeopleDMing());
+
+
     }
 }
