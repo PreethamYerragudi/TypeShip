@@ -44,10 +44,10 @@ public class User implements UserInterface {
         this.password = password;
         this.verified = verified;
         this.messageRestriction = messageRestriction;
-        ArrayList<User> friends = new ArrayList<User>();
-        ArrayList<User> blocked = new ArrayList<User>();
-        ArrayList<User> peopleDMing = new ArrayList<User>();
-        ArrayList<File> DMFiles = new ArrayList<File>();
+        this.friends = new ArrayList<User>();
+        this.blocked = new ArrayList<User>();
+        this.peopleDMing = new ArrayList<User>();
+        this.DMFiles = new ArrayList<File>();
     }
 
     public String getUsername() {
@@ -83,13 +83,22 @@ public class User implements UserInterface {
     }
 
     public boolean addFriend(User f, boolean repeat) {
-        if (!friends.contains(f) && !repeat) {
+        if ((friends == null || !friends.contains(f)) && !repeat) {
             friends.add(f);
             f.addFriend(this, true); // ASK: will this work?
             return true;
-        } else if (!friends.contains(f) && repeat) {
+        } else if ((friends == null || !friends.contains(f)) && repeat) {
             friends.add(f); // stops from adding repeat friends, prevents constant loop
             return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean addFriend(User f) {
+        if(friends == null || !friends.contains(f)) {
+            friends.add(f);
+            return f.addFriend(this, true);
         } else {
             return false;
         }
@@ -109,7 +118,7 @@ public class User implements UserInterface {
 
     public boolean addBlockedUser(User u) {
         friends.remove(u);
-        if (!blocked.contains(u)) {
+        if (blocked == null || !blocked.contains(u)) {
             blocked.add(u);
             return true;
         } else {
@@ -125,16 +134,24 @@ public class User implements UserInterface {
         // check first if filename is alr created. If not, create one.
         int index = -1;
         File f;
-        if(!peopleDMing.contains(toUser)) {
+        if(toUser.getMessageRestriction() && !toUser.isFriend(this) ||
+                this.getMessageRestriction() && !this.isFriend(toUser)) {
+            return false;
+        }
+        if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
             String filename = this.username + "-" + toUser.getUsername();
             this.addPeopleDMing(toUser, filename);
-            index = this.peopleDMing.size() -1;
+            index = this.peopleDMing.size() - 1;
         } else {
             index = peopleDMing.indexOf(toUser);
         }
         f = DMFiles.get(index);
+        if(!message.endsWith("\n")){
+            message += "\n";
+        }
+        message = this.getUsername() + ": " + message;
         //Now, we print the message to the filename
-        try(PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
+        try (PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
             pw.write(message);
             return true;
         } catch (IOException e) {
@@ -147,32 +164,35 @@ public class User implements UserInterface {
         //TODO: FINISH THIS!
         ArrayList<String> messages = new ArrayList<String>(); //TODO: change to message class
         File f;
-        if(!peopleDMing.contains(toUser)) {
+        if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
             return false;
         } else {
             f = DMFiles.get(peopleDMing.indexOf(toUser));
         }
-        try(BufferedReader bfr = new BufferedReader(new FileReader(f))){
-            while(true) {
+        try (BufferedReader bfr = new BufferedReader(new FileReader(f))) {
+            while (true) {
                 String line = bfr.readLine();
-                if(line == null) {
+                if (line == null) {
                     break;
                 }
+                line = line.substring(line.indexOf(" ") + 1);
+                line += "\n";
                 messages.add(line);
             }
         } catch (IOException e) {
             return false;
         }
-        if(messages.isEmpty()) {
+        if (messages.isEmpty()) {
             return false;
         }
-        if(!messages.contains(message)) {
+        message += "\n";
+        if (!messages.contains(message)) {
             return false;
         } else {
             messages.remove(message);
         }
-        try(PrintWriter pw = new PrintWriter(new FileWriter(f))){ // I want this to overwrite
-            for(String s : messages) {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(f))) { // I want this to overwrite
+            for (String s : messages) {
                 pw.write(s);
             }
         } catch (IOException e) {
@@ -191,27 +211,37 @@ public class User implements UserInterface {
         return DMFiles;
     }
 
-    public void addPeopleDMing(User u, String filename, boolean repeat) {
-        if (!peopleDMing.contains(u) && !repeat) {
+    public boolean addPeopleDMing(User u, String filename, boolean repeat) {
+        if (u.getMessageRestriction() && (u.getFriends() == null || !u.isFriend(this)) ||
+                this.getMessageRestriction() && (this.friends == null || !this.isFriend(u))) {
+            //if they have a message restriction and aren't friends, return false
+            return false;
+        }
+        if ((peopleDMing.isEmpty() || !peopleDMing.contains(u)) && !repeat) {
             peopleDMing.add(u);
             File f = new File(filename);
             DMFiles.add(f);
             u.addPeopleDMing(this, filename, true);
-        } else if (!peopleDMing.contains(u)) {
+        } else if (peopleDMing.isEmpty() || !peopleDMing.contains(u)) {
             peopleDMing.add(u);
             File f = new File(filename);
             DMFiles.add(f);
         }
+        return true;
     }
 
     //overloading
     public void addPeopleDMing(User u, String filename) {
-        if (!peopleDMing.contains(u)) {
+        if (peopleDMing.isEmpty() || !peopleDMing.contains(u)) {
             peopleDMing.add(u);
             File f = new File(filename);
             DMFiles.add(f);
             u.addPeopleDMing(this, filename, true);
         }
+    }
+
+    public boolean isFriend(User u) {
+        return friends.contains(u);
     }
 
     // 2 users are equal username, pass, verified, & messageRestriction are equal. Doesn't check any arrayLists
@@ -223,5 +253,19 @@ public class User implements UserInterface {
     public String toString() { //TODO: What else should I add to display?
         return "User: " + this.username + ", " + this.password + ", verified = " + this.verified +
                 ", messageRestriction = " + this.messageRestriction;
+    }
+
+    public static void main(String[] args) {
+        User sam = new User("Samantha22", "12345", false, true);
+        User steve = new User("stevarino", "password", true, false);
+        User evil = new User("MotherGothel", "motherKnowsBest", true, false);
+        User basic = new User();
+        System.out.println(evil.sendMessage("wanna be friends??", steve));
+        System.out.println(steve.sendMessage("YES", evil));
+        System.out.println(evil.addFriend(steve));
+        System.out.println(evil.sendMessage("you stink!", steve));
+        System.out.println(evil.deleteMessage("you stink!", steve));
+        System.out.println(evil.sendMessage("hello devil child", sam));
+
     }
 }

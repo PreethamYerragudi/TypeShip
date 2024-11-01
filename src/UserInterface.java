@@ -44,7 +44,7 @@ public interface UserInterface {
 
     public ArrayList<File> getDMFiles();
 
-    public void addPeopleDMing(User u, String filename, boolean repeat);
+    public boolean addPeopleDMing(User u, String filename, boolean repeat);
 
     public boolean getVerified();
 
