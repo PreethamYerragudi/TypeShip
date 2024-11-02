@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/MessageDatabase.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/MessageDatabaseInterface.java" afterDir="false" />
-    </list>
+    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,7 +36,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "messageDatabase",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/colleenl/24-25/CS180/CS180-TeamProject",
     "node.js.detected.package.eslint": "true",
@@ -73,5 +70,12 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <option name="LAST_COMMIT_MESSAGE" value="" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
