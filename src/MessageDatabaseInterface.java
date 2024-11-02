@@ -32,7 +32,7 @@ interface MessageDatabaseInterface {
 
     //finds if there is a chat with the User user
     //returns true if found; false if not found
-    boolean findChat(User username);
+    String findChat(User username);
 
     //creates a new chat with the user
     //returns true if chat is successfully created, false if not
