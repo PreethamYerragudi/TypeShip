@@ -4,12 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="static vars">
-      <change afterPath="$PROJECT_DIR$/src/MessageDatabaseTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" afterDir="false" />
+    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="Finishing MessageDatabase">
+      <change afterPath="$PROJECT_DIR$/CS180-TeamProject.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/TestCaseUser.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/UserInterface.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MessageDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Message.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PhotoMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/TextMessage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,22 +62,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;messageDatabase&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/colleenl/24-25/CS180/CS180-TeamProject&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "Merging messageDatabase",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/colleenl/24-25/CS180/CS180-TeamProject",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
 }</component>
   <component name="SharedIndexes">
@@ -93,34 +94,26 @@
       <updated>1730312673153</updated>
       <workItem from="1730312674939" duration="1089000" />
       <workItem from="1730314061165" duration="7000" />
-      <workItem from="1730518990793" duration="9131000" />
+      <workItem from="1730341009634" duration="26362000" />
+      <workItem from="1730518071328" duration="797000" />
     </task>
-    <task id="LOCAL-00001" summary="adding comments">
+    <task id="LOCAL-00001" summary="Finishing MessageDatabase">
       <option name="closed" value="true" />
-      <created>1730668383652</created>
+      <created>1730517952303</created>
       <option name="number" value="00001" />
       <option name="presentableId" value="LOCAL-00001" />
       <option name="project" value="LOCAL" />
-      <updated>1730668383652</updated>
+      <updated>1730517952303</updated>
     </task>
-    <task id="LOCAL-00002" summary="static vars">
-      <option name="closed" value="true" />
-      <created>1730668511841</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1730668511841</updated>
-    </task>
-    <option name="localTasksCounter" value="3" />
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="adding comments" />
-    <MESSAGE value="static vars" />
-    <option name="LAST_COMMIT_MESSAGE" value="static vars" />
+    <MESSAGE value="Finishing MessageDatabase" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finishing MessageDatabase" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
