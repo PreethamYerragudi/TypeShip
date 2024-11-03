@@ -152,6 +152,17 @@ public class UserDatabase implements UserDatabaseInterface {
         return allUsers;
     }
 
+    //removes the FIRST user from allUsers with the given username
+    public boolean removeUser(String username) {
+        for (int i = 0; i < allUsers.size(); i++) {
+            if (allUsers.get(i).getUsername().equals(username)) {
+                allUsers.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main (String[] args) {
         UserDatabase mainUserDatabase = new UserDatabase();
         mainUserDatabase.readUsers("usersSample1.txt");
