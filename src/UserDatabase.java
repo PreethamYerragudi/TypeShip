@@ -22,6 +22,7 @@ public class UserDatabase implements UserDatabaseInterface {
     public static ArrayList<User> allUsers; //ArrayList of all the users in the database
     public static Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
 
+    //Initializes the allUsers arrayList
     public UserDatabase() {
         allUsers = new ArrayList<>();
     }

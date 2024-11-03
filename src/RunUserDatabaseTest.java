@@ -19,7 +19,6 @@ import java.util.ArrayList;
  *
  */
 
-
 public class RunUserDatabaseTest {
 
     private final PrintStream originalOutput = System.out;
@@ -83,12 +82,18 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that 'UserDatabase' fields are private!", 0, Field.PUBLIC);
     }
 
+    /*
+    tests constructor is being created properly
+     */
     @Test
     public void testConstructor() {
         final UserDatabase mainDatabase = new UserDatabase();
         Assert.assertEquals("Ensure constructor initializes allUsers", mainDatabase.getAllUsers(), new ArrayList<String>());
     }
 
+    /*
+    tests reading users from file into the arrayList
+     */
     @Test
     public void testReadUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -102,6 +107,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that readUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests reading users from an ArrayList into the main database ArrayList
+     */
     @Test
     public void testReadUsersFromArrayList() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -117,6 +125,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that readUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests adding users from an ArrayList into the database arrayList
+     */
     @Test
     public void testAddUsersFromArrayList() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -138,6 +149,10 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that addUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests adding users from a File, formatted in the proper way according to the readMe, into the
+    main database of users
+     */
     @Test
     public void testAddUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -159,6 +174,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that addUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests adding a single user into main user database
+     */
     @Test
     public void testAddUser() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -175,6 +193,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that addUser works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests viewing a user with username that isn't in the ArrayList of all users
+     */
     @Test
     public void testViewUser_UserNotFound() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -185,6 +206,10 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that viewUser exception  works!", usersSample_1, mainDatabase.viewUser(newUser.getUsername()));
     }
 
+    /*
+    tests viewing a user with a given username that exists in allUsers arrayList
+     */
+
     @Test
     public void testViewUser() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -194,6 +219,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that viewUser works!", usersSample_1, mainDatabase.viewUser("Tanay"));
     }
 
+    /*
+    tests creating a new arrayList filled with only verified users
+     */
     @Test
     public void getVerifiedOnlyTest() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -207,6 +235,9 @@ public class RunUserDatabaseTest {
 
     }
 
+    /*
+    tests finding a user in arrayList all users with a given username
+     */
     @Test
     public void findUserTest() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -217,6 +248,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that findUser works!", usersSample_1, foundUser.toString());
     }
 
+    /*
+    tests returning a string with the user data of all users formatted according to the readMe
+     */
     @Test
     public void getAllUsersStringTest() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -230,6 +264,9 @@ public class RunUserDatabaseTest {
         Assert.assertEquals("Ensure that getAllUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
+    /*
+    tests getting the ArrayList allUsers, this is just a getter method
+     */
     @Test
     public void getAllUsersArrayListTest() {
         final UserDatabase mainDatabase = new UserDatabase();
@@ -242,6 +279,9 @@ public class RunUserDatabaseTest {
 
     }
 
+    /*
+    tests removing a user from the arrayList allUsers
+     */
     @Test
     public void removeUserTest() {
         final UserDatabase mainDatabase = new UserDatabase();
