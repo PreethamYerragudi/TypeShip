@@ -110,5 +110,6 @@ public class TestCaseUser {
         Assert.assertEquals("Ensure that `User` implements an interface!", 1, superinterfaces.length);
 
         Assert.assertEquals("Ensure that 'User' fields are private!", Field.DECLARED);
+
     }
 }

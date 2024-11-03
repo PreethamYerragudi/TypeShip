@@ -4,22 +4,38 @@ import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 
+/**
+ * Team Project CS 180 - Direct Messaging
+ *
+ * This is the UserDatabase file, this is the
+ * class that initializes the main database that
+ * clients feed into in a thread-safe manner
+ *
+ * @author Venkata Chelliboyina, CS 180
+ *
+ * @version November 1, 2024
+ *
+ */
+
 public class UserDatabase implements UserDatabaseInterface {
 
-    public ArrayList<User> allUsers; //ArrayList of all the users in the database
+    public static ArrayList<User> allUsers; //ArrayList of all the users in the database
+    public Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
 
     public UserDatabase() {
         allUsers = new ArrayList<>();
     }
 
-    //Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String
-    //in a user constructor!
-    //Reads them into the ArrayList instance field allUsers
+    /*
+    Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String in a user constructor!
+    Reads them into the ArrayList instance field allUsers
+     */
+
     public void readUsers(String filename) {
 
-        ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file, eventually assigns it to our instance field 'allUsers'
+        ArrayList<User> readingUsers = new ArrayList<>(); //Makes an ArrayList of users that we read from a file, eventually assigns it to our instance field 'allUsers'
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) { //try with resources automatically closes Buffered Reader br
             int count = 0;
             while (br.readLine() != null)
                 count++;
@@ -46,7 +62,7 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
-    //returns a string with the information of a user
+    //Returns a string with the information of a user, returns "user not found" if username isn't in ArrayList
     public String viewUser(String username) {
         for (User s : allUsers) {
             if (s.getUsername().equals(username)) //assuming getUsername is coded in User class
@@ -55,17 +71,23 @@ public class UserDatabase implements UserDatabaseInterface {
         return "user not found";
     }
 
+    //Adds the given User to static field ArrayList allUsers
     public void addUser(User newUser) {
-        allUsers.add(newUser);
+        synchronized (mainLock) {
+            allUsers.add(newUser);
+        }
     }
 
+    //Adds given Users to static field ArrayList allUsers (PLURAL version of previous methods)
     public void addUsers(ArrayList<User> usersToAdd) {
-        for (User u : usersToAdd)
-            allUsers.add(u);
+        synchronized (mainLock) {
+            for (User u : usersToAdd)
+                allUsers.add(u);
+        }
     }
 
+    //Adds given Users to static field ArrayList allUsers (overloaded method, this one takes a file of formatted User data, made Thread-Safe
     public void addUsers(String filename) {
-
         ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file, eventually assigns it to our instance field 'allUsers'
 
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
@@ -82,8 +104,11 @@ public class UserDatabase implements UserDatabaseInterface {
 
             }
 
-            for (User s : readingUsers) {
-                allUsers.add(s);
+            //adds users from given file to ArrayList allUsers
+            synchronized (mainLock) {
+                for (User s : readingUsers) {
+                    allUsers.add(s);
+                }
             }
 
         } catch (IOException e) {
@@ -94,6 +119,7 @@ public class UserDatabase implements UserDatabaseInterface {
 
     }
 
+    //Creates and returns a nw ArrayList filled only with users from "allUsers" that are verified
     public ArrayList<User> getVerifiedOnly() {
         ArrayList<User> verifiedList = new ArrayList<>();
         for (User s : allUsers) {
@@ -103,6 +129,7 @@ public class UserDatabase implements UserDatabaseInterface {
         return verifiedList;
     }
 
+    //Returns User from allUsers with given username
     public User findUser(String username) {
         for (User s : allUsers) {
             if (s.getUsername().equals(username)) //assuming the user class has a getUsername method
@@ -111,24 +138,23 @@ public class UserDatabase implements UserDatabaseInterface {
         return null; //CHANGE THIS
     }
 
+    //Returns a String containing formatted user data for every user in allUsers
     public String getAllUsersString() {
         String res = "";
-        for (User s : allUsers) {
-            res += s.toString() + "\n";
+        for (int i = 0; i < allUsers.size(); i++) {
+            res += allUsers.get(i).toString() + "\n";
         }
         return res;
     }
 
+    //Returns the ArrayList allUsers directly
     public ArrayList<User> getAllUsers() {
         return allUsers;
     }
 
     public static void main (String[] args) {
-
         UserDatabase mainUserDatabase = new UserDatabase();
-        mainUserDatabase.readUsers("usersSample.txt");
-
-
+        mainUserDatabase.readUsers("usersSample1.txt");
     }
 
 }
