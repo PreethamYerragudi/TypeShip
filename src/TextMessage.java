@@ -37,11 +37,11 @@ public class TextMessage implements Message {
         this.fromUser = user;
     }
     public String toString(){
-        return String.format("%s-%s: %s\n",fromUser.toString(),toUser.toString(),message);
+        return String.format("%s-%s-> %s\n",fromUser.toString(),toUser.toString(),message);
     }
 
-    public Message convertToMessage(String message) {
-        String[] content = message.split(": ");
+    public static Message convertToMessage(String message) {
+        String[] content = message.split("-> ");
         String msg = content[1];
         String[] users = content[0].split("-");
         String[] fromUserContent = users[0].split(", ");
@@ -50,10 +50,10 @@ public class TextMessage implements Message {
                 fromUserContent[1],
                 Boolean.parseBoolean(fromUserContent[2].substring(11)),
                 Boolean.parseBoolean(fromUserContent[3].substring(21)));
-        User toUser = new User(fromUserContent[0].substring(6),
-                fromUserContent[1],
-                Boolean.parseBoolean(fromUserContent[2].substring(11)),
-                Boolean.parseBoolean(fromUserContent[3].substring(21)));
+        User toUser = new User(toUserContent[0].substring(6),
+                toUserContent[1],
+                Boolean.parseBoolean(toUserContent[2].substring(11)),
+                Boolean.parseBoolean(toUserContent[3].substring(21)));
         return new TextMessage(msg, fromUser, toUser);
     }
 }
