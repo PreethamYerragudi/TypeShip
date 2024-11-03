@@ -10,20 +10,20 @@ import java.util.ArrayList;
  *
  */
 
-//implements MessageDatabaseInterace
+//implements MessageDatabaseInterface
 public class MessageDatabase implements MessageDatabaseInterface {
 
     /***** Instantiates variables *****/
     //text file of every user
-    private String fileOfUsersIn;
+    private static String fileOfUsersIn;
     //ArrayList containing every user
-    ArrayList<String> userArrayList;
+    static ArrayList<String> userArrayList;
     //text file of txt file names corresponding to a chat
-    private String filesPerUserChatIn;
+    private static String filesPerUserChatIn;
     //ArrayList containing txt file names corresponding to chat
-    ArrayList<String> chatArrayList;
+    static ArrayList<String> chatArrayList;
     //file to output into
-    private String outputOfChat;
+    private static String outputOfChat;
 
     /***** Constructor *****/
 
@@ -93,6 +93,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //sends a String message to users only
+    //blocked users are skipped
     public boolean sendToUsersOnly(String message) {
         //traverse through user ArrayList
         for (int i = 0; i < userArrayList.size(); i++) {
@@ -126,6 +128,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //sends a String message to friends only
+    //friends are never blocked
     public boolean sendToFriendsOnly(String message) {
         //traverse through user ArrayList
         for (int i = 0; i < userArrayList.size(); i++) {
@@ -159,6 +163,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //sends String message to all users and friends
+    //skips blocked users
     public boolean sendToAll(String message) {
         //traverse through user ArrayList
         for (int i = 0; i < userArrayList.size(); i++) {
@@ -190,6 +196,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //finds the user's chat with User user
     public String findChat(User user) {
         //traverse through chat ArrayList
         for (int i = 0; i < chatArrayList.size(); i++) {
@@ -205,6 +212,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return "Chat not found";
     }
 
+    //creates and starts a new chat with User user
     public boolean createChat(User user) {
         //traverse through chat ArrayList
         for (int i = 0; i < chatArrayList.size(); i++) {
@@ -242,6 +250,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //deletes the chat with User user
     public boolean deleteChat(User user) {
         //traverse through chat ArrayList
         for (int i = 0; i < chatArrayList.size(); i++) {
@@ -341,6 +350,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
         return true;
     }
 
+    //reads the chat with a specific user
     public boolean readChat(User user) {
         //traverse through chat ArrayList to find user
         for (int i = 0; i < chatArrayList.size(); i++) {
