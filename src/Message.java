@@ -7,4 +7,5 @@ public interface Message {
     public User getToUser();
     public boolean equals(Object message);
     public String toString();
+    public Message convertToMessage(String message);
 }
