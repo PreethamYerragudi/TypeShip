@@ -51,21 +51,4 @@ public class PhotoMessage implements Message{
         return String.format("%s-%s-> %s <ImagePath:%s>\n",fromUser.getUsername(),toUser.getUsername(),message,imagePath);
     }
 
-    public static Message convertToMessage(String message) {
-        String[] content = message.split("-> ");
-        String msg = content[1].substring(0, content[1].indexOf("<")-1);
-        String imagePath = content[1].substring(content[1].indexOf("ImagePath:")+1,content[1].lastIndexOf(">"));
-        String[] users = content[0].split("-");
-        String[] fromUserContent = users[0].split(", ");
-        String[] toUserContent = users[1].split(", ");
-        User fromUser = new User(fromUserContent[0].substring(6),
-                fromUserContent[1],
-                Boolean.parseBoolean(fromUserContent[2].substring(11)),
-                Boolean.parseBoolean(fromUserContent[3].substring(21)));
-        User toUser = new User(toUserContent[0].substring(6),
-                toUserContent[1],
-                Boolean.parseBoolean(toUserContent[2].substring(11)),
-                Boolean.parseBoolean(toUserContent[3].substring(21)));
-        return new PhotoMessage(msg, imagePath, fromUser, toUser);
-    }
 }
