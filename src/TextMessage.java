@@ -37,6 +37,6 @@ public class TextMessage implements Message {
         this.fromUser = user;
     }
     public String toString(){
-        return String.format("%s-%s: %s",fromUser.getUsername(),toUser.getUsername(),message);
+        return String.format("%s-%s: %s\n",fromUser.getUsername(),toUser.getUsername(),message);
     }
 }

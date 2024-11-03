@@ -48,6 +48,6 @@ public class PhotoMessage implements Message{
     }
 
     public String toString() {
-        return String.format("%s-%s:%s <ImagePath:%s>",fromUser.getUsername(),toUser.getUsername(),message,imagePath);
+        return String.format("%s-%s:%s <ImagePath:%s>\n",fromUser.getUsername(),toUser.getUsername(),message,imagePath);
     }
 }
