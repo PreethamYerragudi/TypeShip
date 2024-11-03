@@ -42,6 +42,9 @@ public class User implements UserInterface {
     }
 
     // contructor
+    // @parameters String username is username of User, String password is password of user, 
+    // boolean verified is whether or not user is verified, boolean messageRestriction is 
+    // whether or not user has a messageRestriction
     public User(String username, String password, boolean verified, boolean messageRestriction) {
         this.username = username;
         this.password = password;
