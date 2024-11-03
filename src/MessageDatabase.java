@@ -15,15 +15,15 @@ public class MessageDatabase implements MessageDatabaseInterface {
 
     /***** Instantiates variables *****/
     //text file of every user
-    private String fileOfUsersIn;
+    private static String fileOfUsersIn;
     //ArrayList containing every user
-    ArrayList<String> userArrayList;
+    static ArrayList<String> userArrayList;
     //text file of txt file names corresponding to a chat
-    private String filesPerUserChatIn;
+    private static String filesPerUserChatIn;
     //ArrayList containing txt file names corresponding to chat
-    ArrayList<String> chatArrayList;
+    static ArrayList<String> chatArrayList;
     //file to output into
-    private String outputOfChat;
+    private static String outputOfChat;
 
     /***** Constructor *****/
 
