@@ -165,6 +165,9 @@ public class TestCaseUser {
 
         Assert.assertTrue("Make sure sendMessage is writing correctly to the file!",
                 input.toString().equals(actualOutput));
+        //this will throw error if run multiple times & the files containing the DMs are not deleted before running
+        // every subsequent time
+
 
     }
 
@@ -173,6 +176,7 @@ public class TestCaseUser {
         final User tinyTim = new User("Squat", "mouse", false, true);
         final User marketer = new User("MarketingMan", "marketDegrees", false, false);
         TextMessage toTiny = new TextMessage("hello hello!", marketer, tinyTim);
+        marketer.sendMessage(toTiny);
         ArrayList<User> empty = new ArrayList<User>();
         ArrayList<User> test = marketer.getPeopleDMing();
         Assert.assertEquals("Make sure that if someone has a message restriction, only friends can message them!",
@@ -195,7 +199,38 @@ public class TestCaseUser {
         peteDMs.add(tinyTim);
         Assert.assertEquals("Make sure friends can message even if they have message restrictions!",
                 peteDMs, pete.getPeopleDMing());
+    }
 
+    @Test
+    public void testAddPeopleDMing() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, true);
+        final User tinyTim = new User("Squat", "mouse", false, true);
 
+        pete.addFriend(tinyTim);
+        ArrayList<User> expectedPete = new ArrayList<User>();
+        expectedPete.add(tinyTim);
+        ArrayList<User> expectedTinyTim = new ArrayList<User>();
+        expectedTinyTim.add(pete);
+        ArrayList<User> actualPete = pete.getFriends();
+        ArrayList<User> actualTinyTim = tinyTim.getFriends();
+
+        Assert.assertEquals("Make sure that addPeopleDMing functions correctly!", expectedPete, actualPete);
+
+        Assert.assertEquals("Make sure that when Person A adds Person B to their friend list, Person A is" +
+                "also added to Person B's friend list!", expectedTinyTim, actualTinyTim);
+    }
+
+    @Test
+    public void testEquals() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, true);
+        final User purduePete = new User("PurduePete", "BoilerUp!", false, true);
+        Assert.assertTrue("Make sure the equals method works!", pete.equals(purduePete));
+    }
+
+    @Test
+    public void testToString() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, true);
+        String expected = "User: PurduePete, BoilerUp!, verified = false, messageRestriction = true";
+        Assert.assertTrue("Make sure toString returns correct value!", pete.toString().equals(expected));
     }
 }
