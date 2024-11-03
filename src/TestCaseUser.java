@@ -7,6 +7,7 @@ import org.junit.Test;
 import java.io.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.nio.Buffer;
 import java.util.ArrayList;
 
 import static org.junit.Assert.assertEquals;
@@ -20,7 +21,7 @@ import static org.junit.Assert.assertEquals;
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
- * @version 10/31/2024
+ * @version 11/03/2024
  */
 
 public class TestCaseUser {
@@ -104,6 +105,19 @@ public class TestCaseUser {
     }
 
     @Test
+    public void testGetterMethods() {
+        // testing by flipping the expected
+        final boolean verifiedExpected = true;
+        final boolean messageRestrictionExpected = false;
+        User test = new User("test", "testarino", false, true);
+        test.setVerified(verifiedExpected);
+        Assert.assertTrue("Ensure that the setter method for verified works!", test.getVerified());
+        test.setMessageRestriction(messageRestrictionExpected);
+        Assert.assertFalse("Ensure that the setter method for messageRestriction works!",
+                test.getMessageRestriction());
+    }
+
+    @Test
     public void testAddFriend() {
         final User pete = new User("PurduePete", "BoilerUp!", false, false);
         final User friend = new User("SophiaRocks", "yourMom1234", false,
@@ -145,16 +159,18 @@ public class TestCaseUser {
     @Test
     public void testSendMessageBasic() {
         final User pete = new User("PurduePete", "BoilerUp!", false, false);
-        final User friend = new User("SophiaRocks", "yourMom1234", false,
+        final User friend = new User("SophiaRocks", "1234", false,
                 false);
         TextMessage input = new TextMessage("running test", pete, friend);
         String output = "PurduePete&SophiaRocks-DMFile.txt";
         pete.sendMessage(input);
         String actualOutput = "";
+        ArrayList<String> lines = new ArrayList<String>();
         try (BufferedReader reader = new BufferedReader(new FileReader(output))) {
             String in = "";
             while ((in = reader.readLine()) != null) {
-                actualOutput += in + "\n";
+                in += "\n";
+                lines.add(in);
             }
         } catch (IOException a) {
             Assert.assertTrue("An IO exception was encountered while reading PurduePete&SophiaRocks-DMFile.txt\n" +
@@ -162,12 +178,13 @@ public class TestCaseUser {
         } catch (Exception e) {
             Assert.assertTrue("An unknown exception was encountered", false);
         }
+        actualOutput = lines.get(lines.size() - 1);
+        System.out.println(actualOutput);
 
         Assert.assertTrue("Make sure sendMessage is writing correctly to the file!",
                 input.toString().equals(actualOutput));
         //this will throw error if run multiple times & the files containing the DMs are not deleted before running
         // every subsequent time
-
 
     }
 
@@ -199,6 +216,45 @@ public class TestCaseUser {
         peteDMs.add(tinyTim);
         Assert.assertEquals("Make sure friends can message even if they have message restrictions!",
                 peteDMs, pete.getPeopleDMing());
+    }
+
+    @Test
+    public void testRemovingDMs() {
+        final User pete = new User("PurduePete", "BoilerUp!", false, false);
+        final User tinyTim = new User("Squat", "mouse", false, false);
+
+        TextMessage peteTest = new TextMessage("hi friend! How are you?", pete, tinyTim);
+        pete.sendMessage(peteTest);
+        TextMessage removeTest = new TextMessage("I'm fine.", tinyTim, pete);
+        tinyTim.sendMessage(removeTest);
+        tinyTim.deleteMessage(removeTest);
+        ArrayList<Message> actual = new ArrayList<Message>();
+        ArrayList<File> files = tinyTim.getDMFiles();
+        ArrayList<User> tinyTimDMing = tinyTim.getPeopleDMing();
+        File f;
+        int index = -1;
+        for (int i = 0; i < tinyTimDMing.size(); i++) {
+            if (tinyTimDMing.get(i).equals(pete)) {
+                index = i;
+                i = tinyTimDMing.size();
+            }
+        }
+        f = files.get(index);
+
+        try (BufferedReader bfr = new BufferedReader(new FileReader(f))) {
+            while (true) {
+                String line = bfr.readLine();
+                if (line == null) {
+                    break;
+                }
+                Message m = Message.convertToMessage(line);
+                actual.add(m);
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        Assert.assertTrue("Make sure removing DMs works properly!", !actual.contains(removeTest));
     }
 
     @Test
