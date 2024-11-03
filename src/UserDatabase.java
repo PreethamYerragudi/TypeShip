@@ -20,7 +20,7 @@ import java.util.ArrayList;
 public class UserDatabase implements UserDatabaseInterface {
 
     public static ArrayList<User> allUsers; //ArrayList of all the users in the database
-    public Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
+    public static Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
 
     public UserDatabase() {
         allUsers = new ArrayList<>();
@@ -57,8 +57,12 @@ public class UserDatabase implements UserDatabaseInterface {
 
     //Same method as above, but it takes an ArrayList of users instead of a fileName
     public void readUsers(ArrayList<User> givenUsers) {
-        for (User u : givenUsers) {
-            allUsers.add(u);
+        try {
+            for (User u : givenUsers) {
+                allUsers.add(u);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -73,16 +77,25 @@ public class UserDatabase implements UserDatabaseInterface {
 
     //Adds the given User to static field ArrayList allUsers
     public void addUser(User newUser) {
-        synchronized (mainLock) {
-            allUsers.add(newUser);
+        try {
+            synchronized (mainLock) {
+                allUsers.add(newUser);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
+
     }
 
     //Adds given Users to static field ArrayList allUsers (PLURAL version of previous methods)
     public void addUsers(ArrayList<User> usersToAdd) {
-        synchronized (mainLock) {
-            for (User u : usersToAdd)
-                allUsers.add(u);
+        try {
+            synchronized (mainLock) {
+                for (User u : usersToAdd)
+                    allUsers.add(u);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

@@ -84,6 +84,12 @@ public class RunUserDatabaseTest {
     }
 
     @Test
+    public void testConstructor() {
+        final UserDatabase mainDatabase = new UserDatabase();
+        Assert.assertEquals("Ensure constructor initializes allUsers", mainDatabase.getAllUsers(), new ArrayList<String>());
+    }
+
+    @Test
     public void testReadUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
