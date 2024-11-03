@@ -38,6 +38,7 @@ public class User implements UserInterface {
         this.DMFiles = new ArrayList<File>();
         this.verified = false;
         this.messageRestriction = false;
+        this.pfpLocation = null;
     }
 
     // contructor
@@ -50,6 +51,7 @@ public class User implements UserInterface {
         this.blocked = new ArrayList<User>();
         this.peopleDMing = new ArrayList<User>();
         this.DMFiles = new ArrayList<File>();
+        this.pfpLocation = null;
     }
 
     // returns username
