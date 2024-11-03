@@ -10,7 +10,7 @@ import java.util.ArrayList;
  *
  */
 
-//implements MessageDatabaseInterace
+//implements MessageDatabaseInterface
 public class MessageDatabase implements MessageDatabaseInterface {
 
     /***** Instantiates variables *****/
