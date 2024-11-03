@@ -24,7 +24,7 @@ public class User implements UserInterface {
     private String pfpLocation; // holds location to where photo for profile photo is stored
     private boolean verified; // a boolean stating whether a user is verified - true means verified, false means
     // unverified
-    private boolean messageRestriction; //a boolean stating whether the user restricts messages to only friends or
+    private boolean messageRestriction; // a boolean stating whether the user restricts messages to only friends or
     // allows all users to exchange DMs with current user. true means restricted to friends, false means everyone
 
     //default constructor
@@ -90,6 +90,16 @@ public class User implements UserInterface {
     // sets messageRestriction to boolean parameter
     public void setMessageRestriction(boolean messageRestriction) {
         this.messageRestriction = messageRestriction;
+    }
+
+    // returns pfpLocation
+    public String getPfpLocation() {
+        return pfpLocation;
+    }
+
+    // sets pfpLocation
+    public void setPfpLocation(String pfpLocation) {
+        this.pfpLocation = pfpLocation;
     }
 
     // adds User f to current user's friends list, and adds current user to User f's friends list automatically

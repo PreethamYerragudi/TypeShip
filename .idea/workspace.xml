@@ -5,12 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="66ba48e4-3e7d-4771-8912-3164d1f0607b" name="Changes" comment="created src directory, added User.java file">
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CS180-TeamProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/CS180-TeamProject.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/TestCaseUser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/TestCaseUser.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/UserInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/UserInterface.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -88,7 +85,7 @@
       <updated>1730312673153</updated>
       <workItem from="1730312674939" duration="1089000" />
       <workItem from="1730314061165" duration="7000" />
-      <workItem from="1730669372600" duration="3354000" />
+      <workItem from="1730669372600" duration="4324000" />
     </task>
     <servers />
   </component>
@@ -100,72 +97,72 @@
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/User.java</url>
-          <line>222</line>
+          <line>232</line>
           <option name="timeStamp" value="6" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>183</line>
+          <line>191</line>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>168</line>
+          <line>176</line>
           <option name="timeStamp" value="9" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>181</line>
+          <line>189</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>178</line>
+          <line>186</line>
           <option name="timeStamp" value="11" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>177</line>
+          <line>185</line>
           <option name="timeStamp" value="12" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>170</line>
+          <line>178</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>251</line>
+          <line>259</line>
           <option name="timeStamp" value="14" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>243</line>
+          <line>251</line>
           <option name="timeStamp" value="15" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>238</line>
+          <line>246</line>
           <option name="timeStamp" value="16" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>247</line>
+          <line>255</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>228</line>
+          <line>236</line>
           <option name="timeStamp" value="19" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>229</line>
+          <line>237</line>
           <option name="timeStamp" value="20" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/TestCaseUser.java</url>
-          <line>249</line>
+          <line>257</line>
           <option name="timeStamp" value="21" />
         </line-breakpoint>
       </breakpoints>

@@ -7,7 +7,6 @@ import org.junit.Test;
 import java.io.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.nio.Buffer;
 import java.util.ArrayList;
 
 import static org.junit.Assert.assertEquals;
@@ -115,6 +114,15 @@ public class TestCaseUser {
         test.setMessageRestriction(messageRestrictionExpected);
         Assert.assertFalse("Ensure that the setter method for messageRestriction works!",
                 test.getMessageRestriction());
+    }
+
+    @Test
+    public void testSetterAndGetterPFPLocation() {
+        final String pfpLocation = "src/fakeLocation";
+        User test = new User("test", "testarino", false, false);
+        test.setPfpLocation(pfpLocation);
+        Assert.assertEquals("Ensure that the setter and getter methods work for pfpLocation!", pfpLocation,
+                test.getPfpLocation());
     }
 
     @Test
