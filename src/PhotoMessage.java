@@ -28,10 +28,10 @@ public class PhotoMessage implements Message {
      *
      * @param message the text content of the message
      * @param imagePath the file path of the image associated with the message
-     * @param toUser the recipient of the message
      * @param fromUser the sender of the message
+     * @param toUser the recipient of the message
      */
-    public PhotoMessage(String message, String imagePath, User toUser, User fromUser) {
+    public PhotoMessage(String message, String imagePath, User fromUser, User toUser) {
         this.message = message;
         this.imagePath = imagePath;
         this.toUser = toUser;
@@ -134,7 +134,7 @@ public class PhotoMessage implements Message {
      *         message content, and image path
      */
     public String toString() {
-        return String.format("%s-%s-> %s <ImagePath:%s>", fromUser.getUsername(), toUser.getUsername(), message, imagePath);
+        return String.format("%s-%s-> %s <ImagePath:%s>", fromUser.toString(), toUser.toString(), message, imagePath);
     }
 
 }

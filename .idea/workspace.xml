@@ -5,16 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="Finishing MessageDatabase">
-      <change afterPath="$PROJECT_DIR$/CS180-TeamProject.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TestCaseUser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/UserInterface.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/PhotoMessageTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/TextMessageTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Message.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PhotoMessage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TextMessage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/PhotoMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PhotoMessage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,11 +62,14 @@
   "keyToString": {
     "Application.User.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.PhotoMessageTests.executor": "Run",
+    "JUnit.TestCaseUser.executor": "Run",
+    "JUnit.TextMessageTests.executor": "Run",
     "Repository.Attach.Annotations": "false",
     "Repository.Attach.JavaDocs": "false",
     "Repository.Attach.Sources": "false",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Merging messageDatabase",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/colleenl/24-25/CS180/CS180-TeamProject",
     "node.js.detected.package.eslint": "true",
