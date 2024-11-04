@@ -21,6 +21,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -46,6 +47,10 @@
     &quot;url&quot;: &quot;https://github.com/PreethamYerragudi/CS180-TeamProject.git&quot;,
     &quot;accountId&quot;: &quot;d2d8432e-3a99-4576-977c-7e29989fd670&quot;
   }
+}]]></component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
 }</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -71,7 +76,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/colleenl/24-25/CS180/CS180-TeamProject",
+    "last_opened_file_path": "C:/Users/sjkan/IdeaProjects/CS180-TeamProject",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -109,7 +114,7 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="" />
+      <changelist id="66ba48e4-3e7d-4771-8912-3164d1f0607b" name="Changes" comment="created src directory, added User.java file" />
       <created>1730312673153</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />

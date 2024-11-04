@@ -14,33 +14,33 @@ import java.io.*;
 
 public interface UserInterface {
 
-    public String toString();
+    public String toString(); // returns String version
 
-    public String getUsername();
+    public String getUsername(); // returns username
 
-    public String getPassword();
+    public String getPassword(); // returns password
 
-    public void setPassword(String password);
+    public void setPassword(String password); // set password
 
-    public void setUsername(String username);
+    public void setUsername(String username); // set username
 
-    public boolean addFriend(User f, boolean repeat);
+    public boolean addFriend(User f, boolean repeat); // add User f to friend list
 
-    public boolean removeFriend(User f);
+    public boolean removeFriend(User f); // remove User f from friend list
 
-    public ArrayList<User> getFriends();
+    public ArrayList<User> getFriends(); // returns friend list
 
-    public ArrayList<User> getBlocked();
+    public ArrayList<User> getBlocked(); // returns blocked Users list
 
-    public boolean addBlockedUser(User u);
+    public boolean addBlockedUser(User u); // added User u to blocked users list
 
-    public boolean removeBlockedUser(User u);
+    public boolean removeBlockedUser(User u); // removes User u from blocked users list
 
-    public boolean sendMessage(Message message);
+    public boolean sendMessage(Message message); // sends a message object to another user
 
-    public boolean deleteMessage(Message message);
+    public boolean deleteMessage(Message message); // deletes a sent message object
 
-    public ArrayList<User> getPeopleDMing();
+    public ArrayList<User> getPeopleDMing(); // returns arrayList of people who the current user is DMing
 
     public ArrayList<File> getDMFiles();
 
