@@ -1,18 +1,11 @@
 # **Team Project \- CS 180 \#5**
+Preetham Yerragudi, Sabine Kanz, Colleen Li, Venkata Chelliboyina
+
 
 ## **Description**
 
 Our phase 1 consists of four main branches that we worked on, and eventually merged together. Our Message branch handles creation, deletion, and modification of messages between users. Our User branch handles creation, and modification of Users, implemented using various methods described below. Our UserDatabase branch handles adding, accessing, and removing users from a common database that will soon be linked to a server, and it is being coded to be thread-safe. Our messageDatabase branch takes care of the database that will store all the messages in a thread-safe manner, and will also soon be linked to a server. 
 
-To compile and run the project, please ensure the following files all exist in the src folder:
-
-ADD NAME OF EVERY FILE WE HAVE
-
-To run the project ideally, the following conditions should be followed:  
-Files with user data should be formatted as ‘username,password,verified,messageRestriction’  
-Each line contains one String of the above formatted, representing one user
-
-STUDENT NAME: Submitted X Files on Vocareum   
 Sabine Kanz \- created and developed User.java, UserInterface.java, and TestCaseUser.java
 
 * test cases for the user class are stored in CS180-TeamProject/src/TestCaseUser.java
@@ -20,6 +13,14 @@ Sabine Kanz \- created and developed User.java, UserInterface.java, and TestCase
 Venkata Chelliboyina \- created and developed UserDatabaseInterface.java, UserDatabase.java, and RunUserDatabaseTest.java
 
 * Test cases for the UserDatabase class are stored in CS180-TeamProject/src/RunUserDatabaseTest.java
+
+Preetham Yerragudi \- created and developed Message.java, TextMessage.java, and PhotoMessage.java
+
+* Test cases for the TextMessage and PhotoMessage classes are stored in CS180-TeamProject/src/PhotoMessageTests.java and CS180-TeamProject/src/TextMessageTests.java
+
+Colleen Li \- created and developed MessageDatabaseInterface.java and MessageDatabase.java
+
+* Test cases for the MessageDatabase class is stored in CS180-TeamProject/src/MessageDatabaseTests.java
 
 Message.java (Interface)
 
