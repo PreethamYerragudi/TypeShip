@@ -48,24 +48,6 @@ public class PhotoMessage implements Message {
     }
 
     /**
-     * Gets the recipient of the message.
-     *
-     * @return a User object representing the recipient
-     */
-    public User getToUser() {
-        return toUser;
-    }
-
-    /**
-     * Gets the sender of the message.
-     *
-     * @return a User object representing the sender
-     */
-    public User getFromUser() {
-        return fromUser;
-    }
-
-    /**
      * Sets the message content.
      *
      * @param message a String containing the new message content
@@ -75,12 +57,30 @@ public class PhotoMessage implements Message {
     }
 
     /**
+     * Gets the recipient of the message.
+     *
+     * @return a User object representing the recipient
+     */
+    public User getToUser() {
+        return toUser;
+    }
+
+    /**
      * Sets the recipient of the message.
      *
      * @param toUser a User object representing the new recipient
      */
     public void setToUser(User toUser) {
         this.toUser = toUser;
+    }
+
+    /**
+     * Gets the sender of the message.
+     *
+     * @return a User object representing the sender
+     */
+    public User getFromUser() {
+        return fromUser;
     }
 
     /**

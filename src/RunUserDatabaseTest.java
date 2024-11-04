@@ -86,7 +86,8 @@ public class RunUserDatabaseTest {
     @Test
     public void testConstructor() {
         final UserDatabase mainDatabase = new UserDatabase();
-        Assert.assertEquals("Ensure constructor initializes allUsers", mainDatabase.getAllUsers(), new ArrayList<String>());
+        Assert.assertEquals("Ensure constructor initializes allUsers"
+                , mainDatabase.getAllUsers(), new ArrayList<String>());
     }
 
     /*
@@ -96,13 +97,13 @@ public class RunUserDatabaseTest {
     public void testReadUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
                 "User: Bob, bobthebuilder, verified = false, messageRestriction = false\n" +
                 "User: George, curious123, verified = false, messageRestriction = false\n" +
                 "User: Harold, wonderful101, verified = false, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that readUsers works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that readUsers works!", usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -116,11 +117,11 @@ public class RunUserDatabaseTest {
         newUsers.add(new User("Kendrick", "Lamar123", true, false));
         newUsers.add(new User("Karthik", "Karthik123", false, false));
         mainDatabase.readUsers(newUsers);
-        String usersSample_1 =
+        String usersSample1 =
                 "User: Travis, Scott123, verified = true, messageRestriction = false\n" +
                         "User: Kendrick, Lamar123, verified = true, messageRestriction = false\n" +
                         "User: Karthik, Karthik123, verified = false, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that readUsers works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that readUsers works!", usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -135,7 +136,7 @@ public class RunUserDatabaseTest {
         newUsers.add(new User("Karthik", "Karthik123", false, false));
         mainDatabase.readUsers("usersSample1.txt");
         mainDatabase.addUsers(newUsers);
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
                 "User: Bob, bobthebuilder, verified = false, messageRestriction = false\n" +
@@ -144,7 +145,7 @@ public class RunUserDatabaseTest {
                 "User: Travis, Scott123, verified = true, messageRestriction = false\n" +
                 "User: Kendrick, Lamar123, verified = true, messageRestriction = false\n" +
                 "User: Karthik, Karthik123, verified = false, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that addUsers works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that addUsers works!", usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -155,12 +156,15 @@ public class RunUserDatabaseTest {
     public void testAddUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
         ArrayList<User> newUsers = new ArrayList<User>();
-        newUsers.add(new User("Travis", "Scott123", true, false));
-        newUsers.add(new User("Kendrick", "Lamar123", true, false));
-        newUsers.add(new User("Karthik", "Karthik123", false, false));
+        newUsers.add(new User("Travis", "Scott123"
+                , true, false));
+        newUsers.add(new User("Kendrick", "Lamar123"
+                , true, false));
+        newUsers.add(new User("Karthik", "Karthik123"
+                , false, false));
         mainDatabase.readUsers("usersSample1.txt");
         mainDatabase.addUsers("usersSample2.txt");
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
                 "User: Bob, bobthebuilder, verified = false, messageRestriction = false\n" +
@@ -169,7 +173,7 @@ public class RunUserDatabaseTest {
                 "User: Travis, Scott123, verified = true, messageRestriction = false\n" +
                 "User: Kendrick, Lamar123, verified = true, messageRestriction = false\n" +
                 "User: Karthik, Karthik123, verified = false, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that addUsers works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that addUsers works!", usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -178,17 +182,18 @@ public class RunUserDatabaseTest {
     @Test
     public void testAddUser() {
         final UserDatabase mainDatabase = new UserDatabase();
-        User newUser = new User("Travis", "Scott123", true, false);
+        User newUser = new User("Travis"
+                , "Scott123", true, false);
         mainDatabase.readUsers("usersSample1.txt");
         mainDatabase.addUser(newUser);
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
                 "User: Bob, bobthebuilder, verified = false, messageRestriction = false\n" +
                 "User: George, curious123, verified = false, messageRestriction = false\n" +
                 "User: Harold, wonderful101, verified = false, messageRestriction = false\n" +
                 "User: Travis, Scott123, verified = true, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that addUser works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that addUser works!", usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -197,11 +202,13 @@ public class RunUserDatabaseTest {
     @Test
     public void testViewUser_UserNotFound() {
         final UserDatabase mainDatabase = new UserDatabase();
-        User newUser = new User("Travis", "Scott123", true, false);
+        User newUser = new User("Travis"
+                , "Scott123", true, false);
         mainDatabase.readUsers("usersSample1.txt");
-        String usersSample_1 =
+        String usersSample1 =
                 "user not found";
-        Assert.assertEquals("Ensure that viewUser exception  works!", usersSample_1, mainDatabase.viewUser(newUser.getUsername()));
+        Assert.assertEquals("Ensure that viewUser exception  works!"
+                , usersSample1, mainDatabase.viewUser(newUser.getUsername()));
     }
 
     /*
@@ -212,9 +219,10 @@ public class RunUserDatabaseTest {
     public void testViewUser() {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
-        String usersSample_1 =
+        String usersSample1 =
                 "User: Tanay, nasislike, verified = true, messageRestriction = false";
-        Assert.assertEquals("Ensure that viewUser works!", usersSample_1, mainDatabase.viewUser("Tanay"));
+        Assert.assertEquals("Ensure that viewUser works!"
+                , usersSample1, mainDatabase.viewUser("Tanay"));
     }
 
     /*
@@ -225,11 +233,12 @@ public class RunUserDatabaseTest {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
         ArrayList<User> verifiedList = mainDatabase.getVerifiedOnly();
-        String usersSample_1 =
+        String usersSample1 =
                 "[User: Arnav, ilikecheese24, verified = true, messageRestriction = false, " +
                         "User: Vivek, vivektheman, verified = true, messageRestriction = false, " +
                         "User: Tanay, nasislike, verified = true, messageRestriction = false]";
-        Assert.assertEquals("Ensure that getVerifiedOnly works!", usersSample_1, mainDatabase.getVerifiedOnly().toString());
+        Assert.assertEquals("Ensure that getVerifiedOnly works!"
+                , usersSample1, mainDatabase.getVerifiedOnly().toString());
 
     }
 
@@ -241,9 +250,10 @@ public class RunUserDatabaseTest {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
         User foundUser = mainDatabase.findUser("Arnav");
-        String usersSample_1 =
+        String usersSample1 =
                 "User: Arnav, ilikecheese24, verified = true, messageRestriction = false";
-        Assert.assertEquals("Ensure that findUser works!", usersSample_1, foundUser.toString());
+        Assert.assertEquals("Ensure that findUser works!"
+                , usersSample1, foundUser.toString());
     }
 
     /*
@@ -253,13 +263,14 @@ public class RunUserDatabaseTest {
     public void getAllUsersStringTest() {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample1.txt");
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
                 "User: Bob, bobthebuilder, verified = false, messageRestriction = false\n" +
                 "User: George, curious123, verified = false, messageRestriction = false\n" +
                 "User: Harold, wonderful101, verified = false, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that getAllUsers works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that getAllUsers works!"
+                , usersSample1, mainDatabase.getAllUsersString());
     }
 
     /*
@@ -270,10 +281,14 @@ public class RunUserDatabaseTest {
         final UserDatabase mainDatabase = new UserDatabase();
         mainDatabase.readUsers("usersSample2.txt");
         ArrayList<User> testDatabase = new ArrayList<>();
-        testDatabase.add(new User("Travis", "Scott123", true, false));
-        testDatabase.add(new User("Kendrick", "Lamar123", true, false));
-        testDatabase.add(new User("Karthik", "Karthik123", false, false));
-        Assert.assertEquals("Ensure that getAllUsers works!", testDatabase.toString(), mainDatabase.getAllUsers().toString());
+        testDatabase.add(new User("Travis", "Scott123"
+                , true, false));
+        testDatabase.add(new User("Kendrick", "Lamar123"
+                , true, false));
+        testDatabase.add(new User("Karthik", "Karthik123"
+                , false, false));
+        Assert.assertEquals("Ensure that getAllUsers works!"
+                , testDatabase.toString(), mainDatabase.getAllUsers().toString());
 
     }
 
@@ -288,9 +303,10 @@ public class RunUserDatabaseTest {
         mainDatabase.removeUser("Bob");
         mainDatabase.removeUser("George");
         mainDatabase.removeUser("Harold");
-        String usersSample_1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
+        String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n";
-        Assert.assertEquals("Ensure that removeUser works!", usersSample_1, mainDatabase.getAllUsersString());
+        Assert.assertEquals("Ensure that removeUser works!"
+                , usersSample1, mainDatabase.getAllUsersString());
     }
 
 

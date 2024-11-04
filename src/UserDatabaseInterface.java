@@ -12,9 +12,12 @@ import java.util.ArrayList;
 
 public interface UserDatabaseInterface {
 
-    void readUsers(String filename); //fills allUsers arrayList with data from a file, data arranged by one user per line
+    void readUsers(String filename); //fills allUsers arrayList with data from a file, data arranged by one user per
+    // line
 
-    String viewUser(String username); //finds the User with given username in the database, returns the toString of that User
+    String viewUser(String username); //finds the User with given username in the database,
+    // returns the toString of that
+    // User
 
     void addUser(User newUser); //adds the given user to the database
 

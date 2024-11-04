@@ -2,7 +2,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+/**
+ * PhotoMessageTests.java
+ * <p>
+ * A class with test cases for the PhotoMessagae.java class
+ * <p>
+ * Purdue University - CS180 - Fall 2024
+ *
+ * @author Preetham Yerragudi
+ * @version 11/03/2024
+ */
 class PhotoMessageTests {
 
     private User sender;
@@ -12,9 +21,12 @@ class PhotoMessageTests {
     @BeforeEach
     void setUp() {
         // Set up initial sender, recipient, and photo message
-        sender = new User("senderUsername", "12345", true, false);
-        recipient = new User("recipientUsername", "123456", true, false);
-        photoMessage = new PhotoMessage("Hello, this is a test message!", "img.jpg", sender, recipient);
+        sender = new User("senderUsername"
+                , "12345", true, false);
+        recipient = new User("recipientUsername"
+                , "123456", true, false);
+        photoMessage = new PhotoMessage("Hello, this is a test message!"
+                , "img.jpg", sender, recipient);
     }
 
     @Test
@@ -39,7 +51,8 @@ class PhotoMessageTests {
     @Test
     void testSetToUser() {
         // Test updating the recipient
-        User newRecipient = new User("newRecipientUsername", "2222", true, false);
+        User newRecipient = new User("newRecipientUsername"
+                , "2222", true, false);
         photoMessage.setToUser(newRecipient);
         assertEquals(newRecipient, photoMessage.getToUser());
     }
@@ -53,7 +66,8 @@ class PhotoMessageTests {
     @Test
     void testSetFromUser() {
         // Test updating the sender
-        User newSender = new User("newSenderUsername", "223", true, false);
+        User newSender = new User("newSenderUsername"
+                , "223", true, false);
         photoMessage.setFromUser(newSender);
         assertEquals(newSender, photoMessage.getFromUser());
     }
@@ -61,18 +75,21 @@ class PhotoMessageTests {
     @Test
     void testEquals() {
         // Test equality with another identical PhotoMessage
-        PhotoMessage anotherMessage = new PhotoMessage("Hello, this is a test message!", "img.jpg", sender, recipient);
+        PhotoMessage anotherMessage = new PhotoMessage("Hello, this is a test message!"
+                , "img.jpg", sender, recipient);
         assertEquals(photoMessage, anotherMessage);
 
         // Test non-equality with different attributes
-        PhotoMessage differentMessage = new PhotoMessage("Different message", "image.jpg", sender, recipient);
+        PhotoMessage differentMessage = new PhotoMessage("Different message"
+                , "image.jpg", sender, recipient);
         assertNotEquals(photoMessage, differentMessage);
     }
 
     @Test
     void testToString() {
         // Test the string representation of the photo message
-        String expectedString = String.format("%s-%s-> %s <ImagePath:%s>", sender.toString(), recipient.toString(), "Hello, this is a test message!", "img.jpg");
+        String expectedString = String.format("%s-%s-> %s <ImagePath:%s>"
+                , sender.toString(), recipient.toString(), "Hello, this is a test message!", "img.jpg");
         assertEquals(expectedString, photoMessage.toString());
     }
 }
