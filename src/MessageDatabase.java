@@ -54,6 +54,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
                 line = br.readLine();
             }
 
+            br.close();
+
         } catch (Exception e) {
             //catches exception if user is not found in file
             //catches exception if file of users does not exist
@@ -82,6 +84,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
                 chatArrayList.add(line);
                 line = br.readLine();
             }
+
+            br.close();
 
         } catch (Exception e) {
             //catches exception if chat is not found in file
