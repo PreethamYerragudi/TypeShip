@@ -67,6 +67,16 @@
   "keyToString": {
     "Application.User.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.MessageDatabaseTests.testCreateChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testDeleteChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testFindChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllChats.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllFilesPerUserChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllUsers.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToAll.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToFriendsOnly.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToUsersOnly.executor": "Run",
     "JUnit.PhotoMessageTests.executor": "Run",
     "JUnit.TestCaseUser.executor": "Run",
     "JUnit.TextMessageTests.executor": "Run",
@@ -88,7 +98,57 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.MessageDatabaseTests.testDeleteChat">
+    <configuration name="MessageDatabaseTests.testCreateChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testCreateChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testDeleteChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testDeleteChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testFindChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testFindChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testReadChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testReadChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testSendToUsersOnly" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testSendToUsersOnly" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="CS180-FinalProject" />
       <method v="2">
@@ -102,6 +162,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.MessageDatabaseTests.testDeleteChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testSendToUsersOnly" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testReadChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testCreateChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testFindChat" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -132,7 +201,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730517952303</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="JUnit Tests for MessageDatabase">
+      <option name="closed" value="true" />
+      <created>1730692776011</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1730692776011</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -140,7 +217,9 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Finishing MessageDatabase" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finishing MessageDatabase" />
+    <MESSAGE value="static vars" />
+    <MESSAGE value="JUnit Tests for MessageDatabase" />
+    <option name="LAST_COMMIT_MESSAGE" value="JUnit Tests for MessageDatabase" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
