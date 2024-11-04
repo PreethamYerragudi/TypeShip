@@ -4,17 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="Finishing MessageDatabase">
-      <change afterPath="$PROJECT_DIR$/CS180-TeamProject.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TestCaseUser.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/UserInterface.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="static vars">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Message.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PhotoMessage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/TextMessage.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MessageDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabase.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MessageDatabaseInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabaseInterface.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/MessageDatabaseTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabaseTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,11 +60,21 @@
   "keyToString": {
     "Application.User.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.MessageDatabaseTests.testCreateChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testDeleteChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testFindChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllChats.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllFilesPerUserChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadAllUsers.executor": "Run",
+    "JUnit.MessageDatabaseTests.testReadChat.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToAll.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToFriendsOnly.executor": "Run",
+    "JUnit.MessageDatabaseTests.testSendToUsersOnly.executor": "Run",
     "Repository.Attach.Annotations": "false",
     "Repository.Attach.JavaDocs": "false",
     "Repository.Attach.Sources": "false",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Merging messageDatabase",
+    "git-widget-placeholder": "messageDatabase",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/Users/colleenl/24-25/CS180/CS180-TeamProject",
     "node.js.detected.package.eslint": "true",
@@ -84,7 +88,57 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.MessageDatabaseTests.testDeleteChat">
+    <configuration name="MessageDatabaseTests.testCreateChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testCreateChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testDeleteChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testDeleteChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testFindChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testFindChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testReadChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testReadChat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MessageDatabaseTests.testSendToUsersOnly" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="CS180-TeamProject" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
+      <option name="METHOD_NAME" value="testSendToUsersOnly" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="CS180-FinalProject" />
       <method v="2">
@@ -98,6 +152,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.MessageDatabaseTests.testDeleteChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testSendToUsersOnly" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testReadChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testCreateChat" />
+        <item itemvalue="JUnit.MessageDatabaseTests.testFindChat" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -136,7 +199,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Finishing MessageDatabase" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finishing MessageDatabase" />
+    <MESSAGE value="static vars" />
+    <option name="LAST_COMMIT_MESSAGE" value="static vars" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

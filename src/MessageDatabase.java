@@ -7,7 +7,6 @@ import java.util.ArrayList;
  *
  * @author Colleen Li
  * @version October 30, 2024
- *
  */
 
 //implements MessageDatabaseInterface
@@ -28,15 +27,17 @@ public class MessageDatabase implements MessageDatabaseInterface {
     /***** Constructor *****/
 
     public MessageDatabase(String fileOfUsersIn, String filesPerUserChatIn, String outputOfChat) {
-        this.fileOfUsersIn = fileOfUsersIn;
-        this.filesPerUserChatIn = filesPerUserChatIn;
-        this.outputOfChat = outputOfChat;
+        MessageDatabase.fileOfUsersIn = fileOfUsersIn;
+        MessageDatabase.filesPerUserChatIn = filesPerUserChatIn;
+        MessageDatabase.outputOfChat = outputOfChat;
+        userArrayList = new ArrayList<>();
+        chatArrayList = new ArrayList<>();
     }
 
     /***** METHODS *****/
 
     //reads fileOfUsers text file
-    public boolean readAllUsers(){
+    public boolean readAllUsers() {
         try {
             //reading files
             File file = new File(fileOfUsersIn);
@@ -105,7 +106,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
             //finds all users who are active (not blocked)
             if (status.equals("active") && relationship.equals("user")) {
                 //goes through chat ArrayList to access each txtFile of chat
-                String[] chatArray = chatArrayList.get(i).split(",");
+                String[] chatArray = chatArrayList.get(i - 1).split(",");
                 String txtFile = chatArray[2];
 
                 try {
@@ -122,7 +123,6 @@ public class MessageDatabase implements MessageDatabaseInterface {
                     System.out.println("Message Send Failure");
                     return false;
                 }
-
             }
         }
         return true;
@@ -140,7 +140,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
             //finds all friends
             if (status.equals("active") && relationship.equals("friend")) {
                 //goes through chat ArrayList to access each txtFile of chat
-                String[] chatArray = chatArrayList.get(i).split(",");
+                String[] chatArray = chatArrayList.get(i - 1).split(",");
                 String txtFile = chatArray[2];
 
                 try {
@@ -174,7 +174,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
             //finds all not blocked users
             if (status.equals("active")) {
                 //goes through chat ArrayList to access each txtFile of chat
-                String[] chatArray = chatArrayList.get(i).split(",");
+                String[] chatArray = chatArrayList.get(i - 1).split(",");
                 String txtFile = chatArray[2];
 
                 try {
@@ -217,9 +217,7 @@ public class MessageDatabase implements MessageDatabaseInterface {
         //traverse through chat ArrayList
         for (int i = 0; i < chatArrayList.size(); i++) {
             String[] chatArray = chatArrayList.get(i).split(",");
-            String currentUser = chatArray[0];
             String toUser = chatArray[1];
-            String txtFile = chatArray[2];
 
             //checks if the chat with user already exists
             if (toUser.equals(user.getUsername())) {
@@ -227,20 +225,31 @@ public class MessageDatabase implements MessageDatabaseInterface {
                 return false;
             }
         }
+
         try {
             //continues if chat with User username does not already exist
             String[] chatArray = chatArrayList.getFirst().split(",");
             String currentUser = chatArray[0];
 
+            //writes new chat info into chats txt
+            String newChattxt = currentUser + "&" + user.getUsername() + "-DMFile.txt";
+
+            FileReader fr = new FileReader(filesPerUserChatIn);
+            BufferedReader br = new BufferedReader(fr);
+            String line = br.readLine();
+
             File file = new File(filesPerUserChatIn);
             FileWriter fw = new FileWriter(file);
             BufferedWriter bw = new BufferedWriter(fw);
 
-            //writes new chat info into chats txt
-            String newChattxt = currentUser + "-" + user.getUsername() + ".txt";
-            bw.write(currentUser + "," + user.getUsername() + "," + newChattxt);
+            while (line != null) {
+                line = br.readLine();
+            }
+            bw.write(currentUser + "," + user.getUsername() + "," + newChattxt + "\n");
 
+            br.close();
             bw.close();
+
             //adds to ArrayList
             chatArrayList.add(newChattxt);
         } catch (Exception e) {
@@ -352,37 +361,30 @@ public class MessageDatabase implements MessageDatabaseInterface {
 
     //reads the chat with a specific user
     public boolean readChat(User user) {
-        //traverse through chat ArrayList to find user
-        for (int i = 0; i < chatArrayList.size(); i++) {
-            String[] chatArray = chatArrayList.get(i).split(",");
-            String toUser = chatArray[1];
-            String txtFile = chatArray[2];
+        try {
+            //read the chat
+            String txtFile = findChat(user);
+            File file = new File(txtFile);
+            FileReader fr = new FileReader(file);
+            BufferedReader br = new BufferedReader(fr);
 
-            //if the user is correct
-            if (toUser.equals(user.getUsername())) {
-                try {
-                    //read the chat
-                    File file = new File(txtFile);
-                    FileReader fr = new FileReader(file);
-                    BufferedReader br = new BufferedReader(fr);
+            FileWriter fw = new FileWriter(outputOfChat);
+            BufferedWriter bw = new BufferedWriter(fw);
 
-                    FileWriter fw = new FileWriter(outputOfChat);
-                    BufferedWriter bw = new BufferedWriter(fw);
+            String line = br.readLine();
 
-                    String line = br.readLine();
-
-                    //write the chat into outputOfChat
-                    while (line != null) {
-                        bw.write(line + "\n");
-                        line = br.readLine();
-                    }
-
-                    br.close();
-                    bw.close();
-                } catch (Exception e) {
-                    System.out.println("Failed to Read Chat");
-                }
+            //write the chat into outputOfChat
+            while (line != null) {
+                bw.write(line + "\n");
+                line = br.readLine();
             }
+
+            br.close();
+            bw.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Failed to Read Chat");
+            return false;
         }
 
         return true;

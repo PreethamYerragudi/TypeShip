@@ -6,7 +6,6 @@ import java.io.*;
  *
  * @author Colleen Li
  * @version October 30, 2024
- *
  */
 
 interface MessageDatabaseInterface {
@@ -20,18 +19,21 @@ interface MessageDatabaseInterface {
 
     //adds message to each chat (txt files) if user is classified as user
     //skips blocked users
+    //returns true if sent, false if not
     boolean sendToUsersOnly(String message);
 
     //adds message to each chat (txt files) if user is friend
     //friends shouldn't be blocked
+    //returns true if sent, false if not
     boolean sendToFriendsOnly(String message);
 
     //adds message to each chat (txt files)- friends and users
     //skips blocked users
+    //returns true if sent, false if not
     boolean sendToAll(String message);
 
     //finds if there is a chat with the User user
-    //returns true if found; false if not found
+    //returns txt file of the chat with the user if found
     String findChat(User username);
 
     //creates a new chat with the user
