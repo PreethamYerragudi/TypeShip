@@ -6,15 +6,13 @@ import java.util.ArrayList;
 
 /**
  * Team Project CS 180 - Direct Messaging
- *
+ * <p>
  * This is the UserDatabase file, this is the
  * class that initializes the main database that
  * clients feed into in a thread-safe manner
  *
  * @author Venkata Chelliboyina, CS 180
- *
  * @version November 1, 2024
- *
  */
 
 public class UserDatabase implements UserDatabaseInterface {
@@ -31,6 +29,11 @@ public class UserDatabase implements UserDatabaseInterface {
     Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String in a user constructor!
     Reads them into the ArrayList instance field allUsers
      */
+
+    public static void main(String[] args) {
+        UserDatabase mainUserDatabase = new UserDatabase();
+        mainUserDatabase.readUsers("usersSample1.txt");
+    }
 
     public void readUsers(String filename) {
 
@@ -175,11 +178,6 @@ public class UserDatabase implements UserDatabaseInterface {
             }
         }
         return false;
-    }
-
-    public static void main (String[] args) {
-        UserDatabase mainUserDatabase = new UserDatabase();
-        mainUserDatabase.readUsers("usersSample1.txt");
     }
 
 }

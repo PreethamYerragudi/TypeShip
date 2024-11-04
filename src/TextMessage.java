@@ -1,6 +1,6 @@
 /**
  * TextMessage Class
- *
+ * <p>
  * This class represents a text-only message. It implements the Message interface
  * and provides methods to set and get message content, sender, and recipient.
  *
@@ -21,9 +21,9 @@ public class TextMessage implements Message {
     /**
      * Constructs a new TextMessage with specified message content, sender, and recipient.
      *
-     * @param message the text content of the message
+     * @param message  the text content of the message
      * @param fromUser the sender of the message
-     * @param toUser the recipient of the message
+     * @param toUser   the recipient of the message
      */
     public TextMessage(String message, User fromUser, User toUser) {
         this.message = message;
@@ -92,8 +92,7 @@ public class TextMessage implements Message {
      * @return true if the specified object is equal to this TextMessage; false otherwise
      */
     public boolean equals(Object obj) {
-        if (obj instanceof TextMessage) {
-            TextMessage other = (TextMessage) obj;
+        if (obj instanceof TextMessage other) {
             return this.message.equals(other.getMessage())
                     && this.fromUser.equals(other.getFromUser())
                     && this.toUser.equals(other.getToUser());
@@ -105,7 +104,7 @@ public class TextMessage implements Message {
      * Returns a string representation of the TextMessage.
      *
      * @return a String representing this TextMessage, formatted with sender, recipient,
-     *         and message content
+     * and message content
      */
     public String toString() {
         return String.format("%s-%s-> %s", fromUser.toString(), toUser.toString(), message);

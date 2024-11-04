@@ -1,6 +1,6 @@
 /**
  * PhotoMessage Class
- *
+ * <p>
  * This class represents a message that includes both text content and an image path.
  * It implements the Message interface and provides functionality to set and get
  * message content, sender, recipient, and image path.
@@ -26,10 +26,10 @@ public class PhotoMessage implements Message {
      * Constructs a new PhotoMessage with specified message content, image path,
      * sender, and recipient.
      *
-     * @param message the text content of the message
+     * @param message   the text content of the message
      * @param imagePath the file path of the image associated with the message
-     * @param fromUser the sender of the message
-     * @param toUser the recipient of the message
+     * @param fromUser  the sender of the message
+     * @param toUser    the recipient of the message
      */
     public PhotoMessage(String message, String imagePath, User fromUser, User toUser) {
         this.message = message;
@@ -117,8 +117,7 @@ public class PhotoMessage implements Message {
      * @return true if the specified object is equal to this PhotoMessage; false otherwise
      */
     public boolean equals(Object obj) {
-        if (obj instanceof PhotoMessage) {
-            PhotoMessage other = (PhotoMessage) obj;
+        if (obj instanceof PhotoMessage other) {
             return this.message.equals(other.getMessage())
                     && this.imagePath.equals(other.getImagePath())
                     && this.toUser.equals(other.getToUser())
@@ -131,7 +130,7 @@ public class PhotoMessage implements Message {
      * Returns a string representation of the PhotoMessage.
      *
      * @return a String representing this PhotoMessage, formatted with sender, recipient,
-     *         message content, and image path
+     * message content, and image path
      */
     public String toString() {
         return String.format("%s-%s-> %s <ImagePath:%s>", fromUser.toString(), toUser.toString(), message, imagePath);

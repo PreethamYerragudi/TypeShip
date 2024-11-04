@@ -10,13 +10,11 @@ import java.util.ArrayList;
 
 /**
  * Team Project CS 180 - Direct Messaging
- *
+ * <p>
  * This is the JUnit Test File for UserDatabase
  *
  * @author Venkata Chelliboyina, CS 180
- *
  * @version November 1, 2024
- *
  */
 
 public class RunUserDatabaseTest {
@@ -120,8 +118,8 @@ public class RunUserDatabaseTest {
         mainDatabase.readUsers(newUsers);
         String usersSample_1 =
                 "User: Travis, Scott123, verified = true, messageRestriction = false\n" +
-                "User: Kendrick, Lamar123, verified = true, messageRestriction = false\n" +
-                "User: Karthik, Karthik123, verified = false, messageRestriction = false\n";
+                        "User: Kendrick, Lamar123, verified = true, messageRestriction = false\n" +
+                        "User: Karthik, Karthik123, verified = false, messageRestriction = false\n";
         Assert.assertEquals("Ensure that readUsers works!", usersSample_1, mainDatabase.getAllUsersString());
     }
 
@@ -275,7 +273,7 @@ public class RunUserDatabaseTest {
         testDatabase.add(new User("Travis", "Scott123", true, false));
         testDatabase.add(new User("Kendrick", "Lamar123", true, false));
         testDatabase.add(new User("Karthik", "Karthik123", false, false));
-        Assert.assertEquals("Ensure that getAllUsers works!",testDatabase.toString(), mainDatabase.getAllUsers().toString());
+        Assert.assertEquals("Ensure that getAllUsers works!", testDatabase.toString(), mainDatabase.getAllUsers().toString());
 
     }
 
@@ -294,7 +292,6 @@ public class RunUserDatabaseTest {
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n";
         Assert.assertEquals("Ensure that removeUser works!", usersSample_1, mainDatabase.getAllUsersString());
     }
-
 
 
 }

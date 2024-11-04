@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /**
  * Message Interface
- *
+ * <p>
  * This interface provides methods to get and set message content, sender, and recipient.
  * It also includes a utility method to convert a String into a Message object
  *
@@ -14,70 +14,13 @@ import java.util.Objects;
 public interface Message {
 
     /**
-     * Gets the message content.
-     *
-     * @return a String representing the message content
-     */
-    public String getMessage();
-
-    /**
-     * Sets the message content.
-     *
-     * @param message a String containing the new message content
-     */
-    public void setMessage(String message);
-
-    /**
-     * Gets the user who sent the message.
-     *
-     * @return a User object representing the sender
-     */
-    public User getFromUser();
-
-    /**
-     * Sets the user who sent the message.
-     *
-     * @param user a User object representing the sender
-     */
-    public void setFromUser(User user);
-
-    /**
-     * Sets the user who will receive the message.
-     *
-     * @param user a User object representing the recipient
-     */
-    public void setToUser(User user);
-
-    /**
-     * Gets the user who will receive the message.
-     *
-     * @return a User object representing the recipient
-     */
-    public User getToUser();
-
-    /**
-     * Compares this message with another object for equality.
-     *
-     * @param message the object to be compared
-     * @return true if the object is equal to this message; false otherwise
-     */
-    public boolean equals(Object message);
-
-    /**
-     * Returns a string representation of the message.
-     *
-     * @return a String representing this message
-     */
-    public String toString();
-
-    /**
-     * Converts a formatted String into a Message object. If the string contains an 
+     * Converts a formatted String into a Message object. If the string contains an
      * "ImagePath", it creates a PhotoMessage; otherwise, it creates a TextMessage.
      *
      * @param message a formatted String representing the message
      * @return a Message object (either TextMessage or PhotoMessage) based on the content
      */
-    public static Message convertToMessage(String message) {
+    static Message convertToMessage(String message) {
 
         // Check if the message contains an image path, indicating it's a PhotoMessage
         if (message.contains("ImagePath")) {
@@ -138,4 +81,61 @@ public interface Message {
             return new TextMessage(msg, fromUser, toUser);
         }
     }
+
+    /**
+     * Gets the message content.
+     *
+     * @return a String representing the message content
+     */
+    String getMessage();
+
+    /**
+     * Sets the message content.
+     *
+     * @param message a String containing the new message content
+     */
+    void setMessage(String message);
+
+    /**
+     * Gets the user who sent the message.
+     *
+     * @return a User object representing the sender
+     */
+    User getFromUser();
+
+    /**
+     * Sets the user who sent the message.
+     *
+     * @param user a User object representing the sender
+     */
+    void setFromUser(User user);
+
+    /**
+     * Gets the user who will receive the message.
+     *
+     * @return a User object representing the recipient
+     */
+    User getToUser();
+
+    /**
+     * Sets the user who will receive the message.
+     *
+     * @param user a User object representing the recipient
+     */
+    void setToUser(User user);
+
+    /**
+     * Compares this message with another object for equality.
+     *
+     * @param message the object to be compared
+     * @return true if the object is equal to this message; false otherwise
+     */
+    boolean equals(Object message);
+
+    /**
+     * Returns a string representation of the message.
+     *
+     * @return a String representing this message
+     */
+    String toString();
 }

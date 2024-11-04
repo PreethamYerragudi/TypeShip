@@ -4,225 +4,44 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="Finishing MessageDatabase">
-      <change afterPath="$PROJECT_DIR$/src/PhotoMessageTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/TextMessageTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/CS180-TeamProject.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/PhotoMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PhotoMessage.java" afterDir="false" />
+    <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/PhotoMessageTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/PhotoMessageTests.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Class" />
-        <option value="Interface" />
-      </list>
-    </option>
-  </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="UserDatabaseBranch" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;history&quot;: [
-    {
-      &quot;state&quot;: &quot;OPEN&quot;,
-      &quot;assignee&quot;: &quot;colleen-li&quot;,
-      &quot;author&quot;: &quot;VenPrograms&quot;
-    }
-  ],
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;colleen-li&quot;,
-    &quot;author&quot;: &quot;VenPrograms&quot;
-  }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/PreethamYerragudi/CS180-TeamProject.git&quot;,
-    &quot;accountId&quot;: &quot;d2d8432e-3a99-4576-977c-7e29989fd670&quot;
-  }
-}]]></component>
-  <component name="KubernetesApiPersistence">{}</component>
-  <component name="KubernetesApiProvider">{
-  &quot;isMigrated&quot;: true
-}</component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 2
-}</component>
-  <component name="ProjectId" id="2oAW4yx5n82FNKpQlyWypoceAyP" />
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.User.executor": "Run",
-    "Downloaded.Files.Path.Enabled": "false",
-    "JUnit.MessageDatabaseTests.testCreateChat.executor": "Run",
-    "JUnit.MessageDatabaseTests.testDeleteChat.executor": "Run",
-    "JUnit.MessageDatabaseTests.testFindChat.executor": "Run",
-    "JUnit.MessageDatabaseTests.testReadAllChats.executor": "Run",
-    "JUnit.MessageDatabaseTests.testReadAllFilesPerUserChat.executor": "Run",
-    "JUnit.MessageDatabaseTests.testReadAllUsers.executor": "Run",
-    "JUnit.MessageDatabaseTests.testReadChat.executor": "Run",
-    "JUnit.MessageDatabaseTests.testSendToAll.executor": "Run",
-    "JUnit.MessageDatabaseTests.testSendToFriendsOnly.executor": "Run",
-    "JUnit.MessageDatabaseTests.testSendToUsersOnly.executor": "Run",
     "JUnit.PhotoMessageTests.executor": "Run",
-    "JUnit.TestCaseUser.executor": "Run",
-    "JUnit.TextMessageTests.executor": "Run",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/sjkan/IdeaProjects/CS180-TeamProject",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "vue.rearranger.settings.migration": "true"
+    "git-widget-placeholder": "main"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.MessageDatabaseTests.testDeleteChat">
-    <configuration name="MessageDatabaseTests.testCreateChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CS180-TeamProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
-      <option name="METHOD_NAME" value="testCreateChat" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="MessageDatabaseTests.testDeleteChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CS180-TeamProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
-      <option name="METHOD_NAME" value="testDeleteChat" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="MessageDatabaseTests.testFindChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CS180-TeamProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
-      <option name="METHOD_NAME" value="testFindChat" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="MessageDatabaseTests.testReadChat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CS180-TeamProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
-      <option name="METHOD_NAME" value="testReadChat" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="MessageDatabaseTests.testSendToUsersOnly" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="CS180-TeamProject" />
-      <option name="PACKAGE_NAME" value="" />
-      <option name="MAIN_CLASS_NAME" value="MessageDatabaseTests" />
-      <option name="METHOD_NAME" value="testSendToUsersOnly" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
+  <component name="RunManager">
     <configuration default="true" type="JetRunConfigurationType">
-      <module name="CS180-FinalProject" />
+      <module name="CS180-TeamProject" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="CS180-FinalProject" />
+      <module name="CS180-TeamProject" />
       <option name="filePath" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="JUnit.MessageDatabaseTests.testDeleteChat" />
-        <item itemvalue="JUnit.MessageDatabaseTests.testSendToUsersOnly" />
-        <item itemvalue="JUnit.MessageDatabaseTests.testReadChat" />
-        <item itemvalue="JUnit.MessageDatabaseTests.testCreateChat" />
-        <item itemvalue="JUnit.MessageDatabaseTests.testFindChat" />
-      </list>
-    </recent_temporary>
   </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.20224.419" />
-        <option value="bundled-js-predefined-d6986cc7102b-410509235cf1-JavaScript-IU-242.20224.419" />
-      </set>
-    </attachedChunks>
-  </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="66ba48e4-3e7d-4771-8912-3164d1f0607b" name="Changes" comment="created src directory, added User.java file" />
-      <created>1730312673153</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1730312673153</updated>
-      <workItem from="1730312674939" duration="1089000" />
-      <workItem from="1730314061165" duration="7000" />
-      <workItem from="1730650787809" duration="1364000" />
-      <workItem from="1730652156579" duration="811000" />
-    </task>
-    <task id="LOCAL-00001" summary="Finishing MessageDatabase">
-      <option name="closed" value="true" />
-      <created>1730517952303</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1730517952303</updated>
-    </task>
-    <task id="LOCAL-00002" summary="JUnit Tests for MessageDatabase">
-      <option name="closed" value="true" />
-      <created>1730692776011</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1730692776011</updated>
-    </task>
-    <option name="localTasksCounter" value="3" />
     <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="Finishing MessageDatabase" />
-    <MESSAGE value="static vars" />
-    <MESSAGE value="JUnit Tests for MessageDatabase" />
-    <option name="LAST_COMMIT_MESSAGE" value="JUnit Tests for MessageDatabase" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
 </project>
