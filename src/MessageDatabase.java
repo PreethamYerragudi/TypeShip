@@ -12,15 +12,15 @@ import java.util.ArrayList;
 //implements MessageDatabaseInterface
 public class MessageDatabase implements MessageDatabaseInterface {
 
+    //ArrayList containing every user
+    static ArrayList<String> userArrayList;
+    //ArrayList containing txt file names corresponding to chat
+    static ArrayList<String> chatArrayList;
     /***** Instantiates variables *****/
     //text file of every user
     private static String fileOfUsersIn;
-    //ArrayList containing every user
-    static ArrayList<String> userArrayList;
     //text file of txt file names corresponding to a chat
     private static String filesPerUserChatIn;
-    //ArrayList containing txt file names corresponding to chat
-    static ArrayList<String> chatArrayList;
     //file to output into
     private static String outputOfChat;
 
