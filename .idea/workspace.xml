@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="static vars">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MessageDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabase.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MessageDatabaseInterface.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabaseInterface.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/MessageDatabaseTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/MessageDatabaseTests.java" afterDir="false" />
+    <list default="true" id="37273937-a52c-4c82-8f09-20dcca0992a4" name="Changes" comment="JUnit Tests for MessageDatabase">
+      <change beforePath="$PROJECT_DIR$/MotherGothel&amp;stevarino-DMFile.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -191,7 +188,15 @@
       <option name="project" value="LOCAL" />
       <updated>1730517952303</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="JUnit Tests for MessageDatabase">
+      <option name="closed" value="true" />
+      <created>1730692776011</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1730692776011</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -200,7 +205,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Finishing MessageDatabase" />
     <MESSAGE value="static vars" />
-    <option name="LAST_COMMIT_MESSAGE" value="static vars" />
+    <MESSAGE value="JUnit Tests for MessageDatabase" />
+    <option name="LAST_COMMIT_MESSAGE" value="JUnit Tests for MessageDatabase" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
