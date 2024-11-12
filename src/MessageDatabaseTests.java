@@ -27,7 +27,8 @@ public class MessageDatabaseTests {
         try {
             //sets up userTextFile.txt with prewritten users
             File users = new File("userTestFile.txt");
-            BufferedWriter writer = new BufferedWriter(new FileWriter(users));
+            BufferedWriter writer =
+                    new BufferedWriter(new FileWriter(users));
             writer.write("hungryPanda,blocked,user\n");
             writer.write("joyfulCaterpillar,active,friend\n");
             writer.write("sereneSong,active,user\n");
@@ -39,33 +40,45 @@ public class MessageDatabaseTests {
 
             //sets up chatTestFile.txt with prewritten chats
             File chats = new File("chatTestFile.txt");
-            BufferedWriter writerTwo = new BufferedWriter(new FileWriter(chats));
-            writerTwo.write("hungryPanda,joyfulCaterpillar,hungryPanda&joyfulCaterpillar-DMFile.txt\n");
-            writerTwo.write("hungryPanda,sereneSong,hungryPanda&sereneSong-DMFile.txt\n");
-            writerTwo.write("hungryPanda,bassMusician,hungryPanda&bassMusician-DMFile.txt\n");
-            writerTwo.write("hungryPanda,rainbowHedgehog,hungryPanda&rainbowHedgehog-DMFile.txt\n");
-            writerTwo.write("hungryPanda,wildflowers,hungryPanda&wildflowers-DMFile.txt\n");
-            writerTwo.write("hungryPanda,tinyComputer,hungryPanda&tinyComputer-DMFile.txt\n");
+            BufferedWriter writerTwo =
+                    new BufferedWriter(new FileWriter(chats));
+            writerTwo.write("hungryPanda,joyfulCaterpillar," +
+                    "hungryPanda&joyfulCaterpillar-DMFile.txt\n");
+            writerTwo.write("hungryPanda,sereneSong," +
+                    "hungryPanda&sereneSong-DMFile.txt\n");
+            writerTwo.write("hungryPanda,bassMusician," +
+                    "hungryPanda&bassMusician-DMFile.txt\n");
+            writerTwo.write("hungryPanda,rainbowHedgehog," +
+                    "hungryPanda&rainbowHedgehog-DMFile.txt\n");
+            writerTwo.write("hungryPanda,wildflowers," +
+                    "hungryPanda&wildflowers-DMFile.txt\n");
+            writerTwo.write("hungryPanda,tinyComputer," +
+                    "hungryPanda&tinyComputer-DMFile.txt\n");
             writerTwo.close();
 
-            File outputTestFile = new File("outputTestFile.txt");
+            File outputTestFile = new File
+                    ("outputTestFile.txt");
         } catch (Exception e) {
-            //if the [fileOfUsersIn] and [filesPerUserChatIn] files were unable to be created
+            //if the [fileOfUsersIn] and [filesPerUserChatIn]
+            // files were unable to be created
             System.out.println("set up failed");
         }
 
         //creates MessageDatabase object
-        db = new MessageDatabase("userTestFile.txt", "chatTestFile.txt", "outputTestFile.txt");
+        db = new MessageDatabase("userTestFile.txt",
+                "chatTestFile.txt", "outputTestFile.txt");
     }
 
-    //checks to see if readAllUsers() works correctly through "userTestFile.txt"
+    //checks to see if readAllUsers() works
+    // correctly through "userTestFile.txt"
     @Test(timeout = 1000)
     public void testReadAllUsers() {
         boolean res = db.readAllUsers();
         assertTrue(res);
     }
 
-    //checks to see if readAllFilesPerUserChat() works correctly through "chatTestFile.txt"
+    //checks to see if readAllFilesPerUserChat() works
+    // correctly through "chatTestFile.txt"
     @Test(timeout = 1000)
     public void testReadAllFilesPerUserChat() {
         boolean res = db.readFilesPerUserChat();
@@ -73,7 +86,8 @@ public class MessageDatabaseTests {
     }
 
 
-    //tests sendToUserOnly() sends message to users only who are not blocked
+    //tests sendToUserOnly() sends message to
+    //users only who are not blocked
     @Test(timeout = 1000)
     public void testSendToUsersOnly() {
         //reads users and chats from the files passed through constructor
@@ -84,7 +98,8 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader("hungryPanda&sereneSong-DMFile.txt");
+            FileReader fr = new FileReader
+                    ("hungryPanda&sereneSong-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {
@@ -113,7 +128,8 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader("hungryPanda&wildflowers-DMFile.txt");
+            FileReader fr = new FileReader
+                    ("hungryPanda&wildflowers-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {
@@ -142,7 +158,8 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader("hungryPanda&bassMusician-DMFile.txt");
+            FileReader fr = new FileReader
+                    ("hungryPanda&bassMusician-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {
@@ -166,7 +183,8 @@ public class MessageDatabaseTests {
         //reads users and chats from the files passed through constructor
         boolean users = db.readAllUsers();
         boolean chats = db.readFilesPerUserChat();
-        String res = db.findChat(new User("wildflowers", "flowersAreAwesome", false, false));
+        String res = db.findChat(new User("wildflowers",
+                "flowersAreAwesome", false, false));
 
         //checks that the correct file is found
         assertEquals("hungryPanda&wildflowers-DMFile.txt", res);
@@ -180,7 +198,8 @@ public class MessageDatabaseTests {
         boolean chats = db.readFilesPerUserChat();
         String output = "";
 
-        boolean res = db.createChat(new User("bennyfankie", "benfrankkite", true, false));
+        boolean res = db.createChat(new User("bennyfankie",
+                "benfrankkite", true, false));
 
         try {
             FileReader fr = new FileReader("chatTestFile.txt");
@@ -198,7 +217,9 @@ public class MessageDatabaseTests {
 
         //checks that the correct chat file txt was created
         //checks boolean returned from method
-        assertEquals("hungryPanda,bennyfankie,hungryPanda&bennyfankie-DMFile.txt\n", output);
+        assertEquals("hungryPanda,bennyfankie," +
+                        "hungryPanda&bennyfankie-DMFile.txt\n",
+                output);
         assertTrue(res);
     }
 
@@ -208,7 +229,8 @@ public class MessageDatabaseTests {
         //reads users and chats from the files passed through constructor
         boolean users = db.readAllUsers();
         boolean chats = db.readFilesPerUserChat();
-        boolean res = db.deleteChat(new User("wildflowers", "flowersAreAwesome", false, false));
+        boolean res = db.deleteChat(new User("wildflowers",
+                "flowersAreAwesome", false, false));
 
         //checks boolean from method
         assertTrue(res);
@@ -220,7 +242,8 @@ public class MessageDatabaseTests {
         //reads users and chats from the files passed through constructor
         boolean users = db.readAllUsers();
         boolean chats = db.readFilesPerUserChat();
-        boolean res = db.readChat(new User("wildflowers", "flowersAreAwesome", false, false));
+        boolean res = db.readChat(new User("wildflowers",
+                "flowersAreAwesome", false, false));
         String output = "";
 
         //reads outputTestFile.txt to read the chat between the two users
