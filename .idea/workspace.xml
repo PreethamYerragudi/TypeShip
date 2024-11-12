@@ -4,6 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
+
     <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="Synchronizing MessageDatabase">
       <change afterPath="$PROJECT_DIR$/src/ClientInterface.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
@@ -30,6 +31,7 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "JUnit.PhotoMessageTests.executor": "Run",
