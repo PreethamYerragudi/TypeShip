@@ -1,3 +1,7 @@
+import javax.swing.*;
+import java.io.*;
+import java.net.*;
+
 
 /**
  * CS180-Team Project - Client.java
@@ -11,11 +15,12 @@
  * @version 11/12/2024
  */
 
-public class Client {
-    private String hostName;
-    private String port;
+public class Client implements ClientInterface {
 
     public static void main(String[] args) {
+        try (Socket socket = new Socket("localhost", 4000)) {
+            JOptionPane.showMessageDialog(null, "Connected to server");
 
+        }
     }
 }
