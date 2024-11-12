@@ -1,4 +1,3 @@
-
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
@@ -99,10 +98,8 @@ public class TestCaseUser {
         final boolean verified = true;
         final boolean messageRestriction = false;
         User test = new User(user, pass, verified, messageRestriction);
-        Assert.assertTrue("Ensure that constructor & getter method for username works!",
-                user.equals(test.getUsername()));
-        Assert.assertTrue("Ensure that constructor & getter method for password works!",
-                pass.equals(test.getPassword()));
+        assertEquals("Ensure that constructor & getter method for username works!", user, test.getUsername());
+        assertEquals("Ensure that constructor & getter method for password works!", pass, test.getPassword());
         Assert.assertTrue("Ensure that constructor & getter method for verified works!",
                 (verified == test.getVerified()));
         Assert.assertTrue("Ensure that constructor & getter method for messageRestriction works!",
@@ -123,11 +120,9 @@ public class TestCaseUser {
         Assert.assertFalse("Ensure that the setter method for messageRestriction works!",
                 test.getMessageRestriction());
         test.setUsername("sam");
-        Assert.assertTrue("Ensure that the setter method for the username works!",
-                            test.getUsername().equals("sam"));
+        assertEquals("Ensure that the setter method for the username works!", "sam", test.getUsername());
         test.setPassword("steven56");
-        Assert.assertTrue("Ensure that the setter method for the password works!",
-                          test.getPassword().equals("steven56"));
+        assertEquals("Ensure that the setter method for the password works!", "steven56", test.getPassword());
     }
 
     // this tests the setter and getter methods for the PfpLocation
@@ -202,16 +197,15 @@ public class TestCaseUser {
                 lines.add(in);
             }
         } catch (IOException a) {
-            Assert.assertTrue("An IO exception was encountered while reading PurduePete&SophiaRocks-DMFile.txt\n" +
-                    "Make sure sendMessage is writing to the given file.", false);
+            Assert.fail("An IO exception was encountered while reading PurduePete&SophiaRocks-DMFile.txt\n" +
+                    "Make sure sendMessage is writing to the given file.");
         } catch (Exception e) {
-            Assert.assertTrue("An unknown exception was encountered", false);
+            Assert.fail("An unknown exception was encountered");
         }
         actualOutput = lines.get(lines.size() - 1);
         System.out.println(actualOutput);
 
-        Assert.assertTrue("Make sure sendMessage is writing correctly to the file!",
-                input.toString().equals(actualOutput));
+        assertEquals("Make sure sendMessage is writing correctly to the file!", input.toString(), actualOutput);
         //this will throw error if run multiple times & the files containing the DMs are not deleted before running
         // every subsequent time
 
@@ -287,7 +281,7 @@ public class TestCaseUser {
             e.printStackTrace();
         }
 
-        Assert.assertTrue("Make sure removing DMs works properly!", !actual.contains(removeTest));
+        Assert.assertFalse("Make sure removing DMs works properly!", actual.contains(removeTest));
     }
 
     // tests whether the addPeopleDMing method works by checking
@@ -326,6 +320,6 @@ public class TestCaseUser {
     public void testToString() {
         final User pete = new User("PurduePete", "BoilerUp!", false, true);
         String expected = "User: PurduePete, BoilerUp!, verified = false, messageRestriction = true";
-        Assert.assertTrue("Make sure toString returns correct value!", pete.toString().equals(expected));
+        assertEquals("Make sure toString returns correct value!", pete.toString(), expected);
     }
 }

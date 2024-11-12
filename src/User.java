@@ -14,10 +14,10 @@ import java.io.*;
  */
 
 public class User implements UserInterface {
-    private ArrayList<User> friends; // an arraylist of friended Users
-    private ArrayList<User> blocked; // an arraylist of blocked Users
-    private ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
-    private ArrayList<File> DMFiles; // a parallel arraylist of file names that correspond with Users the
+    private final ArrayList<User> friends; // an arraylist of friended Users
+    private final ArrayList<User> blocked; // an arraylist of blocked Users
+    private final ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
+    private final ArrayList<File> DMFiles; // a parallel arraylist of file names that correspond with Users the
     // the current User has previously DM'd
     private String username; // username of the User
     private String password; // password of the User

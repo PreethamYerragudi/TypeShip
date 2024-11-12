@@ -6,20 +6,19 @@ import java.util.ArrayList;
 
 /**
  * Team Project CS 180 - Direct Messaging
- *
+ * <p>
  * This is the UserDatabase file, this is the
  * class that initializes the main database that
  * clients feed into in a thread-safe manner
  *
  * @author Venkata Chelliboyina, CS 180
- *
  * @version November 1, 2024
- *
  */
 
 public class UserDatabase implements UserDatabaseInterface {
+    //ArrayList of all the users in the database
+    public static ArrayList<User> allUsers;
 
-    public static ArrayList<User> allUsers; //ArrayList of all the users in the database
     public static Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
 
     //Initializes the allUsers arrayList
@@ -28,22 +27,32 @@ public class UserDatabase implements UserDatabaseInterface {
     }
 
     /*
-    Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String in a user constructor!
+    Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String in a user
+     constructor!
     Reads them into the ArrayList instance field allUsers
      */
 
+    public static void main(String[] args) {
+        UserDatabase mainUserDatabase = new UserDatabase();
+        mainUserDatabase.readUsers("usersSample1.txt");
+    }
+
     public void readUsers(String filename) {
 
-        ArrayList<User> readingUsers = new ArrayList<>(); //Makes an ArrayList of users that we read from a file, eventually assigns it to our instance field 'allUsers'
+        ArrayList<User> readingUsers = new ArrayList<>(); //Makes an ArrayList of users that we read from a file,
+        // eventually assigns it to our instance field 'allUsers'
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) { //try with resources automatically closes Buffered Reader br
+        try (BufferedReader br = new BufferedReader(new FileReader(filename))) { //try with resources automatically
+            // closes Buffered Reader br
             int count = 0;
             while (br.readLine() != null)
                 count++;
             BufferedReader br2 = new BufferedReader(new FileReader(filename));
             for (int i = 0; i < count; i++) {
                 String[] newUserData = br2.readLine().split(",");
-                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]), Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their constructor
+                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]),
+                        Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their
+                // constructor
                 // Users in filename are formatted as username,password,verified,messageRestriction\n
             }
 
@@ -100,9 +109,11 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
-    //Adds given Users to static field ArrayList allUsers (overloaded method, this one takes a file of formatted User data, made Thread-Safe
+    //Adds given Users to static field ArrayList allUsers (overloaded method, this one takes a file of formatted User
+    // data, made Thread-Safe
     public void addUsers(String filename) {
-        ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file, eventually assigns it to our instance field 'allUsers'
+        ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file,
+        // eventually assigns it to our instance field 'allUsers'
 
         try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
             int count = 0;
@@ -113,7 +124,9 @@ public class UserDatabase implements UserDatabaseInterface {
             for (int i = 0; i < count; i++) {
 
                 String[] newUserData = br2.readLine().split(",");
-                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]), Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their constructor
+                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]),
+                        Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their
+                // constructor
                 // Users in filename are formatted as username,password,verified,messageRestriction\n
 
             }
@@ -175,11 +188,6 @@ public class UserDatabase implements UserDatabaseInterface {
             }
         }
         return false;
-    }
-
-    public static void main (String[] args) {
-        UserDatabase mainUserDatabase = new UserDatabase();
-        mainUserDatabase.readUsers("usersSample1.txt");
     }
 
 }

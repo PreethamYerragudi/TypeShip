@@ -14,45 +14,45 @@ import java.io.*;
 
 public interface UserInterface {
 
-    public String toString(); // returns String version
+    String toString(); // returns String version
 
-    public String getUsername(); // returns username
+    String getUsername(); // returns username
 
-    public String getPassword(); // returns password
+    String getPassword(); // returns password
 
-    public void setPassword(String password); // set password
+    void setPassword(String password); // set password
 
-    public void setUsername(String username); // set username
+    void setUsername(String username); // set username
 
-    public boolean addFriend(User f, boolean repeat); // add User f to friend list
+    boolean addFriend(User f, boolean repeat); // add User f to friend list
 
-    public boolean removeFriend(User f); // remove User f from friend list
+    boolean removeFriend(User f); // remove User f from friend list
 
-    public ArrayList<User> getFriends(); // returns friend list
+    ArrayList<User> getFriends(); // returns friend list
 
-    public ArrayList<User> getBlocked(); // returns blocked Users list
+    ArrayList<User> getBlocked(); // returns blocked Users list
 
-    public boolean addBlockedUser(User u); // added User u to blocked users list
+    boolean addBlockedUser(User u); // added User u to blocked users list
 
-    public boolean removeBlockedUser(User u); // removes User u from blocked users list
+    boolean removeBlockedUser(User u); // removes User u from blocked users list
 
-    public boolean sendMessage(Message message); // sends a message object to another user
+    boolean sendMessage(Message message); // sends a message object to another user
 
-    public boolean deleteMessage(Message message); // deletes a sent message object
+    boolean deleteMessage(Message message); // deletes a sent message object
 
-    public ArrayList<User> getPeopleDMing(); // returns arrayList of people who the current user is DMing
+    ArrayList<User> getPeopleDMing(); // returns arrayList of people who the current user is DMing
 
-    public ArrayList<File> getDMFiles();
+    ArrayList<File> getDMFiles();
 
-    public boolean addPeopleDMing(User u, String filename, boolean repeat);
+    boolean addPeopleDMing(User u, String filename, boolean repeat);
 
-    public boolean getVerified();
+    boolean getVerified();
 
-    public void setVerified(boolean verified);
+    void setVerified(boolean verified);
 
-    public boolean getMessageRestriction();
+    boolean getMessageRestriction();
 
-    public void setMessageRestriction(boolean messageRestriction);
+    void setMessageRestriction(boolean messageRestriction);
 
-    public boolean equals(User u);
+    boolean equals(User u);
 }
