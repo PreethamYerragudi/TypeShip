@@ -3,14 +3,16 @@ import java.util.ArrayList;
 
 /**
  * MessageDatabase.java
- * Class that contains chats and message functions for all chats
+ * Class that contains chats and
+ * message functions for all chats
  *
  * @author Colleen Li
  * @version October 30, 2024
  */
 
 //implements MessageDatabaseInterface
-public class MessageDatabase implements MessageDatabaseInterface {
+public class MessageDatabase implements
+        MessageDatabaseInterface {
 
     //ArrayList containing every user
     static ArrayList<String> userArrayList;
@@ -24,9 +26,13 @@ public class MessageDatabase implements MessageDatabaseInterface {
     //file to output into
     private static String outputOfChat;
 
+    Object gatekeeper = new Object();
+
+
     /***** Constructor *****/
 
-    public MessageDatabase(String fileOfUsersIn, String filesPerUserChatIn, String outputOfChat) {
+    public MessageDatabase(String fileOfUsersIn,
+                           String filesPerUserChatIn, String outputOfChat) {
         MessageDatabase.fileOfUsersIn = fileOfUsersIn;
         MessageDatabase.filesPerUserChatIn = filesPerUserChatIn;
         MessageDatabase.outputOfChat = outputOfChat;
@@ -119,9 +125,11 @@ public class MessageDatabase implements MessageDatabaseInterface {
                     FileWriter fw = new FileWriter(file);
                     BufferedWriter bw = new BufferedWriter(fw);
 
-                    bw.write(message + "\n");
-                    //closes writer
-                    bw.close();
+                    synchronized (gatekeeper) {
+                        bw.write(message + "\n");
+                    }
+                        //closes writer
+                        bw.close();
                 } catch (Exception e) {
                     //if exception is caught and message can't be sent
                     System.out.println("Message Send Failure");
@@ -152,8 +160,9 @@ public class MessageDatabase implements MessageDatabaseInterface {
                     File file = new File(txtFile);
                     FileWriter fw = new FileWriter(file);
                     BufferedWriter bw = new BufferedWriter(fw);
-
-                    bw.write(message + "\n");
+                    synchronized (gatekeeper) {
+                        bw.write(message + "\n");
+                    }
                     //closes writer
                     bw.close();
                 } catch (Exception e) {
@@ -187,7 +196,9 @@ public class MessageDatabase implements MessageDatabaseInterface {
                     FileWriter fw = new FileWriter(file);
                     BufferedWriter bw = new BufferedWriter(fw);
 
-                    bw.write(message + "\n");
+                    synchronized (gatekeeper) {
+                        bw.write(message + "\n");
+                    }
                     //closes writer
                     bw.close();
                 } catch (Exception e) {
@@ -249,7 +260,9 @@ public class MessageDatabase implements MessageDatabaseInterface {
             while (line != null) {
                 line = br.readLine();
             }
-            bw.write(currentUser + "," + user.getUsername() + "," + newChattxt + "\n");
+            synchronized (gatekeeper) {
+                bw.write(currentUser + "," + user.getUsername() + "," + newChattxt + "\n");
+            }
 
             br.close();
             bw.close();
@@ -270,7 +283,8 @@ public class MessageDatabase implements MessageDatabaseInterface {
             String[] chatArray = chatArrayList.get(i).split(",");
             String toUser = chatArray[1];
 
-            //removes User username from chat ArrayList and user ArrayList if it exists
+            //removes User username from chat ArrayList
+            // and user ArrayList if it exists
             if (toUser.equals(user.getUsername())) {
                 chatArrayList.remove(i);
                 userArrayList.remove(i);
@@ -281,20 +295,25 @@ public class MessageDatabase implements MessageDatabaseInterface {
         //deleting user from user txt file
         try {
             //make copy of user txt file
-            BufferedWriter bw = new BufferedWriter(new FileWriter("copyOfUsersTxt.txt"));
-            BufferedReader br = new BufferedReader(new FileReader(fileOfUsersIn));
-            String line = br.readLine();
-            String[] arrOfLine = line.split(",");
-            String toUser2 = arrOfLine[1];
-            while (line != null) {
-                if (!toUser2.equals(user.getUsername())) {
-                    bw.write(line + "\n");
-                }
-                line = br.readLine();
-            }
+            BufferedWriter bw = new BufferedWriter(
+                    new FileWriter("copyOfUsersTxt.txt"));
+            BufferedReader br = new BufferedReader(
+                    new FileReader(fileOfUsersIn));
 
-            bw.close();
-            br.close();
+            synchronized (gatekeeper) {
+                String line = br.readLine();
+                String[] arrOfLine = line.split(",");
+                String toUser2 = arrOfLine[1];
+                while (line != null) {
+                    if (!toUser2.equals(user.getUsername())) {
+                        bw.write(line + "\n");
+                    }
+                    line = br.readLine();
+                }
+
+                bw.close();
+                br.close();
+            }
 
             //clearing original file
             PrintWriter writer = new PrintWriter(fileOfUsersIn);
@@ -302,13 +321,17 @@ public class MessageDatabase implements MessageDatabaseInterface {
             writer.close();
 
             //writing new content without user into original file
-            BufferedWriter bw2 = new BufferedWriter(new FileWriter(fileOfUsersIn));
-            BufferedReader br2 = new BufferedReader(new FileReader("copyOfUsersTxt.txt"));
-            String line2 = br2.readLine();
+            BufferedWriter bw2 = new BufferedWriter(
+                    new FileWriter(fileOfUsersIn));
+            BufferedReader br2 = new BufferedReader(
+                    new FileReader("copyOfUsersTxt.txt"));
 
-            while (line2 != null) {
-                bw2.write(line2 + "\n");
-                line2 = br2.readLine();
+            synchronized (gatekeeper) {
+                String line2 = br2.readLine();
+                while (line2 != null) {
+                    bw2.write(line2 + "\n");
+                    line2 = br2.readLine();
+                }
             }
 
             bw2.close();
@@ -322,16 +345,21 @@ public class MessageDatabase implements MessageDatabaseInterface {
         //deleting user from chat txt file
         try {
             //make copy of chat txt file
-            BufferedWriter bw = new BufferedWriter(new FileWriter("copyOfChatTxt.txt"));
-            BufferedReader br = new BufferedReader(new FileReader(filesPerUserChatIn));
-            String line = br.readLine();
-            String[] arrOfLine = line.split(",");
-            String toUser2 = arrOfLine[1];
-            while (line != null) {
-                if (!toUser2.equals(user.getUsername())) {
-                    bw.write(line + "\n");
+            BufferedWriter bw = new BufferedWriter(
+                    new FileWriter("copyOfChatTxt.txt"));
+            BufferedReader br = new BufferedReader(
+                    new FileReader(filesPerUserChatIn));
+
+            synchronized (gatekeeper) {
+                String line = br.readLine();
+                String[] arrOfLine = line.split(",");
+                String toUser2 = arrOfLine[1];
+                while (line != null) {
+                    if (!toUser2.equals(user.getUsername())) {
+                        bw.write(line + "\n");
+                    }
+                    line = br.readLine();
                 }
-                line = br.readLine();
             }
 
             bw.close();
@@ -343,13 +371,17 @@ public class MessageDatabase implements MessageDatabaseInterface {
             writer.close();
 
             //writing new content without user into original file
-            BufferedWriter bw2 = new BufferedWriter(new FileWriter(filesPerUserChatIn));
-            BufferedReader br2 = new BufferedReader(new FileReader("copyOfChatTxt.txt"));
-            String line2 = br2.readLine();
+            BufferedWriter bw2 = new BufferedWriter(
+                    new FileWriter(filesPerUserChatIn));
+            BufferedReader br2 = new BufferedReader(
+                    new FileReader("copyOfChatTxt.txt"));
+            synchronized (gatekeeper) {
+                String line2 = br2.readLine();
 
-            while (line2 != null) {
-                bw2.write(line2 + "\n");
-                line2 = br2.readLine();
+                while (line2 != null) {
+                    bw2.write(line2 + "\n");
+                    line2 = br2.readLine();
+                }
             }
 
             bw2.close();
@@ -375,12 +407,14 @@ public class MessageDatabase implements MessageDatabaseInterface {
             FileWriter fw = new FileWriter(outputOfChat);
             BufferedWriter bw = new BufferedWriter(fw);
 
-            String line = br.readLine();
+            synchronized (gatekeeper) {
+                String line = br.readLine();
 
-            //write the chat into outputOfChat
-            while (line != null) {
-                bw.write(line + "\n");
-                line = br.readLine();
+                //write the chat into outputOfChat
+                while (line != null) {
+                    bw.write(line + "\n");
+                    line = br.readLine();
+                }
             }
 
             br.close();
