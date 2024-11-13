@@ -218,7 +218,19 @@ public class MessageDatabaseTests {
 
         //checks that the correct chat file txt was created
         //checks boolean returned from method
-        assertEquals("hungryPanda,bennyfankie," +
+        assertEquals("hungryPanda,joyfulCaterpillar," +
+                        "hungryPanda&joyfulCaterpillar-DMFile.txt\n" +
+                        "hungryPanda,sereneSong," +
+                        "hungryPanda&sereneSong-DMFile.txt\n" +
+                        "hungryPanda,bassMusician," +
+                        "hungryPanda&bassMusician-DMFile.txt\n" +
+                        "hungryPanda,rainbowHedgehog," +
+                        "hungryPanda&rainbowHedgehog-DMFile.txt\n" +
+                        "hungryPanda,wildflowers," +
+                        "hungryPanda&wildflowers-DMFile.txt\n" +
+                        "hungryPanda,tinyComputer," +
+                        "hungryPanda&tinyComputer-DMFile.txt\n" +
+                        "hungryPanda,bennyfankie," +
                         "hungryPanda&bennyfankie-DMFile.txt\n",
                 output);
         assertTrue(res);

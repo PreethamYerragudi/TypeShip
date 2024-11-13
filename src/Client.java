@@ -18,9 +18,12 @@ import java.net.*;
 public class Client implements ClientInterface {
 
     public static void main(String[] args) {
-        try (Socket socket = new Socket("localhost", 4000)) {
-            JOptionPane.showMessageDialog(null, "Connected to server");
+//        try (Socket socket = new Socket("localhost", 4000)) {
+//            JOptionPane.showMessageDialog(null, "Connected to server");
+//
+//        }
+        //Create New User
+        //asks for username and password for login creation
 
-        }
     }
 }
