@@ -32,16 +32,24 @@ public class Client {
             String newUsername = "";
             String newPassword = "";
             pw.println(choice.equals("Log in to Existing User"));
+            pw.flush();
             /****EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
-                username = JOptionPane.showInputDialog(null, "Please enter your username.",
-                        "Username", JOptionPane.QUESTION_MESSAGE);
-                password = JOptionPane.showInputDialog(null, "Please enter your password.",
-                        null, JOptionPane.QUESTION_MESSAGE);
-                //figure out how to communicate to server that asking for either existing user or creating a new user
-                pw.write(username);
-                pw.write(password);
-                pw.flush();
+                while(true) {
+                    username = JOptionPane.showInputDialog(null, "Please enter your username.",
+                            "Username", JOptionPane.QUESTION_MESSAGE);
+                    password = JOptionPane.showInputDialog(null, "Please enter your password.",
+                            null, JOptionPane.QUESTION_MESSAGE);
+                    pw.println(username);
+                    pw.println(password);
+                    pw.flush();
+                    if(bfr.readLine().equals("false")) {
+                        JOptionPane.showMessageDialog(null, "Invalid username or password","Error",JOptionPane.ERROR_MESSAGE);
+                        continue;
+                    }
+                    JOptionPane.showMessageDialog(null, "Successfully logged in", "Info", JOptionPane.INFORMATION_MESSAGE);
+                    break;
+                }
                 //receive boolean back maybe?
                 boolean success = Boolean.parseBoolean(bfr.readLine());
                 while (!success) {

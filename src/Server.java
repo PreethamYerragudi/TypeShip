@@ -23,8 +23,6 @@ public class Server implements Runnable {
         while (true) {
             try {
                 socket = serverSocket.accept();
-                JOptionPane.showMessageDialog(null, "Client Connected",
-                        "Info", JOptionPane.INFORMATION_MESSAGE);
                 Thread client = new Thread(new Server(socket));
                 client.start();
             } catch (Exception e) {
@@ -34,6 +32,7 @@ public class Server implements Runnable {
     }
 
     public void run() {
+        System.out.println("Started");
         try (BufferedReader br = new BufferedReader(new InputStreamReader(client.getInputStream()));
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
             boolean logIn = Boolean.parseBoolean(br.readLine());
@@ -44,15 +43,18 @@ public class Server implements Runnable {
                     String password = br.readLine();
                     user = userDatabase.findUser(username);
                     if (user == null) {
-                        pw.println("User not found");
+                        pw.println("false");
+                        pw.flush();
                         continue;
                     } else {
                         if (!user.getPassword().equals(password)) {
-                            pw.println("Wrong Password");
+                            pw.println("false");
+                            pw.flush();
                             continue;
                         }
                     }
-                    pw.println(user);
+                    System.out.println(user);
+                    pw.println("true");
                     pw.flush();
                     break;
                 }
