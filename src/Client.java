@@ -7,18 +7,20 @@ import java.util.ArrayList;
 /**
  * CS180-Team Project - Client.java
  * <p>
- * A Client class
- * <p>
+ * A Client class that connects users to the server so that Users can sign in to their account, send and receive
+ * messages, block and friend other users, and search for other users.
+ * </p>
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
  * @author Colleen Li
- * @version 11/12/2024
+ * @version 11/14/2024
  */
 
 public class Client {
     private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
-    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
+    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User",
+            "Chat with Users", "See Friend Requests"};
     private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
     private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
     private static String currentUser;
@@ -156,9 +158,9 @@ public class Client {
                         pw.println("search user");
                         pw.println(userSearchingFor);
                         pw.flush();
-                        //server finds username being searched
-                        //if username being searched exists, server returns true
-                        //if username being searched doesn't exist, server returns false
+                        // server finds username being searched
+                        // if username being searched exists, server returns true
+                        // if username being searched doesn't exist, server returns false
                         boolean success = Boolean.parseBoolean(bfr.readLine());
                         if (success) {
                             //info of user being searched (sent from server)
@@ -271,8 +273,54 @@ public class Client {
                     //or start new chat
                     String chatOptions = showChatOptionsDialog();
 
+                    /*STARTING NEW CHAT**/
+                    String success = "true"; // default is true for people who want to message existing ppl
+                    if (chatOptions.equals("Start New Chat")) {
+                        String otherUser = JOptionPane.showInputDialog(null,
+                                "Please input the name of the user you wish to message with.",
+                                "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                        //sending username of current user and username of who they want to chat with
+                        pw.println("start new chat");
+                        pw.println("user");
+                        pw.println(currentUser);
+                        pw.println("chatting with");
+                        pw.println(otherUser);
+                        pw.flush();
+
+                        success = bfr.readLine();
+                        //server will return a boolean and reasoning if needed. For example, if the DM file was made,
+                        //success will return true. If it wasn't successful, the server will return:
+                        //false - reasoning here
+                        boolean reattempt = true;
+                        while (success.length() > 4 && reattempt) {
+                            String reasoning = success.substring(success.indexOf("-") + 2);
+                            JOptionPane.showMessageDialog(null,
+                                    "Error! Unable to complete message request due to: " + reasoning,
+                                    "Error!", JOptionPane.ERROR_MESSAGE);
+                            int cont = JOptionPane.showConfirmDialog(null,
+                                    "Would you like to try again?", "Continue?",
+                                    JOptionPane.YES_NO_OPTION);
+                            if (cont == JOptionPane.NO_OPTION) {
+                                reattempt = false;
+                            } else {
+                                otherUser = JOptionPane.showInputDialog(null,
+                                        "Please input the name of the user you wish to message with.",
+                                        "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                                pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                                pw.flush();
+                                success = bfr.readLine();
+                            }
+                        }
+                        //skips if they gave up trying to DM new user
+                        if(success.length() == 4) { //so if they kept reattempting to message with this user & succeeded
+                            JOptionPane.showMessageDialog(null, "DM successfully initiated!",
+                                    "Success!", JOptionPane.INFORMATION_MESSAGE);
+                        }
+
+                    }
+
                     /*MESSAGE EXISTING CHAT **/
-                    if (chatOptions.equals("Message Existing User")) {
+                    if (success.length() == 4) {
                         ArrayList<String> existingUsers = new ArrayList<>();
                         int total = 0;
                         String[] messageUserChoices;
@@ -346,52 +394,43 @@ public class Client {
                          * */
                     }
 
-                    /*STARTING NEW CHAT**/
-                    if (chatOptions.equals("Start New Chat")) {
-                        String otherUser = JOptionPane.showInputDialog(null,
-                                "Please input the name of the user you wish to message with.",
-                                "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
-                        //sending username of current user and username of who they want to chat with
-                        pw.println("current user");
-                        pw.println(currentUser);
-                        pw.println("message user");
-                        pw.println(otherUser);
-                        pw.flush();
-
-                        String success = bfr.readLine();
-                        //server will return a boolean and reasoning if needed. For example, if the DM file was made,
-                        //success will return true. If it wasn't successful, the server will return:
-                        //false - reasoning here
-                        boolean reattempt = true;
-                        while (success.length() > 4 && reattempt) {
-                            String reasoning = success.substring(success.indexOf("-") + 2);
-                            JOptionPane.showMessageDialog(null,
-                                    "Error! Unable to complete message request due to: " + reasoning,
-                                    "Error!", JOptionPane.ERROR_MESSAGE);
-                            int cont = JOptionPane.showConfirmDialog(null,
-                                    "Would you like to try again?", "Continue?",
-                                    JOptionPane.YES_NO_OPTION);
-                            if (cont == JOptionPane.NO_OPTION) {
-                                reattempt = false;
-                            } else {
-                                otherUser = JOptionPane.showInputDialog(null,
-                                        "Please input the name of the user you wish to message with.",
-                                        "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
-                                pw.println("user");
-                                pw.println(currentUser);
-                                pw.println("new chat with");
-                                pw.println(otherUser);
-                                pw.flush();
-                                success = bfr.readLine();
-                            }
-                        }
-                        //skips if they gave up trying to DM new user
-                        if(success.length() == 4) { //so if they kept reattempting to message with this user & succeeded
-                            JOptionPane.showMessageDialog(null, "DM successfully initiated!",
-                                    "Success!", JOptionPane.INFORMATION_MESSAGE);
-                        }
-
+                    //prompts if user wants to return to main
+                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+                            "Return To Main", JOptionPane.YES_NO_OPTION);
+                    if (toMainMenu == JOptionPane.NO_OPTION) {
+                        keepGoing = false;
                     }
+                }
+
+                /*SEE FRIEND REQUEST**/
+                if (action.equals("See Friend Requests")) {
+                    //sends to the server that currentUser wants to look at friend requests
+                    pw.println("see friend requests");
+                    pw.flush();
+                    //ArrayList of friend requests
+                    ArrayList<String> requests = new ArrayList<>();
+                    int total = 0;
+
+                    String nextLine = bfr.readLine();
+                    while (!nextLine.equals("END")) {
+                        requests.add(nextLine);
+                        total++;
+                        nextLine = bfr.readLine();
+                    }
+
+                    //displays all friend requests
+                    String[] requestArray = new String[total];
+                    String friendChoices;
+                    do {
+                        friendChoices = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
+                                "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
+                    } while (friendChoices == null || friendChoices.isEmpty());
+
+                    //sends the user whose friend request was accepted to the server
+                    pw.println("friend request accepted");
+                    pw.println(friendChoices);
+                    pw.flush();
+
 
                 }
 
@@ -404,7 +443,7 @@ public class Client {
 
     }
 
-    /*
+    /**
      * displays an input dialog asking the user to either log in to an existing user or create a new user
      * if they do not choose either option, an error message is displayed and the dialog is called again
      *
@@ -426,7 +465,7 @@ public class Client {
         return selection;
     }
 
-    /*
+    /**
      * Displays an input dialog asking the user to choose which action they wish to take - searching, blocking a user,
      * friending a user, or chatting with a user.
      *
@@ -444,7 +483,7 @@ public class Client {
         return action;
     }
 
-    /*
+    /**
      * Displays option to chat with new user or existing user
      *
      * @return selection of whom to chat with
@@ -459,7 +498,7 @@ public class Client {
         return selection;
     }
 
-    /*
+    /**
      * Displays option to send or delete a message
      *
      * @return send or delete
