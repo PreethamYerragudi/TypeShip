@@ -13,8 +13,9 @@ import java.io.*;
  * @version 10/31/2024
  */
 
-public class User implements UserInterface {
+public class User implements UserInterface, Serializable{
     private final ArrayList<User> friends; // an arraylist of friended Users
+    private final ArrayList<User> friendRequests;
     private final ArrayList<User> blocked; // an arraylist of blocked Users
     private final ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
     private final ArrayList<File> DMFiles; // a parallel arraylist of file names that correspond with Users the
@@ -36,6 +37,7 @@ public class User implements UserInterface {
         this.blocked = new ArrayList<User>();
         this.peopleDMing = new ArrayList<User>();
         this.DMFiles = new ArrayList<File>();
+        this.friendRequests = new ArrayList<>();
         this.verified = false;
         this.messageRestriction = false;
         this.pfpLocation = null;
@@ -54,6 +56,7 @@ public class User implements UserInterface {
         this.blocked = new ArrayList<User>();
         this.peopleDMing = new ArrayList<User>();
         this.DMFiles = new ArrayList<File>();
+        this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
 
@@ -69,6 +72,7 @@ public class User implements UserInterface {
         this.blocked = new ArrayList<User>();
         this.peopleDMing = new ArrayList<User>();
         this.DMFiles = new ArrayList<File>();
+        this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
 
@@ -120,6 +124,23 @@ public class User implements UserInterface {
     // sets pfpLocation
     public void setPfpLocation(String pfpLocation) {
         this.pfpLocation = pfpLocation;
+    }
+
+    public ArrayList<User> getFriendRequests(){
+        return this.friendRequests;
+    }
+
+    public boolean addFriendRequest(User user) {
+        if(!this.friendRequests.contains(user)) {
+            this.friendRequests.add(user);
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public boolean sendFriendRequest(User user) {
+        return user.addFriendRequest(this);
     }
 
     // adds User f to current user's friends list, and adds current user to User f's friends list automatically

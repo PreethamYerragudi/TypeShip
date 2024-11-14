@@ -12,7 +12,6 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) {
-        userDatabase.readUsers("mainUserDatabase.txt");
         ServerSocket serverSocket = null;
         Socket socket = null;
         try {
@@ -77,7 +76,21 @@ public class Server implements Runnable {
                 userDatabase.addUser(user);
                 System.out.println("Created" + user);
             }
+            String action = br.readLine();
+            if(action.equals("friend request,")){
+                String toUsername = br.readLine();
+                String fromUsername = br.readLine();
+                User fromUser = userDatabase.findUser(fromUsername);
+                User toUser = userDatabase.findUser(toUsername);
+                if(toUser == null){
+                    pw.println("user not found");
+                }else if(!fromUser.sendFriendRequest(toUser)){
+                    pw.println("friend request failed");
+                }else{
+                    pw.println("true");
+                }
 
+            }
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);

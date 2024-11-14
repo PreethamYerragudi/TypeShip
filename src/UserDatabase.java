@@ -1,7 +1,6 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
+import java.io.ObjectInputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.io.*;
 
@@ -28,7 +27,7 @@ public class UserDatabase implements UserDatabaseInterface {
 
     //Initializes the allUsers arrayList
     public UserDatabase() {
-        setFile("mainUserDatabase.txt");
+        setFile("mainUsersDatabase.txt");
         allUsers = new ArrayList<>();
         updateArrayList();
     }
@@ -48,9 +47,11 @@ public class UserDatabase implements UserDatabaseInterface {
      */
 
     public void rewriteFile() {
-        try (PrintWriter pw = new PrintWriter(new FileWriter(file, false))) {
+        try (ObjectOutputStream pw = new ObjectOutputStream(new FileOutputStream(file, false))) {
             synchronized (fileLock) {
-                pw.write(getAllUsersString());
+                for(User user : allUsers) {
+                    pw.writeObject(user);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -58,29 +59,27 @@ public class UserDatabase implements UserDatabaseInterface {
     }
 
     public void updateArrayList() {
-        int count = 0;
-        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            while (br.readLine() != null) {
-                count++;
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (file.length() == 0) { // Check if file is empty
+            return; // Exit the method if file is empty
         }
-
-        try (BufferedReader br2 = new BufferedReader(new FileReader(file))) {
-            while (count > 0) {
-                String[] currUserInfo = br2.readLine().split(",");
-                User currUser = new User(currUserInfo[0], currUserInfo[1], Boolean.valueOf(currUserInfo[2]),
-                        Boolean.valueOf(currUserInfo[3]));
-                if (!allUsers.contains((User) currUser)) {
-                    allUsers.add(currUser);
+        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(file))) {
+            allUsers.clear();
+            synchronized (fileLock) {
+                User user;
+                while(true) {
+                    try {
+                        user = (User) br.readObject();
+                        allUsers.add(user);
+                    }catch (EOFException e) {
+                        break;
+                    }
                 }
-                count--;
             }
         } catch (IOException e) {
             e.printStackTrace();
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
         }
-
     }
 
 
@@ -89,12 +88,12 @@ public class UserDatabase implements UserDatabaseInterface {
         ArrayList<User> readingUsers = new ArrayList<>(); //Makes an ArrayList of users that we read from a file,
         // eventually assigns it to our instance field 'allUsers'
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) { //try with resources automatically
+        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(filename))) { //try with resources automatically
             // closes Buffered Reader br
             int count = 0;
             while (br.readLine() != null)
                 count++;
-            BufferedReader br2 = new BufferedReader(new FileReader(filename));
+            ObjectInputStream br2 = new ObjectInputStream(new FileInputStream(filename));
             for (int i = 0; i < count; i++) {
                 String[] newUserData = br2.readLine().split(",");
                 readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]),
@@ -172,11 +171,11 @@ public class UserDatabase implements UserDatabaseInterface {
         ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file,
         // eventually assigns it to our instance field 'allUsers'
 
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(filename))) {
             int count = 0;
             while (br.readLine() != null)
                 count++;
-            BufferedReader br2 = new BufferedReader(new FileReader(filename));
+            ObjectInputStream br2 = new ObjectInputStream(new FileInputStream(filename));
 
             for (int i = 0; i < count; i++) {
 
@@ -207,46 +206,46 @@ public class UserDatabase implements UserDatabaseInterface {
     //Creates and returns a nw ArrayList filled only with users from "allUsers" that are verified
     public ArrayList<User> getVerifiedOnly() {
         ArrayList<User> verifiedList = new ArrayList<>();
-        for (User s : allUsers) {
-            if (s.getVerified()) //assuming the user class has a isVerified method
-                verifiedList.add(s);
+        synchronized (mainLock) {
+            for (User s : allUsers) {
+                if (s.getVerified()) //assuming the user class has a isVerified method
+                    verifiedList.add(s);
+            }
+            return verifiedList;
         }
-        return verifiedList;
     }
 
     //Returns User from allUsers with given username
     public User findUser(String username) {
-        for (User s : allUsers) {
-            if (s.getUsername().equals(username)) //assuming the user class has a getUsername method
-                return s;
+        synchronized (mainLock) {
+            for (User s : allUsers) {
+                if (s.getUsername().equals(username)) //assuming the user class has a getUsername method
+                    return s;
+            }
+            return null; //CHANGE THIS
         }
-        return null; //CHANGE THIS
-    }
-
-    //Returns a String containing formatted user data for every user in allUsers
-    public String getAllUsersString() {
-        String res = "";
-        for (int i = 0; i < allUsers.size(); i++) {
-            res += allUsers.get(i).toString() + "\n";
-        }
-        return res;
     }
 
     //Returns the ArrayList allUsers directly
     public ArrayList<User> getAllUsers() {
-        return allUsers;
+        synchronized (mainLock) {
+            return allUsers;
+        }
     }
 
     //removes the FIRST user from allUsers with the given username
     public boolean removeUser(String username) {
-        for (int i = 0; i < allUsers.size(); i++) {
-            if (allUsers.get(i).getUsername().equals(username)) {
-                allUsers.remove(i);
-                rewriteFile();
-                return true;
+        synchronized (mainLock) {
+            for (int i = 0; i < allUsers.size(); i++) {
+                if (allUsers.get(i).getUsername().equals(username)) {
+                    allUsers.remove(i);
+                    rewriteFile();
+                    return true;
+                }
             }
+            return false;
         }
-        return false;
+
     }
 
 }

@@ -266,7 +266,7 @@ public class Client {
                         String[] messageUserChoices;
                         //write who we are
                         pw.println("message existing user");
-                        pw.println(currentUser);
+                       // pw.println(currentUser);
                         pw.flush();
 
                         //adds users that current user already has open chats with
