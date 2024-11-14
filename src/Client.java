@@ -37,7 +37,7 @@ public class Client {
             String newPassword = "";
             pw.println(choice.equals("Log in to Existing User"));
             pw.flush();
-            /****EXISTING USER ****/
+            /*EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
                 username = JOptionPane.showInputDialog(null, "Please enter your username.",
                         "Username", JOptionPane.QUESTION_MESSAGE);
@@ -64,7 +64,7 @@ public class Client {
                     currentUser = username;
                 }
             }
-            /****NEW USER ****/
+            /*NEW USER ****/
             if (choice.equals("Create New User")) {
                 newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                         "Username Creation", JOptionPane.QUESTION_MESSAGE);
@@ -100,7 +100,7 @@ public class Client {
                 //displaying main options
                 String action = showUserActionsDialog();
 
-                /**FRIEND**/
+                /*FRIEND**/
                 if (action.equals("Add Friend")) {
                     //add implementation
                     String friendingUser;
@@ -143,7 +143,7 @@ public class Client {
                     } while (friendingUser == null || friendingUser.isEmpty());
                 }
 
-                /**SEARCH**/
+                /*SEARCH**/
                 if (action.equals("Search Users")) {
                     String userSearchingFor;
                     String userInfo;
@@ -217,7 +217,7 @@ public class Client {
                     } while (userSearchingFor == null || userSearchingFor.isEmpty());
                 }
 
-                /**BLOCK**/
+                /*BLOCK**/
                 if (action.equals("Block User")) {
                     String toBlock = JOptionPane.showInputDialog(null,
                             "Please input username of the User you wish to block", "Block User",
@@ -265,13 +265,13 @@ public class Client {
                     }
                 }
 
-                /**CHAT**/
+                /*CHAT**/
                 if (action.equals("Chat with Users")) {
                     //prompts if user wants to open existing chat
                     //or start new chat
                     String chatOptions = showChatOptionsDialog();
 
-                    /**MESSAGE EXISTING CHAT**/
+                    /*MESSAGE EXISTING CHAT **/
                     if (chatOptions.equals("Message Existing User")) {
                         ArrayList<String> existingUsers = new ArrayList<>();
                         int total = 0;
@@ -346,7 +346,7 @@ public class Client {
                          * */
                     }
 
-                    /**STARTING NEW CHAT**/
+                    /*STARTING NEW CHAT**/
                     if (chatOptions.equals("Start New Chat")) {
                         String otherUser = JOptionPane.showInputDialog(null,
                                 "Please input the name of the user you wish to message with.",
@@ -398,7 +398,7 @@ public class Client {
 
     }
 
-    /**
+    /*
      * displays an input dialog asking the user to either log in to an existing user or create a new user
      * if they do not choose either option, an error message is displayed and the dialog is called again
      *
@@ -420,7 +420,7 @@ public class Client {
         return selection;
     }
 
-    /**
+    /*
      * Displays an input dialog asking the user to choose which action they wish to take - searching, blocking a user,
      * friending a user, or chatting with a user.
      *
@@ -438,7 +438,7 @@ public class Client {
         return action;
     }
 
-    /**
+    /*
      * Displays option to chat with new user or existing user
      *
      * @return selection of whom to chat with
@@ -453,7 +453,7 @@ public class Client {
         return selection;
     }
 
-    /**
+    /*
      * Displays option to send or delete a message
      *
      * @return send or delete
