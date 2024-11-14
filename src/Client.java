@@ -20,6 +20,7 @@ public class Client {
     private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
     private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
     private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
+    private String username;
 
     public static void main(String[] args) {
         //connects to server
@@ -34,6 +35,7 @@ public class Client {
             String newUsername = "";
             String newPassword = "";
             pw.println(choice.equals("Log in to Existing User"));
+            pw.flush();
             /****EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
                 username = JOptionPane.showInputDialog(null, "Please enter your username.",
@@ -57,13 +59,14 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
+                    this.username = username;
                 }
             }
             /****NEW USER ****/
             if (choice.equals("Create New User")) {
                 newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                         "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                pw.write(newUsername);
+                pw.println(newUsername);
                 pw.flush();
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
@@ -72,7 +75,7 @@ public class Client {
                             "Error", JOptionPane.ERROR_MESSAGE);
                     newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                             "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                    pw.write(newUsername);
+                    pw.println(newUsername);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
                 }
@@ -82,6 +85,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
+                this.username = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",
@@ -208,7 +212,8 @@ public class Client {
                             "Please input username of the User you wish to block", "Block User",
                             JOptionPane.QUESTION_MESSAGE);
                     //sends username of person to be blocked to server
-                    pw.write(toBlock + "\n");
+                    pw.write("User " + username + " blocking user: " + toBlock + "\n");
+                    pw.flush();
                     String blocked = bfr.readLine();
                     //maybe have blocked start with true or false. If true, line ends. If false, there's a dash
                     //and then reasoning for why it failed.
