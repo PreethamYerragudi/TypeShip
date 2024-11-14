@@ -43,7 +43,7 @@ public class Client {
                 pw.flush();
                 //receive boolean back maybe?
                 boolean success = Boolean.parseBoolean(bfr.readLine());
-                while (!success) {
+                while (!success) { // User does not exist OR password did not work
                     JOptionPane.showMessageDialog(null, "Invalid Username or Password!", "Error",
                             JOptionPane.ERROR_MESSAGE);
                     username = JOptionPane.showInputDialog(null, "Please enter your username.",
@@ -195,6 +195,47 @@ public class Client {
 
                 if (action.equals("Chat with Users")) {
                     //implementation here
+                }
+
+                if(action.equals("Block User")) {
+                    String toBlock = JOptionPane.showInputDialog(null,
+                            "Please input username of the User you wish to block", "Block User",
+                            JOptionPane.QUESTION_MESSAGE);
+                    //sends username of person to be blocked to server
+                    pw.write(toBlock);
+                    String blocked = bfr.readLine();
+                    //maybe have blocked start with true or false. If true, line ends. If false, there's a dash
+                    //and then reasoning for why it failed.
+                    //Example: false - User does not exist
+                    boolean cont = true;
+                    while (blocked.length() > 4 && cont) {
+                        String reason = blocked.substring(8);
+                        JOptionPane.showMessageDialog(null,
+                                "Failed to blocked user for following reason: " + reason, "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                        int go = JOptionPane.showConfirmDialog(null,
+                                "Do you wish to go back to checking for a blocked user?", "Continue?",
+                                JOptionPane.YES_NO_OPTION);
+                        if (go == JOptionPane.YES_OPTION) {
+                            toBlock = JOptionPane.showInputDialog(null,
+                                    "Please input username of the User you wish to block", "Block User",
+                                    JOptionPane.QUESTION_MESSAGE);
+                            pw.write(toBlock);
+                            blocked = bfr.readLine();
+                        } else {
+                            cont = false;
+                        }
+                    }
+                    if (blocked.length() == 4) {
+                        JOptionPane.showMessageDialog(null, "Successfully blocked user!",
+                                "Blocking Success", JOptionPane.PLAIN_MESSAGE);
+                    }
+                    //prompts if user wants to return to main
+                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+                            "Return To Main", JOptionPane.YES_NO_OPTION);
+                    if (toMainMenu == JOptionPane.NO_OPTION) {
+                        keepGoing = false;
+                    }
                 }
 
             } while (keepGoing == true);
