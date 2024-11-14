@@ -158,9 +158,9 @@ public class Client {
                         pw.println("search user");
                         pw.println(userSearchingFor);
                         pw.flush();
-                        //server finds username being searched
-                        //if username being searched exists, server returns true
-                        //if username being searched doesn't exist, server returns false
+                        // server finds username being searched
+                        // if username being searched exists, server returns true
+                        // if username being searched doesn't exist, server returns false
                         boolean success = Boolean.parseBoolean(bfr.readLine());
                         if (success) {
                             //info of user being searched (sent from server)
