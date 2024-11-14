@@ -59,7 +59,7 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
-                    this.username = username;
+                   // this.username = username;
                 }
             }
             /****NEW USER ****/
@@ -85,7 +85,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
-                this.username = newUsername;
+              //  this.username = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",
@@ -258,7 +258,7 @@ public class Client {
                         String[] messageUserChoices;
                         //write who we are
                         pw.println("message existing user");
-                        pw.println(user.getUsername());
+                     //   pw.println(user.getUsername());
                         pw.flush();
 
                         //adds users that current user already has open chats
