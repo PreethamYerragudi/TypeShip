@@ -17,11 +17,11 @@ import java.util.ArrayList;
  */
 
 public class Client {
-    private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
-    private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
-    private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
-    private static final String[] messageOptions = {"Send", "Delete"};
-    private static String username;
+    private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
+    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
+    private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
+    private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
+    private static String currentUser;
 
     public static void main(String[] args) {
         //connects to server
@@ -398,7 +398,7 @@ public class Client {
         do {
             selection = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "Initialize User",
-                    JOptionPane.QUESTION_MESSAGE, null, userOptions, userOptions[1]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_OPTIONS, USER_OPTIONS[1]);
             if (selection == null || selection.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please select an option.",
                         "Error in selection", JOptionPane.ERROR_MESSAGE);
@@ -420,7 +420,7 @@ public class Client {
         do {
             action = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "User Actions",
-                    JOptionPane.QUESTION_MESSAGE, null, userActions, userActions[0]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_ACTIONS, USER_ACTIONS[0]);
         } while (action == null);
 
         return action;
@@ -435,7 +435,7 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Who would you like to chat with?",
-                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, chatOptions, chatOptions[0]);
+                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, CHAT_OPTIONS, CHAT_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
@@ -450,7 +450,7 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
-                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, messageOptions, messageOptions[0]);
+                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, MESSAGE_OPTIONS, MESSAGE_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
