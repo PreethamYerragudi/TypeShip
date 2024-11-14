@@ -328,14 +328,14 @@ public class Client {
                         if (messageAction.equals("Send")) {
                             //tells server that the user wants to send the msg
                             pw.println("send");
-                            pw.println("msg");
+                            pw.println(msg);
                             pw.flush();
                         }
                         //if user wants to delete the message
                         if (messageAction.equals("Delete")) {
                             //tells server that the user wants to delete the msg
                             pw.println("delete");
-                            pw.println("msg");
+                            pw.println(msg);
                             pw.flush();
                         }
 
@@ -352,7 +352,10 @@ public class Client {
                                 "Please input the name of the user you wish to message with.",
                                 "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
                         //sending username of current user and username of who they want to chat with
-                        pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                        pw.println("current user");
+                        pw.println(currentUser);
+                        pw.println("message user");
+                        pw.println(otherUser);
                         pw.flush();
 
                         String success = bfr.readLine();
@@ -374,7 +377,10 @@ public class Client {
                                 otherUser = JOptionPane.showInputDialog(null,
                                         "Please input the name of the user you wish to message with.",
                                         "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
-                                pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                                pw.println("user");
+                                pw.println(currentUser);
+                                pw.println("new chat with");
+                                pw.println(otherUser);
                                 pw.flush();
                                 success = bfr.readLine();
                             }
