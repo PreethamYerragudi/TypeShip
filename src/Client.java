@@ -57,24 +57,26 @@ public class Client {
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
                 }
-            }
-            /****NEW USER ****/
-            if (choice.equals("Create New User")) {
-                newUsername = JOptionPane.showInputDialog(null, "Create username: ",
-                        "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                pw.write("Create Username," + newUsername + "\n");
-                pw.flush();
-                //receives boolean (success if username is not taken)
-                boolean success = Boolean.parseBoolean(bfr.readLine());
-                if (success) {
-                    newPassword = JOptionPane.showInputDialog(null, "Create password: ",
-                            "Password Creation", JOptionPane.QUESTION_MESSAGE);
-                } else {
-                    JOptionPane.showMessageDialog(null, "Username already taken",
-                            "Error", JOptionPane.ERROR_MESSAGE);
+            }else {
+                while(true) {
+                    newUsername = JOptionPane.showInputDialog(null, "Create username: ",
+                            "Username Creation", JOptionPane.QUESTION_MESSAGE);
+                    pw.write(newUsername + "\n");
+                    pw.flush();
+                    //receives boolean (success if username is not taken)
+                    boolean success = Boolean.parseBoolean(bfr.readLine());
+                    if (success) {
+                        newPassword = JOptionPane.showInputDialog(null, "Create password: ",
+                                "Password Creation", JOptionPane.QUESTION_MESSAGE);
+                        break;
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Username already taken",
+                                "Error", JOptionPane.ERROR_MESSAGE);
+                    }
                 }
                 //sends to server the username and password of new User
-                pw.write("Create New User," + newUsername + "," + newPassword + "\n");
+                pw.println(newUsername);
+                pw.println(newPassword);
                 pw.flush();
             }
             //successful login

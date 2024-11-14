@@ -60,8 +60,16 @@ public class Server implements Runnable {
                 }
             }else{
                 System.out.println("Creating new account");
+                while (true) {
                     String username = br.readLine();
-                    String password = br.readLine();
+                    if(userDatabase.findUser(username) != null){
+                        pw.println("false");
+                    }else{
+                        pw.println("true");
+                        break;
+                    }
+                }
+
                     boolean messageRestriction = br.readLine().equals("1");
                     boolean verified = br.readLine().equals("1");
                     user = new User(username,password,verified,messageRestriction);
