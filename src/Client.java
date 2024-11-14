@@ -37,19 +37,23 @@ public class Client {
             String password = "";
             String newUsername = "";
             String newPassword = "";
+            // send boolean of whether user already exists.
+            // True = user already exists and is logging into an existing user
             pw.println(choice.equals("Log in to Existing User"));
             pw.flush();
+
             /*EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
                 username = JOptionPane.showInputDialog(null, "Please enter your username.",
                         "Username", JOptionPane.QUESTION_MESSAGE);
                 password = JOptionPane.showInputDialog(null, "Please enter your password.",
                         null, JOptionPane.QUESTION_MESSAGE);
-                //figure out how to communicate to server that asking for either existing user or creating a new user
+
+                //sending username and password to server
                 pw.println(username);
                 pw.println(password);
                 pw.flush();
-                //receive boolean back maybe?
+                //receive boolean back from server on whether login was successful
                 boolean success = Boolean.parseBoolean(bfr.readLine());
                 currentUser = username;
                 while (!success) {
@@ -59,6 +63,7 @@ public class Client {
                             "Username", JOptionPane.QUESTION_MESSAGE);
                     password = JOptionPane.showInputDialog(null, "Please enter your password.",
                             null, JOptionPane.QUESTION_MESSAGE);
+                    //sending username and password again
                     pw.println(username);
                     pw.println(password);
                     pw.flush();
@@ -70,8 +75,10 @@ public class Client {
             if (choice.equals("Create New User")) {
                 newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                         "Username Creation", JOptionPane.QUESTION_MESSAGE);
+                //sending over username
                 pw.println(newUsername);
                 pw.flush();
+
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
                 currentUser = newUsername;
@@ -80,6 +87,7 @@ public class Client {
                             "Error", JOptionPane.ERROR_MESSAGE);
                     newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                             "Username Creation", JOptionPane.QUESTION_MESSAGE);
+
                     pw.println(newUsername);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
