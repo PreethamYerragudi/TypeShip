@@ -65,13 +65,12 @@ public class Client {
                 pw.flush();
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
-                if (success) {
-                    newPassword = JOptionPane.showInputDialog(null, "Create password: ",
-                            "Password Creation", JOptionPane.QUESTION_MESSAGE);
-                } else {
+                while (!success) {
                     JOptionPane.showMessageDialog(null, "Username already taken",
                             "Error", JOptionPane.ERROR_MESSAGE);
                 }
+                newPassword = JOptionPane.showInputDialog(null, "Create password: ",
+                        "Password Creation", JOptionPane.QUESTION_MESSAGE);
                 //sends to server the username and password of new User
                 pw.write("Create New User," + newUsername + "," + newPassword + "\n");
                 pw.flush();
@@ -150,7 +149,7 @@ public class Client {
                              * */
 
                             JOptionPane.showMessageDialog(null, "User Information: " + userInfo,
-                                    "User Information", JOptionPane.INFORMATION_MESSAGE );
+                                    "User Information", JOptionPane.INFORMATION_MESSAGE);
 
                             //if user is not already a friend
                             if (!userInfo.equals("friend")) {
@@ -196,7 +195,7 @@ public class Client {
                 }
 
                 /**BLOCK**/
-                if(action.equals("Block User")) {
+                if (action.equals("Block User")) {
                     String toBlock = JOptionPane.showInputDialog(null,
                             "Please input username of the User you wish to block", "Block User",
                             JOptionPane.QUESTION_MESSAGE);
@@ -243,7 +242,7 @@ public class Client {
 
                 }
 
-            } while (keepGoing == true);
+            } while (keepGoing);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Host or port do not exist!", "Error",
