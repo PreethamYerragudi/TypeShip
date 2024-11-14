@@ -7,13 +7,14 @@ import java.util.ArrayList;
 /**
  * CS180-Team Project - Client.java
  * <p>
- * A Client class
- * <p>
+ * A Client class that connects users to the server so that Users can sign in to their account, send and receive
+ * messages, block and friend other users, and search for other users.
+ * </p>
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
  * @author Colleen Li
- * @version 11/12/2024
+ * @version 11/14/2024
  */
 
 public class Client {
