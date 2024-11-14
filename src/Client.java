@@ -32,7 +32,7 @@ public class Client {
             String password = "";
             String newUsername = "";
             String newPassword = "";
-
+            pw.println(choice.equals("Log in to Existing User"));
             /****EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
                 username = JOptionPane.showInputDialog(null, "Please enter your username.",
