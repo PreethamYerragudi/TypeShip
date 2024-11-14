@@ -370,14 +370,14 @@ public class Client {
                         if (messageAction.equals("Send")) {
                             //tells server that the user wants to send the msg
                             pw.println("send");
-                            pw.println("msg");
+                            pw.println(msg);
                             pw.flush();
                         }
                         //if user wants to delete the message
                         if (messageAction.equals("Delete")) {
                             //tells server that the user wants to delete the msg
                             pw.println("delete");
-                            pw.println("msg");
+                            pw.println(msg);
                             pw.flush();
                         }
 
