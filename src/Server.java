@@ -16,7 +16,7 @@ public class Server implements Runnable {
         ServerSocket serverSocket = null;
         Socket socket = null;
         try {
-            serverSocket = new ServerSocket(5000);
+            serverSocket = new ServerSocket(4000);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -38,6 +38,7 @@ public class Server implements Runnable {
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
             boolean logIn = Boolean.parseBoolean(br.readLine());
             if (logIn) {
+                System.out.println("Logging in");
                 while (true) {
                     String username = br.readLine();
                     String password = br.readLine();
@@ -56,6 +57,7 @@ public class Server implements Runnable {
                     break;
                 }
             }else{
+                System.out.println("Creating new account");
                     String username = br.readLine();
                     String password = br.readLine();
                     boolean messageRestriction = br.readLine().equals("1");
