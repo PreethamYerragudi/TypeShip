@@ -5,8 +5,8 @@ import java.net.Socket;
 
 public class Server implements Runnable {
     static UserDatabase userDatabase = new UserDatabase();
-    Socket client;
-
+    private Socket client;
+    private User user;
     public Server(Socket client) {
         this.client = client;
     }
@@ -23,7 +23,8 @@ public class Server implements Runnable {
         while (true) {
             try {
                 socket = serverSocket.accept();
-                JOptionPane.showMessageDialog(null, "Client Connected", "Info", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Client Connected",
+                        "Info", JOptionPane.INFORMATION_MESSAGE);
                 Thread client = new Thread(new Server(socket));
                 client.start();
             } catch (Exception e) {
@@ -38,9 +39,9 @@ public class Server implements Runnable {
             boolean logIn = Boolean.parseBoolean(br.readLine());
             if (logIn) {
                 while (true) {
-                    String username = JOptionPane.showInputDialog(null, "Enter Username", "Info", JOptionPane.INFORMATION_MESSAGE);
-                    String password = JOptionPane.showInputDialog(null, "Enter Password", "Info", JOptionPane.INFORMATION_MESSAGE);
-                    User user = userDatabase.findUser(username);
+                    String username = br.readLine();
+                    String password = br.readLine();
+                    user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("User not found");
                         continue;
@@ -50,9 +51,19 @@ public class Server implements Runnable {
                             continue;
                         }
                     }
-                    pw.println(username);
+                    pw.println(user);
+                    pw.flush();
                     break;
                 }
+            }else{
+                    String username = br.readLine();
+                    String password = br.readLine();
+                    boolean messageRestriction = br.readLine().equals("1");
+                    boolean verified = br.readLine().equals("1");
+                    user = new User(username,password,verified,messageRestriction);
+                    userDatabase.addUser(user);
+                    pw.println(user);
+                    pw.flush();
             }
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
