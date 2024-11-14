@@ -23,8 +23,6 @@ public class Server implements Runnable {
         while (true) {
             try {
                 socket = serverSocket.accept();
-                JOptionPane.showMessageDialog(null, "Client Connected",
-                        "Info", JOptionPane.INFORMATION_MESSAGE);
                 Thread client = new Thread(new Server(socket));
                 client.start();
             } catch (Exception e) {
@@ -34,6 +32,7 @@ public class Server implements Runnable {
     }
 
     public void run() {
+        System.out.println("Started");
         try (BufferedReader br = new BufferedReader(new InputStreamReader(client.getInputStream()));
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
             boolean logIn = Boolean.parseBoolean(br.readLine());
@@ -44,29 +43,42 @@ public class Server implements Runnable {
                     String password = br.readLine();
                     user = userDatabase.findUser(username);
                     if (user == null) {
-                        pw.println("User not found");
+                        pw.println("false");
+                        pw.flush();
                         continue;
                     } else {
                         if (!user.getPassword().equals(password)) {
-                            pw.println("Wrong Password");
+                            pw.println("false");
+                            pw.flush();
                             continue;
                         }
                     }
-                    pw.println(user);
+                    System.out.println(user);
+                    pw.println("true");
                     pw.flush();
                     break;
                 }
             }else{
                 System.out.println("Creating new account");
+                while (true) {
                     String username = br.readLine();
-                    String password = br.readLine();
-                    boolean messageRestriction = br.readLine().equals("1");
-                    boolean verified = br.readLine().equals("1");
-                    user = new User(username,password,verified,messageRestriction);
-                    userDatabase.addUser(user);
-                    pw.println(user);
-                    pw.flush();
+                    if(userDatabase.findUser(username) != null){
+                        pw.println("false");
+                        pw.flush();
+                    }else{
+                        pw.println("true");
+                        pw.flush();
+                        break;
+                    }
+                }
+                String username = br.readLine();
+                String password = br.readLine();
+                user = new User(username,password);
+                userDatabase.addUser(user);
+                System.out.println("Created" + user);
             }
+
+
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }

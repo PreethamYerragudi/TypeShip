@@ -60,7 +60,7 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
-                    this.username = username;
+                   // this.username = username;
                 }
             }
             /****NEW USER ****/
@@ -86,7 +86,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
-                this.username = newUsername;
+              //  this.username = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",

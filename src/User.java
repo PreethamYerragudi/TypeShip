@@ -57,6 +57,21 @@ public class User implements UserInterface {
         this.pfpLocation = null;
     }
 
+    // contructor
+    // @parameters String username is username of User, String password is password of user
+    // everything else is set to default value
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+        this.verified = false;
+        this.messageRestriction = false;
+        this.friends = new ArrayList<User>();
+        this.blocked = new ArrayList<User>();
+        this.peopleDMing = new ArrayList<User>();
+        this.DMFiles = new ArrayList<File>();
+        this.pfpLocation = null;
+    }
+
     // returns username
     public String getUsername() {
         return this.username;
