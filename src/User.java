@@ -349,4 +349,17 @@ public class User implements UserInterface, Serializable{
         return "User: " + this.username + ", " + this.password + ", verified = " + this.verified +
                 ", messageRestriction = " + this.messageRestriction;
     }
+
+    //returns information about the user but privately
+    public String toStringPrivate() {
+        String give = "User: " + this.username + ", verified = " + this.verified +
+                "Friends: ";
+        for(User u : friends) {
+            give += u.getUsername() + ", ";
+        }
+        if(give.endsWith(", ")) {
+            give = give.substring(0, give.length() - 2);
+        }
+        return give;
+    }
 }
