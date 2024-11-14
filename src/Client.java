@@ -20,6 +20,7 @@ public class Client {
     private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
     private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
     private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
+    private static final String[] messageOptions = {"Send", "Delete"};
     private String username;
 
     public static void main(String[] args) {
@@ -110,15 +111,18 @@ public class Client {
                         //makes sure the user is not blocked and not already friend
                         pw.write("friend request," + user + "\n");
                         pw.flush();
-                        boolean success = Boolean.parseBoolean(bfr.readLine());
+
+                        //if success, server sends over "true"
+                        //if failure, server sends over [reason for failure]
+                        String success = bfr.readLine();
                         //if success, server sets user to friend
-                        if (success) {
+                        if (success.equals("true")) {
                             //successful friend request sent
                             JOptionPane.showMessageDialog(null, "Friend request sent to " + user,
                                     "Friend Request Sent", JOptionPane.INFORMATION_MESSAGE);
                         } else {
                             //user not found
-                            JOptionPane.showMessageDialog(null, "User Not Found",
+                            JOptionPane.showMessageDialog(null, success,
                                     "Error", JOptionPane.ERROR_MESSAGE);
                             //prompts if user wants to return to main
                             int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?", "Return To Main", JOptionPane.YES_NO_OPTION);
@@ -251,18 +255,21 @@ public class Client {
 
                 /**CHAT**/
                 if (action.equals("Chat with Users")) {
+                    //prompts if user wants to open existing chat
+                    //or start new chat
                     String chatOptions = showChatOptionsDialog();
+
+                    /**MESSAGE EXISTING CHAT **/
                     if (chatOptions.equals("Message Existing User")) {
                         ArrayList<String> existingUsers = new ArrayList<>();
                         int total = 0;
                         String[] messageUserChoices;
                         //write who we are
                         pw.println("message existing user");
-                     //   pw.println(user.getUsername());
+                        pw.println(currentUser);
                         pw.flush();
 
-                        //adds users that current user already has open chats
-                        //with to existingUsers ArrayList
+                        //adds users that current user already has open chats with
                         String nextLine = bfr.readLine();
                         while (!nextLine.equals("END")) {
                             existingUsers.add(nextLine);
@@ -276,10 +283,55 @@ public class Client {
                             messageUserChoices[i] = existingUsers.get(i);
                         }
 
-                        //
+                        //displays all users that current user
+                        //has an existing chat with
+                        String userToChat;
+                        do {
+                            userToChat = (String) JOptionPane.showInputDialog(null,
+                                    "Who would you like to chat with?", "Open Chat",
+                                    JOptionPane.QUESTION_MESSAGE, null, messageUserChoices, messageUserChoices[0]);
+                        } while (userToChat == null);
 
+                        //sends user to chat with to server
+                        pw.println(userToChat);
+                        pw.flush();
+
+                        String txtOfChat = bfr.readLine();
+
+                        /*
+                        *
+                        * NEXT PHASE: displays chat into JFrame
+                        *
+                        * */
+
+                        //send message
+                        String msg;
+                        do {
+                            msg = JOptionPane.showInputDialog(null, "Message: ",
+                                    "Sending Message...", JOptionPane.PLAIN_MESSAGE);
+                        } while (msg == null);
+
+                        String messageAction = messageOptionsDialog();
+                        if (messageAction.equals("Send")) {
+                            //tells server that the user wants to send the msg
+                            pw.println("send," + msg);
+                            pw.flush();
+                        }
+                        //if user wants to delete the message
+                        if (messageAction.equals("Delete")) {
+                            //tells server that the user wants to delete the msg
+                            pw.println("delete," + msg);
+                            pw.flush();
+                        }
+
+                        /*
+                         *
+                         * NEXT PHASE: displays chat into JFrame with new msg
+                         *
+                         * */
                     }
 
+                    /**STARTING NEW CHAT**/
                     if (chatOptions.equals("Start New Chat")) {
 
                     }
@@ -336,9 +388,10 @@ public class Client {
 
     /**
      * Displays option to chat with new user or existing user
+     *
      * @return selection of whom to chat with
      */
-    public static String  showChatOptionsDialog() {
+    public static String showChatOptionsDialog() {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Who would you like to chat with?",
@@ -347,4 +400,20 @@ public class Client {
 
         return selection;
     }
+
+    /**
+     * Displays option to send or delete a message
+     *
+     * @return send or delete
+     */
+    public static String messageOptionsDialog() {
+        String selection;
+        do {
+            selection = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
+                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, messageOptions, messageOptions[0]);
+        } while (selection == null || selection.isEmpty());
+
+        return selection;
+    }
+
 }
