@@ -7,18 +7,20 @@ import java.util.ArrayList;
 /**
  * CS180-Team Project - Client.java
  * <p>
- * A Client class
- * <p>
+ * A Client class that connects users to the server so that Users can sign in to their account, send and receive
+ * messages, block and friend other users, and search for other users.
+ * </p>
  * Purdue University - CS180 - Fall 2024
  *
  * @author Sabine Kanz
  * @author Colleen Li
- * @version 11/12/2024
+ * @version 11/14/2024
  */
 
 public class Client {
     private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
-    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
+    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User",
+            "Chat with Users", "See Friend Requests"};
     private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
     private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
     private static String currentUser;
@@ -156,9 +158,9 @@ public class Client {
                         pw.println("search user");
                         pw.println(userSearchingFor);
                         pw.flush();
-                        //server finds username being searched
-                        //if username being searched exists, server returns true
-                        //if username being searched doesn't exist, server returns false
+                        // server finds username being searched
+                        // if username being searched exists, server returns true
+                        // if username being searched doesn't exist, server returns false
                         boolean success = Boolean.parseBoolean(bfr.readLine());
                         if (success) {
                             //info of user being searched (sent from server)
@@ -278,7 +280,11 @@ public class Client {
                                 "Please input the name of the user you wish to message with.",
                                 "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
                         //sending username of current user and username of who they want to chat with
-                        pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                        pw.println("start new chat");
+                        pw.println("user");
+                        pw.println(currentUser);
+                        pw.println("chatting with");
+                        pw.println(otherUser);
                         pw.flush();
 
                         success = bfr.readLine();
@@ -396,6 +402,38 @@ public class Client {
                     }
                 }
 
+                /*SEE FRIEND REQUEST**/
+                if (action.equals("See Friend Requests")) {
+                    //sends to the server that currentUser wants to look at friend requests
+                    pw.println("see friend requests");
+                    pw.flush();
+                    //ArrayList of friend requests
+                    ArrayList<String> requests = new ArrayList<>();
+                    int total = 0;
+
+                    String nextLine = bfr.readLine();
+                    while (!nextLine.equals("END")) {
+                        requests.add(nextLine);
+                        total++;
+                        nextLine = bfr.readLine();
+                    }
+
+                    //displays all friend requests
+                    String[] requestArray = new String[total];
+                    String friendChoices;
+                    do {
+                        friendChoices = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
+                                "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
+                    } while (friendChoices == null || friendChoices.isEmpty());
+
+                    //sends the user whose friend request was accepted to the server
+                    pw.println("friend request accepted");
+                    pw.println(friendChoices);
+                    pw.flush();
+
+
+                }
+
             } while (keepGoing);
 
         } catch (Exception e) {
@@ -405,7 +443,7 @@ public class Client {
 
     }
 
-    /*
+    /**
      * displays an input dialog asking the user to either log in to an existing user or create a new user
      * if they do not choose either option, an error message is displayed and the dialog is called again
      *
@@ -427,7 +465,7 @@ public class Client {
         return selection;
     }
 
-    /*
+    /**
      * Displays an input dialog asking the user to choose which action they wish to take - searching, blocking a user,
      * friending a user, or chatting with a user.
      *
@@ -445,7 +483,7 @@ public class Client {
         return action;
     }
 
-    /*
+    /**
      * Displays option to chat with new user or existing user
      *
      * @return selection of whom to chat with
@@ -460,7 +498,7 @@ public class Client {
         return selection;
     }
 
-    /*
+    /**
      * Displays option to send or delete a message
      *
      * @return send or delete
