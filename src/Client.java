@@ -413,9 +413,9 @@ public class Client {
                 /*SEE FRIEND REQUEST**/
                 if (action.equals("See Friend Requests")) {
                     //sends to the server that currentUser wants to look at friend requests
-                    pw.println("friend requests");
+                    pw.println("see friend requests");
                     pw.flush();
-                    //ArrayList of friendrequests
+                    //ArrayList of friend requests
                     ArrayList<String> requests = new ArrayList<>();
                     int total = 0;
 
@@ -426,6 +426,18 @@ public class Client {
                         nextLine = bfr.readLine();
                     }
 
+                    //displays all friend requests
+                    String[] requestArray = new String[total];
+                    String friendChoices;
+                    do {
+                        friendChoices = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
+                                "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
+                    } while (friendChoices == null || friendChoices.isEmpty());
+
+                    //sends the user whose friend request was accepted to the server
+                    pw.println("friend request accepted");
+                    pw.println(friendChoices);
+                    pw.flush();
 
 
                 }
