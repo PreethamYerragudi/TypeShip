@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.io.*;
 import java.net.*;
+import java.util.ArrayList;
 
 
 /**
@@ -19,6 +20,7 @@ public class Client {
     private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
     private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
     private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
+    private String username;
 
     public static void main(String[] args) {
         //connects to server
@@ -57,6 +59,7 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
+                    this.username = username;
                 }
             }
             /****NEW USER ****/
@@ -72,7 +75,7 @@ public class Client {
                             "Error", JOptionPane.ERROR_MESSAGE);
                     newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                             "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                    pw.println (newUsername);
+                    pw.println(newUsername);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
                 }
@@ -82,6 +85,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
+                this.username = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",
@@ -208,7 +212,8 @@ public class Client {
                             "Please input username of the User you wish to block", "Block User",
                             JOptionPane.QUESTION_MESSAGE);
                     //sends username of person to be blocked to server
-                    pw.write(toBlock + "\n");
+                    pw.write("User " + username + " blocking user: " + toBlock + "\n");
+                    pw.flush();
                     String blocked = bfr.readLine();
                     //maybe have blocked start with true or false. If true, line ends. If false, there's a dash
                     //and then reasoning for why it failed.
@@ -246,11 +251,38 @@ public class Client {
 
                 /**CHAT**/
                 if (action.equals("Chat with Users")) {
-                    //sends to server that user wants to chat
-                    pw.write("chat with users\n");
-                    pw.flush();
                     String chatOptions = showChatOptionsDialog();
+                    if (chatOptions.equals("Message Existing User")) {
+                        ArrayList<String> existingUsers = new ArrayList<>();
+                        int total = 0;
+                        String[] messageUserChoices;
+                        //write who we are
+                        pw.println("message existing user");
+                        pw.println(user.getUsername());
+                        pw.flush();
 
+                        //adds users that current user already has open chats
+                        //with to existingUsers ArrayList
+                        String nextLine = bfr.readLine();
+                        while (!nextLine.equals("END")) {
+                            existingUsers.add(nextLine);
+                            total++;
+                            nextLine = bfr.readLine();
+                        }
+
+                        messageUserChoices = new String[total];
+                        //changes ArrayList to an array
+                        for (int i = 0; i < total; i++) {
+                            messageUserChoices[i] = existingUsers.get(i);
+                        }
+
+                        //
+
+                    }
+
+                    if (chatOptions.equals("Start New Chat")) {
+
+                    }
                 }
 
             } while (keepGoing);
