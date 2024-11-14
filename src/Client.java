@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.io.*;
 import java.net.*;
+import java.util.ArrayList;
 
 
 /**
@@ -250,11 +251,38 @@ public class Client {
 
                 /**CHAT**/
                 if (action.equals("Chat with Users")) {
-                    //sends to server that user wants to chat
-                    pw.write("chat with users\n");
-                    pw.flush();
                     String chatOptions = showChatOptionsDialog();
+                    if (chatOptions.equals("Message Existing User")) {
+                        ArrayList<String> existingUsers = new ArrayList<>();
+                        int total = 0;
+                        String[] messageUserChoices;
+                        //write who we are
+                        pw.println("message existing user");
+                        pw.println(user.getUsername());
+                        pw.flush();
 
+                        //adds users that current user already has open chats
+                        //with to existingUsers ArrayList
+                        String nextLine = bfr.readLine();
+                        while (!nextLine.equals("END")) {
+                            existingUsers.add(nextLine);
+                            total++;
+                            nextLine = bfr.readLine();
+                        }
+
+                        messageUserChoices = new String[total];
+                        //changes ArrayList to an array
+                        for (int i = 0; i < total; i++) {
+                            messageUserChoices[i] = existingUsers.get(i);
+                        }
+
+                        //
+
+                    }
+
+                    if (chatOptions.equals("Start New Chat")) {
+
+                    }
                 }
 
             } while (keepGoing);
