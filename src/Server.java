@@ -12,7 +12,7 @@ public class Server implements Runnable {
     }
 
     public static void main(String[] args) {
-        userDatabase.readUsers("usersSample1.txt");
+        userDatabase.readUsers("mainUserDatabase.txt");
         ServerSocket serverSocket = null;
         Socket socket = null;
         try {

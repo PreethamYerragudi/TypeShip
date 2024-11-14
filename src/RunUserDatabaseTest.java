@@ -96,7 +96,7 @@ public class RunUserDatabaseTest {
     @Test
     public void testReadUsersFromFile() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
@@ -134,7 +134,7 @@ public class RunUserDatabaseTest {
         newUsers.add(new User("Travis", "Scott123", true, false));
         newUsers.add(new User("Kendrick", "Lamar123", true, false));
         newUsers.add(new User("Karthik", "Karthik123", false, false));
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         mainDatabase.addUsers(newUsers);
         String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
@@ -162,7 +162,7 @@ public class RunUserDatabaseTest {
                 , true, false));
         newUsers.add(new User("Karthik", "Karthik123"
                 , false, false));
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         mainDatabase.addUsers("usersSample2.txt");
         String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
@@ -184,7 +184,7 @@ public class RunUserDatabaseTest {
         final UserDatabase mainDatabase = new UserDatabase();
         User newUser = new User("Travis"
                 , "Scott123", true, false);
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         mainDatabase.addUser(newUser);
         String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
@@ -204,7 +204,7 @@ public class RunUserDatabaseTest {
         final UserDatabase mainDatabase = new UserDatabase();
         User newUser = new User("Travis"
                 , "Scott123", true, false);
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         String usersSample1 =
                 "user not found";
         Assert.assertEquals("Ensure that viewUser exception  works!"
@@ -218,7 +218,7 @@ public class RunUserDatabaseTest {
     @Test
     public void testViewUser() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         String usersSample1 =
                 "User: Tanay, nasislike, verified = true, messageRestriction = false";
         Assert.assertEquals("Ensure that viewUser works!"
@@ -231,7 +231,7 @@ public class RunUserDatabaseTest {
     @Test
     public void getVerifiedOnlyTest() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         ArrayList<User> verifiedList = mainDatabase.getVerifiedOnly();
         String usersSample1 =
                 "[User: Arnav, ilikecheese24, verified = true, messageRestriction = false, " +
@@ -248,7 +248,7 @@ public class RunUserDatabaseTest {
     @Test
     public void findUserTest() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         User foundUser = mainDatabase.findUser("Arnav");
         String usersSample1 =
                 "User: Arnav, ilikecheese24, verified = true, messageRestriction = false";
@@ -262,7 +262,7 @@ public class RunUserDatabaseTest {
     @Test
     public void getAllUsersStringTest() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         String usersSample1 = "User: Arnav, ilikecheese24, verified = true, messageRestriction = false\n" +
                 "User: Vivek, vivektheman, verified = true, messageRestriction = false\n" +
                 "User: Tanay, nasislike, verified = true, messageRestriction = false\n" +
@@ -298,7 +298,7 @@ public class RunUserDatabaseTest {
     @Test
     public void removeUserTest() {
         final UserDatabase mainDatabase = new UserDatabase();
-        mainDatabase.readUsers("usersSample1.txt");
+        mainDatabase.readUsers("mainUserDatabase.txt");
         mainDatabase.removeUser("Tanay");
         mainDatabase.removeUser("Bob");
         mainDatabase.removeUser("George");

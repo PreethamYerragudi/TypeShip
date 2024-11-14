@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
+import java.io.*;
 
 /**
  * Team Project CS 180 - Direct Messaging
@@ -21,9 +22,15 @@ public class UserDatabase implements UserDatabaseInterface {
 
     public static Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
 
+    public static File file;
+
+    public static Object fileLock = new Object();
+
     //Initializes the allUsers arrayList
     public UserDatabase() {
+        setFile("mainUserDatabase.txt");
         allUsers = new ArrayList<>();
+        updateArrayList();
     }
 
     /*
@@ -33,9 +40,49 @@ public class UserDatabase implements UserDatabaseInterface {
      */
 
     public static void main(String[] args) {
-        UserDatabase mainUserDatabase = new UserDatabase();
-        mainUserDatabase.readUsers("usersSample1.txt");
+
     }
+
+    /*
+    rewrites file, must call after every modification to arrayList allUsers
+     */
+
+    public void rewriteFile() {
+        try (PrintWriter pw = new PrintWriter(new FileWriter(file, false))) {
+            synchronized (fileLock) {
+                pw.write(getAllUsersString());
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateArrayList() {
+        int count = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            while (br.readLine() != null) {
+                count++;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        try (BufferedReader br2 = new BufferedReader(new FileReader(file))) {
+            while (count > 0) {
+                String[] currUserInfo = br2.readLine().split(",");
+                User currUser = new User(currUserInfo[0], currUserInfo[1], Boolean.valueOf(currUserInfo[2]),
+                        Boolean.valueOf(currUserInfo[3]));
+                if (!allUsers.contains((User) currUser)) {
+                    allUsers.add(currUser);
+                }
+                count--;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
 
     public void readUsers(String filename) {
 
@@ -57,6 +104,7 @@ public class UserDatabase implements UserDatabaseInterface {
             }
 
             allUsers = readingUsers;
+            rewriteFile();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -74,6 +122,14 @@ public class UserDatabase implements UserDatabaseInterface {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        rewriteFile();
+    }
+
+    /*
+    initializes the file, called in constructor
+     */
+    public void setFile(String filename) {
+        this.file = new File(filename);
     }
 
     //Returns a string with the information of a user, returns "user not found" if username isn't in ArrayList
@@ -91,10 +147,10 @@ public class UserDatabase implements UserDatabaseInterface {
             synchronized (mainLock) {
                 allUsers.add(newUser);
             }
+            rewriteFile();
         } catch (Exception e) {
             e.printStackTrace();
         }
-
     }
 
     //Adds given Users to static field ArrayList allUsers (PLURAL version of previous methods)
@@ -104,6 +160,7 @@ public class UserDatabase implements UserDatabaseInterface {
                 for (User u : usersToAdd)
                     allUsers.add(u);
             }
+            rewriteFile();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -138,6 +195,7 @@ public class UserDatabase implements UserDatabaseInterface {
                 }
             }
 
+            rewriteFile();
         } catch (IOException e) {
             e.printStackTrace();
         } catch (Exception e) {
@@ -184,6 +242,7 @@ public class UserDatabase implements UserDatabaseInterface {
         for (int i = 0; i < allUsers.size(); i++) {
             if (allUsers.get(i).getUsername().equals(username)) {
                 allUsers.remove(i);
+                rewriteFile();
                 return true;
             }
         }
