@@ -352,6 +352,7 @@ public class Client {
                                 "Please input the name of the user you wish to message with.",
                                 "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
                         //sending username of current user and username of who they want to chat with
+                        pw.println("start new chat");
                         pw.println("current user");
                         pw.println(currentUser);
                         pw.println("message user");
