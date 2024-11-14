@@ -64,19 +64,21 @@ public class Server implements Runnable {
                     String username = br.readLine();
                     if(userDatabase.findUser(username) != null){
                         pw.println("false");
+                        pw.flush();
                     }else{
                         pw.println("true");
+                        pw.flush();
                         break;
                     }
                 }
-
-                    boolean messageRestriction = br.readLine().equals("1");
-                    boolean verified = br.readLine().equals("1");
-                    user = new User(username,password,verified,messageRestriction);
-                    userDatabase.addUser(user);
-                    pw.println(user);
-                    pw.flush();
+                String username = br.readLine();
+                String password = br.readLine();
+                user = new User(username,password);
+                userDatabase.addUser(user);
+                System.out.println("Created" + user);
             }
+
+
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }

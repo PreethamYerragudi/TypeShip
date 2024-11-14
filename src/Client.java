@@ -63,7 +63,7 @@ public class Client {
             if (choice.equals("Create New User")) {
                 newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                         "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                pw.write(newUsername);
+                pw.println(newUsername);
                 pw.flush();
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
@@ -72,7 +72,7 @@ public class Client {
                             "Error", JOptionPane.ERROR_MESSAGE);
                     newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                             "Username Creation", JOptionPane.QUESTION_MESSAGE);
-                    pw.write(newUsername);
+                    pw.println (newUsername);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
                 }
