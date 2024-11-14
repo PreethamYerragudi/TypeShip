@@ -17,11 +17,10 @@ import java.util.ArrayList;
  */
 
 public class Client {
-    private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
-    private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users",
-            "See Friend Requests"};
-    private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
-    private static final String[] messageOptions = {"Send", "Delete"};
+    private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
+    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
+    private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
+    private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
     private static String currentUser;
 
     public static void main(String[] args) {
@@ -50,6 +49,7 @@ public class Client {
                 pw.flush();
                 //receive boolean back maybe?
                 boolean success = Boolean.parseBoolean(bfr.readLine());
+                currentUser = username;
                 while (!success) {
                     JOptionPane.showMessageDialog(null, "Invalid Username or Password!", "Error",
                             JOptionPane.ERROR_MESSAGE);
@@ -61,7 +61,7 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
-                   // this.username = username;
+                    currentUser = username;
                 }
             }
             /****NEW USER ****/
@@ -72,6 +72,7 @@ public class Client {
                 pw.flush();
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
+                currentUser = newUsername;
                 while (!success) {
                     JOptionPane.showMessageDialog(null, "Username already taken",
                             "Error", JOptionPane.ERROR_MESSAGE);
@@ -87,7 +88,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
-              //  this.username = newUsername;
+                currentUser = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",
@@ -347,8 +348,45 @@ public class Client {
 
                     /**STARTING NEW CHAT**/
                     if (chatOptions.equals("Start New Chat")) {
+                        String otherUser = JOptionPane.showInputDialog(null,
+                                "Please input the name of the user you wish to message with.",
+                                "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                        //sending username of current user and username of who they want to chat with
+                        pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                        pw.flush();
+
+                        String success = bfr.readLine();
+                        //server will return a boolean and reasoning if needed. For example, if the DM file was made,
+                        //success will return true. If it wasn't successful, the server will return:
+                        //false - reasoning here
+                        boolean reattempt = true;
+                        while (success.length() > 4 && reattempt) {
+                            String reasoning = success.substring(success.indexOf("-") + 2);
+                            JOptionPane.showMessageDialog(null,
+                                    "Error! Unable to complete message request due to: " + reasoning,
+                                    "Error!", JOptionPane.ERROR_MESSAGE);
+                            int cont = JOptionPane.showConfirmDialog(null,
+                                    "Would you like to try again?", "Continue?",
+                                    JOptionPane.YES_NO_OPTION);
+                            if (cont == JOptionPane.NO_OPTION) {
+                                reattempt = false;
+                            } else {
+                                otherUser = JOptionPane.showInputDialog(null,
+                                        "Please input the name of the user you wish to message with.",
+                                        "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                                pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                                pw.flush();
+                                success = bfr.readLine();
+                            }
+                        }
+                        //skips if they gave up trying to DM new user
+                        if(success.length() == 4) { //so if they kept reattempting to message with this user & succeeded
+                            JOptionPane.showMessageDialog(null, "DM successfully initiated!",
+                                    "Success!", JOptionPane.INFORMATION_MESSAGE);
+                        }
 
                     }
+
                 }
 
             } while (keepGoing);
@@ -372,7 +410,7 @@ public class Client {
         do {
             selection = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "Initialize User",
-                    JOptionPane.QUESTION_MESSAGE, null, userOptions, userOptions[1]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_OPTIONS, USER_OPTIONS[1]);
             if (selection == null || selection.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please select an option.",
                         "Error in selection", JOptionPane.ERROR_MESSAGE);
@@ -394,7 +432,7 @@ public class Client {
         do {
             action = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "User Actions",
-                    JOptionPane.QUESTION_MESSAGE, null, userActions, userActions[0]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_ACTIONS, USER_ACTIONS[0]);
         } while (action == null);
 
         return action;
@@ -409,7 +447,7 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Who would you like to chat with?",
-                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, chatOptions, chatOptions[0]);
+                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, CHAT_OPTIONS, CHAT_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
@@ -424,7 +462,7 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
-                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, messageOptions, messageOptions[0]);
+                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, MESSAGE_OPTIONS, MESSAGE_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
