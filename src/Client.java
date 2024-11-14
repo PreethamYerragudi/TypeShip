@@ -17,11 +17,11 @@ import java.util.ArrayList;
  */
 
 public class Client {
-    private static final String[] userOptions = {"Log in to Existing User", "Create New User"};
-    private static final String[] userActions = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
-    private static final String[] chatOptions = {"Message Existing Chat", "Start New Chat"};
-    private static final String[] messageOptions = {"Send", "Delete"};
-    private String username;
+    private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
+    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User", "Chat with Users"};
+    private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
+    private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
+    private static String currentUser;
 
     public static void main(String[] args) {
         //connects to server
@@ -37,7 +37,7 @@ public class Client {
             String newPassword = "";
             pw.println(choice.equals("Log in to Existing User"));
             pw.flush();
-            /****EXISTING USER ****/
+            /*EXISTING USER ****/
             if (choice.equals("Log in to Existing User")) {
                 username = JOptionPane.showInputDialog(null, "Please enter your username.",
                         "Username", JOptionPane.QUESTION_MESSAGE);
@@ -49,6 +49,7 @@ public class Client {
                 pw.flush();
                 //receive boolean back maybe?
                 boolean success = Boolean.parseBoolean(bfr.readLine());
+                currentUser = username;
                 while (!success) {
                     JOptionPane.showMessageDialog(null, "Invalid Username or Password!", "Error",
                             JOptionPane.ERROR_MESSAGE);
@@ -60,10 +61,10 @@ public class Client {
                     pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
-                   // this.username = username;
+                    currentUser = username;
                 }
             }
-            /****NEW USER ****/
+            /*NEW USER ****/
             if (choice.equals("Create New User")) {
                 newUsername = JOptionPane.showInputDialog(null, "Create username: ",
                         "Username Creation", JOptionPane.QUESTION_MESSAGE);
@@ -71,6 +72,7 @@ public class Client {
                 pw.flush();
                 //receives boolean (success if username is not taken)
                 boolean success = Boolean.parseBoolean(bfr.readLine());
+                currentUser = newUsername;
                 while (!success) {
                     JOptionPane.showMessageDialog(null, "Username already taken",
                             "Error", JOptionPane.ERROR_MESSAGE);
@@ -86,7 +88,7 @@ public class Client {
                 pw.println(newUsername);
                 pw.println(newPassword);
                 pw.flush();
-              //  this.username = newUsername;
+                currentUser = newUsername;
             }
             //successful login
             JOptionPane.showMessageDialog(null, "Log in Successful!",
@@ -98,18 +100,20 @@ public class Client {
                 //displaying main options
                 String action = showUserActionsDialog();
 
-                /**FRIEND**/
+                /*FRIEND**/
                 if (action.equals("Add Friend")) {
                     //add implementation
-                    String user;
+                    String friendingUser;
                     do {
-                        user = JOptionPane.showInputDialog(null,
+                        friendingUser = JOptionPane.showInputDialog(null,
                                 "Send Friend Request to: ",
                                 "Friend Request", JOptionPane.QUESTION_MESSAGE);
                         //sends user to server
                         //server checks if the user exists
                         //makes sure the user is not blocked and not already friend
-                        pw.write("friend request," + user + "\n");
+                        pw.println("friend request");
+                        pw.println(friendingUser);
+                        pw.println(currentUser);
                         pw.flush();
 
                         //if success, server sends over "true"
@@ -118,14 +122,15 @@ public class Client {
                         //if success, server sets user to friend
                         if (success.equals("true")) {
                             //successful friend request sent
-                            JOptionPane.showMessageDialog(null, "Friend request sent to " + user,
+                            JOptionPane.showMessageDialog(null, "Friend request sent to " + friendingUser,
                                     "Friend Request Sent", JOptionPane.INFORMATION_MESSAGE);
                         } else {
                             //user not found
                             JOptionPane.showMessageDialog(null, success,
                                     "Error", JOptionPane.ERROR_MESSAGE);
                             //prompts if user wants to return to main
-                            int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?", "Return To Main", JOptionPane.YES_NO_OPTION);
+                            int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+                                    "Return To Main", JOptionPane.YES_NO_OPTION);
                             if (toMainMenu == JOptionPane.NO_OPTION) {
                                 keepGoing = false;
                             }
@@ -135,10 +140,10 @@ public class Client {
                         if (toMainMenu == JOptionPane.NO_OPTION) {
                             keepGoing = false;
                         }
-                    } while (user == null || user.isEmpty());
+                    } while (friendingUser == null || friendingUser.isEmpty());
                 }
 
-                /**SEARCH**/
+                /*SEARCH**/
                 if (action.equals("Search Users")) {
                     String userSearchingFor;
                     String userInfo;
@@ -148,7 +153,8 @@ public class Client {
                         userSearchingFor = JOptionPane.showInputDialog(null, "Enter Username: ",
                                 "Search for User", JOptionPane.QUESTION_MESSAGE);
                         //sends username being searched to server
-                        pw.println("search user," + userSearchingFor);
+                        pw.println("search user");
+                        pw.println(userSearchingFor);
                         pw.flush();
                         //server finds username being searched
                         //if username being searched exists, server returns true
@@ -176,7 +182,8 @@ public class Client {
 
                                 if (request == JOptionPane.YES_OPTION) {
                                     //sends user being friended to server
-                                    pw.write("friend request," + userSearchingFor + "\n");
+                                    pw.println("friend request");
+                                    pw.println(userSearchingFor);
                                     pw.flush();
                                     JOptionPane.showMessageDialog(null, "Friend request sent to " + userSearchingFor,
                                             "Friend Request Sent", JOptionPane.INFORMATION_MESSAGE);
@@ -210,13 +217,16 @@ public class Client {
                     } while (userSearchingFor == null || userSearchingFor.isEmpty());
                 }
 
-                /**BLOCK**/
+                /*BLOCK**/
                 if (action.equals("Block User")) {
                     String toBlock = JOptionPane.showInputDialog(null,
                             "Please input username of the User you wish to block", "Block User",
                             JOptionPane.QUESTION_MESSAGE);
                     //sends username of person to be blocked to server
-                    pw.write("User " + username + " blocking user: " + toBlock + "\n");
+                    pw.println("current user");
+                    pw.println(currentUser);
+                    pw.println("blocking user");
+                    pw.println(toBlock);
                     pw.flush();
                     String blocked = bfr.readLine();
                     //maybe have blocked start with true or false. If true, line ends. If false, there's a dash
@@ -235,7 +245,9 @@ public class Client {
                             toBlock = JOptionPane.showInputDialog(null,
                                     "Please input username of the User you wish to block", "Block User",
                                     JOptionPane.QUESTION_MESSAGE);
-                            pw.write(toBlock + "\n");
+                            pw.println("block user");
+                            pw.println(toBlock);
+                            pw.flush();
                             blocked = bfr.readLine();
                         } else {
                             cont = false;
@@ -253,13 +265,13 @@ public class Client {
                     }
                 }
 
-                /**CHAT**/
+                /*CHAT**/
                 if (action.equals("Chat with Users")) {
                     //prompts if user wants to open existing chat
                     //or start new chat
                     String chatOptions = showChatOptionsDialog();
 
-                    /**MESSAGE EXISTING CHAT **/
+                    /*MESSAGE EXISTING CHAT **/
                     if (chatOptions.equals("Message Existing User")) {
                         ArrayList<String> existingUsers = new ArrayList<>();
                         int total = 0;
@@ -293,6 +305,7 @@ public class Client {
                         } while (userToChat == null);
 
                         //sends user to chat with to server
+                        pw.println("chat with");
                         pw.println(userToChat);
                         pw.flush();
 
@@ -314,13 +327,15 @@ public class Client {
                         String messageAction = messageOptionsDialog();
                         if (messageAction.equals("Send")) {
                             //tells server that the user wants to send the msg
-                            pw.println("send," + msg);
+                            pw.println("send");
+                            pw.println("msg");
                             pw.flush();
                         }
                         //if user wants to delete the message
                         if (messageAction.equals("Delete")) {
                             //tells server that the user wants to delete the msg
-                            pw.println("delete," + msg);
+                            pw.println("delete");
+                            pw.println("msg");
                             pw.flush();
                         }
 
@@ -331,10 +346,47 @@ public class Client {
                          * */
                     }
 
-                    /**STARTING NEW CHAT**/
+                    /*STARTING NEW CHAT**/
                     if (chatOptions.equals("Start New Chat")) {
+                        String otherUser = JOptionPane.showInputDialog(null,
+                                "Please input the name of the user you wish to message with.",
+                                "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                        //sending username of current user and username of who they want to chat with
+                        pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                        pw.flush();
+
+                        String success = bfr.readLine();
+                        //server will return a boolean and reasoning if needed. For example, if the DM file was made,
+                        //success will return true. If it wasn't successful, the server will return:
+                        //false - reasoning here
+                        boolean reattempt = true;
+                        while (success.length() > 4 && reattempt) {
+                            String reasoning = success.substring(success.indexOf("-") + 2);
+                            JOptionPane.showMessageDialog(null,
+                                    "Error! Unable to complete message request due to: " + reasoning,
+                                    "Error!", JOptionPane.ERROR_MESSAGE);
+                            int cont = JOptionPane.showConfirmDialog(null,
+                                    "Would you like to try again?", "Continue?",
+                                    JOptionPane.YES_NO_OPTION);
+                            if (cont == JOptionPane.NO_OPTION) {
+                                reattempt = false;
+                            } else {
+                                otherUser = JOptionPane.showInputDialog(null,
+                                        "Please input the name of the user you wish to message with.",
+                                        "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                                pw.println("User " + currentUser + " Start New Chat with " + otherUser);
+                                pw.flush();
+                                success = bfr.readLine();
+                            }
+                        }
+                        //skips if they gave up trying to DM new user
+                        if(success.length() == 4) { //so if they kept reattempting to message with this user & succeeded
+                            JOptionPane.showMessageDialog(null, "DM successfully initiated!",
+                                    "Success!", JOptionPane.INFORMATION_MESSAGE);
+                        }
 
                     }
+
                 }
 
             } while (keepGoing);
@@ -346,7 +398,7 @@ public class Client {
 
     }
 
-    /**
+    /*
      * displays an input dialog asking the user to either log in to an existing user or create a new user
      * if they do not choose either option, an error message is displayed and the dialog is called again
      *
@@ -358,7 +410,7 @@ public class Client {
         do {
             selection = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "Initialize User",
-                    JOptionPane.QUESTION_MESSAGE, null, userOptions, userOptions[1]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_OPTIONS, USER_OPTIONS[1]);
             if (selection == null || selection.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please select an option.",
                         "Error in selection", JOptionPane.ERROR_MESSAGE);
@@ -368,7 +420,7 @@ public class Client {
         return selection;
     }
 
-    /**
+    /*
      * Displays an input dialog asking the user to choose which action they wish to take - searching, blocking a user,
      * friending a user, or chatting with a user.
      *
@@ -380,13 +432,13 @@ public class Client {
         do {
             action = (String) JOptionPane.showInputDialog(null,
                     "Which action would you like to take?", "User Actions",
-                    JOptionPane.QUESTION_MESSAGE, null, userActions, userActions[0]);
+                    JOptionPane.QUESTION_MESSAGE, null, USER_ACTIONS, USER_ACTIONS[0]);
         } while (action == null);
 
         return action;
     }
 
-    /**
+    /*
      * Displays option to chat with new user or existing user
      *
      * @return selection of whom to chat with
@@ -395,13 +447,13 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Who would you like to chat with?",
-                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, chatOptions, chatOptions[0]);
+                    "Chat Options", JOptionPane.QUESTION_MESSAGE, null, CHAT_OPTIONS, CHAT_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
     }
 
-    /**
+    /*
      * Displays option to send or delete a message
      *
      * @return send or delete
@@ -410,7 +462,7 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
-                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, messageOptions, messageOptions[0]);
+                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, MESSAGE_OPTIONS, MESSAGE_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;
