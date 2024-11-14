@@ -40,8 +40,8 @@ public class Client {
                 password = JOptionPane.showInputDialog(null, "Please enter your password.",
                         null, JOptionPane.QUESTION_MESSAGE);
                 //figure out how to communicate to server that asking for either existing user or creating a new user
-                pw.write("login username," + username);
-                pw.write("login password," + password);
+                pw.println(username);
+                pw.println(password);
                 pw.flush();
                 //receive boolean back maybe?
                 boolean success = Boolean.parseBoolean(bfr.readLine());
@@ -52,8 +52,8 @@ public class Client {
                             "Username", JOptionPane.QUESTION_MESSAGE);
                     password = JOptionPane.showInputDialog(null, "Please enter your password.",
                             null, JOptionPane.QUESTION_MESSAGE);
-                    pw.write(username);
-                    pw.write(password);
+                    pw.println(username);
+                    pw.println(password);
                     pw.flush();
                     success = Boolean.parseBoolean(bfr.readLine());
                 }
