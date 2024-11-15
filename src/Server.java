@@ -79,8 +79,8 @@ public class Server implements Runnable {
                     System.out.println("Created" + user);
                 }
                 while(true) {
-                    System.out.println("friend request attempt");
                     String action = br.readLine();
+
                     if (action.equals("friend request")) {
                         String toUsername = br.readLine();
                         String fromUsername = br.readLine();
@@ -94,6 +94,8 @@ public class Server implements Runnable {
                             pw.println("friend request failed");
                             pw.flush();
                         } else {
+                            userDatabase.replaceUser(toUsername, toUser);
+                            userDatabase.replaceUser(fromUsername, fromUser);
                             pw.println("true");
                             pw.flush();
                             break;
@@ -111,6 +113,7 @@ public class Server implements Runnable {
                         }
                     } else if(action.equals("see friend requests")){
                         User currUser = userDatabase.findUser(br.readLine());
+                        System.out.println(currUser);
                         ArrayList<User> friendReqs = currUser.getFriendRequests();
                         ArrayList<String> friendReqUsernames = new ArrayList<>();
                         for (User s : friendReqs) {
@@ -118,11 +121,11 @@ public class Server implements Runnable {
                         }
                         for (String s : friendReqUsernames) {
                             pw.println(s);
+                            pw.flush();
                         }
                         pw.println("END");
                         pw.flush();
                     }
-
                 }
 
             } catch (IOException e) {

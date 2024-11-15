@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 
 /**
@@ -165,13 +166,6 @@ public class Client {
                         if (success) {
                             //info of user being searched (sent from server)
                             userInfo = bfr.readLine();
-
-                            /*
-                             *
-                             * HOW WILL THE USERINFO BE SENT FROM THE SERVER
-                             *
-                             * */
-
                             JOptionPane.showMessageDialog(null, "User Information: " + userInfo,
                                     "User Information", JOptionPane.INFORMATION_MESSAGE);
 
@@ -190,20 +184,21 @@ public class Client {
                                     JOptionPane.showMessageDialog(null, "Friend request sent to " + userSearchingFor,
                                             "Friend Request Sent", JOptionPane.INFORMATION_MESSAGE);
                                     //prompts if user wants to return to main
-                                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
-                                            "Return To Main", JOptionPane.YES_NO_OPTION);
-                                    if (toMainMenu == JOptionPane.NO_OPTION) {
-                                        keepGoing = false;
-                                    }
-                                } else {
-                                    //user does not want to send friend request
-                                    //prompts if user wants to return to main
-                                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
-                                            "Return To Main", JOptionPane.YES_NO_OPTION);
-                                    if (toMainMenu == JOptionPane.NO_OPTION) {
-                                        keepGoing = false;
-                                    }
+//                                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+//                                            "Return To Main", JOptionPane.YES_NO_OPTION);
+//                                    if (toMainMenu == JOptionPane.NO_OPTION) {
+//                                        keepGoing = false;
+//                                    }
                                 }
+//                                } else {
+//                                    //user does not want to send friend request
+//                                    //prompts if user wants to return to main
+//                                    int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+//                                            "Return To Main", JOptionPane.YES_NO_OPTION);
+//                                    if (toMainMenu == JOptionPane.NO_OPTION) {
+//                                        keepGoing = false;
+//                                    }
+//                                }
                             }
 
                         } else {
@@ -406,31 +401,30 @@ public class Client {
                 if (action.equals("See Friend Requests")) {
                     //sends to the server that currentUser wants to look at friend requests
                     pw.println("see friend requests");
+                    pw.println(username);
                     pw.flush();
                     //ArrayList of friend requests
                     ArrayList<String> requests = new ArrayList<>();
-                    int total = 0;
 
                     String nextLine = bfr.readLine();
                     while (!nextLine.equals("END")) {
                         requests.add(nextLine);
-                        total++;
                         nextLine = bfr.readLine();
                     }
-
                     //displays all friend requests
-                    String[] requestArray = new String[total];
-                    String friendChoices;
-                    do {
-                        friendChoices = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
-                                "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
-                    } while (friendChoices == null || friendChoices.isEmpty());
+                    if(!requests.isEmpty()) {
+                        String[] requestArray = requests.toArray(new String[requests.size()]);
+                        String friendChoices;
+                        do {
+                            friendChoices = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
+                                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
+                        } while (friendChoices == null || friendChoices.isEmpty());
 
-                    //sends the user whose friend request was accepted to the server
-                    pw.println("friend request accepted");
-                    pw.println(friendChoices);
-                    pw.flush();
-
+                        //sends the user whose friend request was accepted to the server
+                        pw.println("friend request accepted");
+                        pw.println(friendChoices);
+                        pw.flush();
+                    }
 
                 }
 

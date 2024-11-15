@@ -248,4 +248,17 @@ public class UserDatabase implements UserDatabaseInterface {
 
     }
 
+    public boolean replaceUser(String username, User user){
+        synchronized (mainLock) {
+            for (int i = 0; i < allUsers.size(); i++) {
+                if (allUsers.get(i).getUsername().equals(username)) {
+                    allUsers.set(i, user);
+                    rewriteFile();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
 }
