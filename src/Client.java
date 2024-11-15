@@ -17,13 +17,15 @@ import java.util.ArrayList;
  * @version 11/14/2024
  */
 
-public class Client {
+public class Client implements ClientInterface {
+    //options in initial decision for users who are first entering the app
     private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
     private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User",
-            "Chat with Users", "See Friend Requests"};
+            "Chat with Users", "See Friend Requests"}; //user actions once they enter the app
     private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
-    private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
-    private static String currentUser;
+    // User options to either message in an exisitng chat or start a new chat
+    private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"}; //user decisions when chatting
+    private static String currentUser; // username of the current client
 
     public static void main(String[] args) {
         //connects to server
@@ -464,7 +466,6 @@ public class Client {
                     pw.println(friendChoices);
                     pw.flush();
 
-
                 }
 
             } while (keepGoing);
@@ -520,6 +521,7 @@ public class Client {
      * Displays option to chat with new user or existing user
      *
      * @return selection of whom to chat with
+     * @author Colleen Li
      */
     public static String showChatOptionsDialog() {
         String selection;
@@ -536,6 +538,7 @@ public class Client {
      * Displays option to send or delete a message
      *
      * @return send or delete
+     * @author Colleen Li
      */
     public static String messageOptionsDialog() {
         String selection;

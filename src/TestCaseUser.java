@@ -235,7 +235,8 @@ public class TestCaseUser {
         timTest = tinyTim.getPeopleDMing();
         ArrayList<User> timDMs = new ArrayList<User>();
         timDMs.add(pete);
-        Assert.assertEquals("Make sure friends can message even if they have message restrictions!", timTest, timDMs);
+        Assert.assertEquals("Make sure friends can message even if they have message restrictions!", timTest,
+                timDMs);
 
         ArrayList<User> peteDMs = new ArrayList<User>();
         peteDMs.add(tinyTim);
