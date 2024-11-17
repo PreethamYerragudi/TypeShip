@@ -131,8 +131,11 @@ public class User implements UserInterface, Serializable{
     }
 
     public boolean addFriendRequest(User user) {
-        if(!this.friendRequests.contains(user)) {
+        if(!this.friendRequests.contains(user) && !this.friends.contains(user)) {
             this.friendRequests.add(user);
+            if(blocked.contains(user)) {
+                blocked.remove(user);
+            }
             return true;
         }else{
             return false;
@@ -147,15 +150,17 @@ public class User implements UserInterface, Serializable{
     // returns boolean based on whether method was successful or not, will return false if user f has been blocked
     // repeat parameter is utilized to prevent users constantly being added back and forth
     public boolean addFriend(User f, boolean repeat) {
-        if (blocked != null && blocked.contains(f)) {
+        if (blocked.contains(f)) {
             return false;
         }
-        if ((friends == null || !friends.contains(f)) && !repeat) {
+        if (!friends.contains(f) && !repeat) {
             friends.add(f);
+            this.removeFriendRequest(f.username);
             f.addFriend(this, true);
             return true;
-        } else if ((friends == null || !friends.contains(f)) && repeat) {
+        } else if (!friends.contains(f) && repeat) {
             friends.add(f); // stops from adding repeat friends, prevents constant loop
+            this.removeFriendRequest(f.username);
             return true;
         } else {
             return false;
@@ -164,8 +169,9 @@ public class User implements UserInterface, Serializable{
 
     // overloaded method that simplifies usage of method so that programmers don't have to worry about the boolean
     public boolean addFriend(User f) {
-        if (friends == null || !friends.contains(f)) {
+        if (!friends.contains(f)) {
             friends.add(f);
+            this.removeFriendRequest(f.username);
             return f.addFriend(this, true);
         } else {
             return false;
@@ -193,7 +199,7 @@ public class User implements UserInterface, Serializable{
         if (friends != null) {
             friends.remove(u);
         }
-        if (blocked == null || !blocked.contains(u)) {
+        if (!blocked.contains(u)) {
             blocked.add(u);
             return true;
         } else {
@@ -206,8 +212,19 @@ public class User implements UserInterface, Serializable{
         return blocked.remove(u);
     }
 
+    public boolean removeFriendRequest(String username){
+        for(int i=0; i<friendRequests.size(); i++){
+            if(friendRequests.get(i).getUsername().equals(username)){
+                friendRequests.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // this sends Message message parameter to the toUser and writes it into the DM File. returns true if successful
     public boolean sendMessage(Message message) {
+        System.out.println("hello");
         int index = -1;
         File f;
         User toUser = message.getToUser();
@@ -230,9 +247,11 @@ public class User implements UserInterface, Serializable{
         }
         // sets the DM file
         f = DMFiles.get(index);
+        System.out.println(f.getAbsolutePath());
         //Now, we print the message toString to the filename
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
-            pw.print(message);
+            pw.println(message);
+            pw.flush();
             return true;
         } catch (IOException e) {
             e.printStackTrace();
