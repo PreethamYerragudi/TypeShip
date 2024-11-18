@@ -227,7 +227,7 @@ public class Client {
                     //Example: false - User does not exist
                     boolean cont = true;
                     while (blocked.length() > 4 && cont) {
-                        String reason = blocked.substring(7);
+                        String reason = blocked.substring(6);
                         JOptionPane.showMessageDialog(null,
                                 reason, "Error",
                                 JOptionPane.ERROR_MESSAGE);
