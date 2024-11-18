@@ -128,8 +128,8 @@ public class MessageDatabase implements
                     synchronized (gatekeeper) {
                         bw.write(message + "\n");
                     }
-                        //closes writer
-                        bw.close();
+                    //closes writer
+                    bw.close();
                 } catch (Exception e) {
                     //if exception is caught and message can't be sent
                     System.out.println("Message Send Failure");
@@ -241,7 +241,7 @@ public class MessageDatabase implements
             }
         }
 
-        try (PrintWriter pw = new PrintWriter(new FileWriter(filesPerUserChatIn, true))){
+        try (PrintWriter pw = new PrintWriter(new FileWriter(filesPerUserChatIn, true))) {
             //continues if chat with User username does not already exist
             String[] chatArray = chatArrayList.getFirst().split(",");
             String currentUser = chatArray[0];

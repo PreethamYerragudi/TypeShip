@@ -2,7 +2,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+/**
+ * TextMessageTests.java
+ * <p>
+ * A class with test cases for the TextMessagae.java class
+ * <p>
+ * Purdue University - CS180 - Fall 2024
+ *
+ * @author Preetham Yerragudi
+ * @version 11/03/2024
+ */
 class TextMessageTests {
 
     private User sender;
@@ -72,7 +81,8 @@ class TextMessageTests {
     @Test
     void testToString() {
         // Verify the string representation of the message
-        String expectedString = String.format("%s-%s-> %s", sender.toString(), recipient.toString(), "Hello, this is a test message!");
+        String expectedString = String.format("%s-%s-> %s", sender.toString(), recipient.toString(),
+                "Hello, this is a test message!");
         assertEquals(expectedString, textMessage.toString());
     }
 }

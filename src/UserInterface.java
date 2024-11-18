@@ -36,15 +36,15 @@ public interface UserInterface {
 
     boolean removeBlockedUser(User u); // removes User u from blocked users list
 
-    boolean sendMessage(Message message); // sends a message object to another user
+    boolean senDmessage(Message message); // sends a message object to another user
 
     boolean deleteMessage(Message message); // deletes a sent message object
 
-    ArrayList<User> getPeopleDMing(); // returns arrayList of people who the current user is DMing
+    ArrayList<User> getPeopleDming(); // returns arrayList of people who the current user is Dming
 
-    ArrayList<File> getDMFiles();
+    ArrayList<File> getDmFiles();
 
-    boolean addPeopleDMing(User u, String filename, boolean repeat);
+    boolean addPeopleDming(User u, String filename, boolean repeat);
 
     boolean getVerified();
 

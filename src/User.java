@@ -13,20 +13,20 @@ import java.io.*;
  * @version 10/31/2024
  */
 
-public class User implements UserInterface, Serializable{
+public class User implements UserInterface, Serializable {
     private final ArrayList<User> friends; // an arraylist of friended Users
     private final ArrayList<User> friendRequests;
     private final ArrayList<User> blocked; // an arraylist of blocked Users
-    private final ArrayList<User> peopleDMing; // an arraylist of Users with whom the current User has DM'd with
-    private final ArrayList<File> DMFiles; // a parallel arraylist of file names that correspond with Users the
-    // the current User has previously DM'd
+    private final ArrayList<User> peopleDming; // an arraylist of Users with whom the current User has Dm'd with
+    private final ArrayList<File> DmFiles; // a parallel arraylist of file names that correspond with Users the
+    // the current User has previously Dm'd
     private String username; // username of the User
     private String password; // password of the User
     private String pfpLocation; // holds location to where photo for profile photo is stored
     private boolean verified; // a boolean stating whether a user is verified - true means verified, false means
     // unverified
     private boolean messageRestriction; // a boolean stating whether the user restricts messages to only friends or
-    // allows all users to exchange DMs with current user. true means restricted to friends, false means everyone
+    // allows all users to exchange Dms with current user. true means restricted to friends, false means everyone
 
     //default constructor
     public User() {
@@ -35,8 +35,8 @@ public class User implements UserInterface, Serializable{
         //these are not null to prevent NullPointerExceptions from throwing
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
-        this.peopleDMing = new ArrayList<User>();
-        this.DMFiles = new ArrayList<File>();
+        this.peopleDming = new ArrayList<User>();
+        this.DmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.verified = false;
         this.messageRestriction = false;
@@ -54,8 +54,8 @@ public class User implements UserInterface, Serializable{
         this.messageRestriction = messageRestriction;
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
-        this.peopleDMing = new ArrayList<User>();
-        this.DMFiles = new ArrayList<File>();
+        this.peopleDming = new ArrayList<User>();
+        this.DmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
@@ -70,8 +70,8 @@ public class User implements UserInterface, Serializable{
         this.messageRestriction = false;
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
-        this.peopleDMing = new ArrayList<User>();
-        this.DMFiles = new ArrayList<File>();
+        this.peopleDming = new ArrayList<User>();
+        this.DmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
@@ -126,18 +126,16 @@ public class User implements UserInterface, Serializable{
         this.pfpLocation = pfpLocation;
     }
 
-    public ArrayList<User> getFriendRequests(){
+    public ArrayList<User> getFriendRequests() {
         return this.friendRequests;
     }
 
     public boolean addFriendRequest(User user) {
-        if(!this.friendRequests.contains(user) && !this.friends.contains(user)) {
+        if (!this.friendRequests.contains(user) && !this.friends.contains(user)) {
             this.friendRequests.add(user);
-            if(blocked.contains(user)) {
-                blocked.remove(user);
-            }
+            blocked.remove(user);
             return true;
-        }else{
+        } else {
             return false;
         }
     }
@@ -212,9 +210,9 @@ public class User implements UserInterface, Serializable{
         return blocked.remove(u);
     }
 
-    public boolean removeFriendRequest(String username){
-        for(int i=0; i<friendRequests.size(); i++){
-            if(friendRequests.get(i).getUsername().equals(username)){
+    public boolean removeFriendRequest(String username) {
+        for (int i = 0; i < friendRequests.size(); i++) {
+            if (friendRequests.get(i).getUsername().equals(username)) {
                 friendRequests.remove(i);
                 return true;
             }
@@ -222,8 +220,8 @@ public class User implements UserInterface, Serializable{
         return false;
     }
 
-    // this sends Message message parameter to the toUser and writes it into the DM File. returns true if successful
-    public boolean sendMessage(Message message) {
+    // this sends Message message parameter to the toUser and writes it into the Dm File. returns true if successful
+    public boolean senDmessage(Message message) {
         System.out.println("hello");
         int index = -1;
         File f;
@@ -237,16 +235,16 @@ public class User implements UserInterface, Serializable{
         if (toUser.getBlocked().contains(this) || this.getBlocked().contains(toUser)) {
             return false;
         }
-        //checking if a filename already exists for these users (so if they've previously DM'd)
-        if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
-            String filename = this.username + "&" + toUser.getUsername() + "-DMFile.txt";
-            this.addPeopleDMing(toUser, filename);
-            index = this.peopleDMing.size() - 1;
+        //checking if a filename already exists for these users (so if they've previously Dm'd)
+        if (peopleDming.isEmpty() || !peopleDming.contains(toUser)) {
+            String filename = this.username + "&" + toUser.getUsername() + "-DmFile.txt";
+            this.addPeopleDming(toUser, filename);
+            index = this.peopleDming.size() - 1;
         } else {
-            index = peopleDMing.indexOf(toUser);
+            index = peopleDming.indexOf(toUser);
         }
-        // sets the DM file
-        f = DMFiles.get(index);
+        // sets the Dm file
+        f = DmFiles.get(index);
         System.out.println(f.getAbsolutePath());
         //Now, we print the message toString to the filename
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
@@ -259,18 +257,18 @@ public class User implements UserInterface, Serializable{
         }
     }
 
-    // removes a message from the DM File. returns true if successful
+    // removes a message from the Dm File. returns true if successful
     public boolean deleteMessage(Message message) {
         ArrayList<Message> messages = new ArrayList<Message>();
         File f;
         User toUser = message.getToUser();
-        // if they have never DM'd before (so message is non-existent), return false
-        if (peopleDMing.isEmpty() || !peopleDMing.contains(toUser)) {
+        // if they have never Dm'd before (so message is non-existent), return false
+        if (peopleDming.isEmpty() || !peopleDming.contains(toUser)) {
             return false;
         } else {
-            f = DMFiles.get(peopleDMing.indexOf(toUser));
+            f = DmFiles.get(peopleDming.indexOf(toUser));
         }
-        // reading messages from DM file
+        // reading messages from Dm file
         try (BufferedReader bfr = new BufferedReader(new FileReader(f))) {
             while (true) {
                 String line = bfr.readLine();
@@ -307,47 +305,47 @@ public class User implements UserInterface, Serializable{
 
     }
 
-    // returns ArrayList of who current user is DMing
-    public ArrayList<User> getPeopleDMing() {
-        return peopleDMing;
+    // returns ArrayList of who current user is Dming
+    public ArrayList<User> getPeopleDming() {
+        return peopleDming;
     }
 
     // returns ArrayList of the user files
-    public ArrayList<File> getDMFiles() {
-        return DMFiles;
+    public ArrayList<File> getDmFiles() {
+        return DmFiles;
     }
 
-    // adds User u to the peopleDMing ArrayList. Additionally, adds the filename to the parallel ArrayList DMFiles.
+    // adds User u to the peopleDming ArrayList. Additionally, adds the filename to the parallel ArrayList DmFiles.
     // returns true if successful. The repeat parameter is to break any constant loops of adding users repeatedly
     // into the respective friends ArrayLists
-    public boolean addPeopleDMing(User u, String filename, boolean repeat) {
+    public boolean addPeopleDming(User u, String filename, boolean repeat) {
         if (u.getMessageRestriction() && (u.getFriends() == null || !u.isFriend(this)) ||
                 this.getMessageRestriction() && (this.friends == null || !this.isFriend(u))) {
             //if they have a message restriction and aren't friends, return false
             return false;
         }
-        // if they have never DMed before, add this user
-        if ((peopleDMing.isEmpty() || !peopleDMing.contains(u)) && !repeat) {
-            peopleDMing.add(u);
+        // if they have never Dmed before, add this user
+        if ((peopleDming.isEmpty() || !peopleDming.contains(u)) && !repeat) {
+            peopleDming.add(u);
             File f = new File(filename);
-            DMFiles.add(f);
-            u.addPeopleDMing(this, filename, true);
-        } else if (peopleDMing.isEmpty() || !peopleDMing.contains(u)) {
-            peopleDMing.add(u);
+            DmFiles.add(f);
+            u.addPeopleDming(this, filename, true);
+        } else if (peopleDming.isEmpty() || !peopleDming.contains(u)) {
+            peopleDming.add(u);
             File f = new File(filename);
-            DMFiles.add(f);
+            DmFiles.add(f);
         }
         return true;
     }
 
-    //overloaded method for the addPeopleDMing, decreases complexity for the programmer so that they do not need to
+    //overloaded method for the addPeopleDming, decreases complexity for the programmer so that they do not need to
     // remember whether this is a repeat addition or not
-    public void addPeopleDMing(User u, String filename) {
-        if (peopleDMing.isEmpty() || !peopleDMing.contains(u)) {
-            peopleDMing.add(u);
+    public void addPeopleDming(User u, String filename) {
+        if (peopleDming.isEmpty() || !peopleDming.contains(u)) {
+            peopleDming.add(u);
             File f = new File(filename);
-            DMFiles.add(f);
-            u.addPeopleDMing(this, filename, true);
+            DmFiles.add(f);
+            u.addPeopleDming(this, filename, true);
         }
     }
 
@@ -373,10 +371,10 @@ public class User implements UserInterface, Serializable{
     public String toStringPrivate() {
         String give = "User: " + this.username + ", verified = " + this.verified +
                 "Friends: ";
-        for(User u : friends) {
+        for (User u : friends) {
             give += u.getUsername() + ", ";
         }
-        if(give.endsWith(", ")) {
+        if (give.endsWith(", ")) {
             give = give.substring(0, give.length() - 2);
         }
         return give;

@@ -18,7 +18,7 @@ import java.util.Arrays;
  * @version 11/14/2024
  */
 
-public class Client {
+public class Client implements ClientInterface {
     private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
     private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User",
             "Chat with Users", "See Friend Requests", "See Friends", "See Blocked Users"};
@@ -57,7 +57,8 @@ public class Client {
                 boolean success = Boolean.parseBoolean(bfr.readLine());
                 currentUser = username;
                 while (!success) {
-                    JOptionPane.showMessageDialog(null, "Invalid Username or Password!", "Error",
+                    JOptionPane.showMessageDialog(null,
+                            "Invalid Username or Password!", "Error",
                             JOptionPane.ERROR_MESSAGE);
                     username = JOptionPane.showInputDialog(null, "Please enter your username.",
                             "Username", JOptionPane.QUESTION_MESSAGE);
@@ -132,7 +133,8 @@ public class Client {
                         //if success, server sets user to friend
                         if (success.equals("true")) {
                             //successful friend request sent
-                            JOptionPane.showMessageDialog(null, "Friend request sent to " + friendingUser,
+                            JOptionPane.showMessageDialog(null,
+                                    "Friend request sent to " + friendingUser,
                                     "Friend Request Sent", JOptionPane.INFORMATION_MESSAGE);
                         } else {
                             //user not found
@@ -146,7 +148,8 @@ public class Client {
 //                            }
                         }
                         //prompts if user wants to return to main
-//                        int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?", "Return To Main", JOptionPane.YES_NO_OPTION);
+//                        int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+//                        "Return To Main", JOptionPane.YES_NO_OPTION);
 //                        if (toMainMenu == JOptionPane.NO_OPTION) {
 //                            keepGoing = false;
 //                        }
@@ -203,7 +206,8 @@ public class Client {
                             JOptionPane.showMessageDialog(null, "User Not Found",
                                     "Error", JOptionPane.ERROR_MESSAGE);
 //                            //prompts if user wants to return to main
-//                            int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?", "Return To Main", JOptionPane.YES_NO_OPTION);
+//                            int toMainMenu = JOptionPane.showConfirmDialog(null, "Go to Main Menu?",
+//                            "Return To Main", JOptionPane.YES_NO_OPTION);
 //                            if (toMainMenu == JOptionPane.NO_OPTION) {
 //                                keepGoing = false;
 //                            }
@@ -289,17 +293,18 @@ public class Client {
                             JOptionPane.showMessageDialog(null,
                                     "Error! Unable to complete message request due to: " + reasoning,
                                     "Error!", JOptionPane.ERROR_MESSAGE);
-                                otherUser = JOptionPane.showInputDialog(null,
-                                        "Please input the name of the user you wish to message with.",
-                                        "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
+                            otherUser = JOptionPane.showInputDialog(null,
+                                    "Please input the name of the user you wish to message with.",
+                                    "New DM Creation", JOptionPane.INFORMATION_MESSAGE);
                             pw.println(currentUser);
                             pw.println(otherUser);
-                                pw.flush();
-                                success = bfr.readLine();
+                            pw.flush();
+                            success = bfr.readLine();
 
                         }
                         //skips if they gave up trying to DM new user
-                        if (success.length() == 4) { //so if they kept reattempting to message with this user & succeeded
+                        if (success.length() == 4) { //so if they kept reattempting
+                            // to message with this user & succeeded
                             JOptionPane.showMessageDialog(null, "DM successfully initiated!",
                                     "Success!", JOptionPane.INFORMATION_MESSAGE);
                         }
@@ -316,7 +321,6 @@ public class Client {
                         //write who we are
                         pw.println(currentUser);
                         pw.flush();
-
                         //adds users that current user already has open chats with
                         String nextLine = bfr.readLine();
                         while (!nextLine.equals("END")) {
@@ -406,8 +410,10 @@ public class Client {
                         String[] requestArray = requests.toArray(new String[requests.size()]);
                         String friendChoices;
                         do {
-                            friendChoices = (String) JOptionPane.showInputDialog(null, "Accept Friend Request",
-                                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray, requestArray[0]);
+                            friendChoices = (String) JOptionPane.showInputDialog(null,
+                                    "Accept Friend Request",
+                                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, requestArray,
+                                    requestArray[0]);
                         } while (friendChoices == null || friendChoices.isEmpty());
 
                         //sends the user whose friend request was accepted to the server
@@ -443,7 +449,7 @@ public class Client {
 
                         JOptionPane.showMessageDialog(null, requestArray,
                                 "Message Options", JOptionPane.INFORMATION_MESSAGE);
-                    }else{
+                    } else {
                         JOptionPane.showMessageDialog(null,
                                 "No Friends", "Information", JOptionPane.INFORMATION_MESSAGE);
                     }
@@ -471,7 +477,7 @@ public class Client {
 
                         JOptionPane.showMessageDialog(null, requestArray,
                                 "Message Options", JOptionPane.INFORMATION_MESSAGE);
-                    }else{
+                    } else {
                         JOptionPane.showMessageDialog(null,
                                 "No Blocked Users", "Information", JOptionPane.INFORMATION_MESSAGE);
                     }
@@ -537,7 +543,8 @@ public class Client {
     public static String showChatOptionsDialog() {
         String selection;
         do {
-            selection = (String) JOptionPane.showInputDialog(null, "Who would you like to chat with?",
+            selection = (String) JOptionPane.showInputDialog(null,
+                    "Who would you like to chat with?",
                     "Chat Options", JOptionPane.QUESTION_MESSAGE, null, CHAT_OPTIONS, CHAT_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
@@ -553,7 +560,8 @@ public class Client {
         String selection;
         do {
             selection = (String) JOptionPane.showInputDialog(null, "Send or Delete?",
-                    "Message Options", JOptionPane.QUESTION_MESSAGE, null, MESSAGE_OPTIONS, MESSAGE_OPTIONS[0]);
+                    "Message Options", JOptionPane.QUESTION_MESSAGE, null,
+                    MESSAGE_OPTIONS, MESSAGE_OPTIONS[0]);
         } while (selection == null || selection.isEmpty());
 
         return selection;

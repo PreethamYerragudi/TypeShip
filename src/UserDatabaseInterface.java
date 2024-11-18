@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.ArrayList;
 
 /**
@@ -24,5 +25,21 @@ public interface UserDatabaseInterface {
     ArrayList<User> getVerifiedOnly(); //creates a new ArrayList filled with only verified users, returns the ArrayList
 
     User findUser(String username); //returns the user with the given username
+
+    File getFile(); //returns file
+
+    String fileToString(File filename); //converts file to string
+
+    void rewriteFile(); //updates the file
+
+    void readUsers(ArrayList<User> givenUsers); //overloading the readUsers method to take an array list
+
+    void setFile(String filename); //initializes the file name
+
+    ArrayList<User> getAllUsers(); //returns the arayList all users
+
+    boolean removeUser(String username); //removes user with given username from file and array list
+
+
 
 }

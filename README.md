@@ -252,3 +252,62 @@ UserDatabase.java (Class implements UserDatabaseInterface)
 | ArrayList\<User\> getAllUsers() | Returns the ArrayList allUsers directly |
 | boolean removeUser(String username) | removes the FIRST user from allUsers with the given username |
 
+PHASE 2:
+All of our user input currently runs through JOptionPane panels, not the terminal, so this cannot be run on Vocareum, it must be tested through an external source. We purposely did this so as to begin planning ahead for Phase 3.
+
+Sabine Kanz - worked on Client.java, specifically asking the user if they want to create a new user or login to an existing one, what happens if they log into an existing one, coded the main display buttons (so if a player chooses to search with other users, chat with other users, block users, or send a friend request to users), and what happens if a user chooses to block another user. Then Colleen and I collaborated together on what happens if a user chooses to chat with another user.
+
+Colleen Li - worked on Client.java, specifically if a user chooses to create a new user, and then what happens if a user chooses to friend another user, and what happens if a user chooses to search for another user. Then Sabine and I collaborated together on what happens if a user chooses to chat with another user.
+
+Venkata Chelliboyina - worked on Server.java, wrote code for sending User data relating to creating new chats, getting list of people the user is currently chatting with, and to message existing users. Me and Preetham worked on ensuring data was being sent in the proper order between sockets and server sockets, and I changed the file in UserDatabase to an object file to more properly send object packets to and from the server and client, rather than Strings representing user data.
+
+Preetham Yerragudi - worked on Server.java, wrote code for sending and receiving friend requests, logging in users from the server side, creating new accounts for non-existing users, and ensuring usernames don’t already exist on the server. Debugged edge cases for logging in, such as invalid strings, blocking users that have already been blocked, and null pointer exceptions when trying to start a chat with someone. Tested everyone’s code together after modifica
+
+Functionality
+Client.java Class
+Server.java Class
+Logging in
+User chooses between “creating a new user” or “logging into an existing account”
+If the client is creating a new user, the server checks that the username is not already taken
+If a new account is created, the account is added to the database
+Ensures that the username and the password are correct in order to log in
+Add Friend
+User enters the name of the user they want to be friends with.
+Friend request will be sent if the user is not blocked and not already a friend.
+User will be re-prompted if an error occurs
+
+
+Search User
+User enters the name of an user they want to find. Shows error if the user is not found (based off of feedback from the server)
+User will be re-prompted if an error occurs
+
+
+Block User
+User enters the name of the user that they want to block. Displays the error and the reason for the error if an error occurs. Reprompts user if an error occurs. Shows “Blocking Success” if the user was blocked successfully.
+
+
+Chat
+User can choose to create a new chat or chat with an existing user (that they already have a chat with).
+If the user wants to start a new chat, user will enter the name of the user they want to start a new chat with.
+If the user wants the user wants to message an existing user (that they already have a chat with), they are given the option to either delete a message or send a message. Then the user inputs the message that they want to
+
+
+See Friend Requests
+Users select this option and is given a dropdown of their friend requests. They are able to accept or deny the friend request.
+Server checks that the user exists
+See Friends
+User selects this option and is given a list of their current friends
+
+
+See Blocked Users
+User selects this option to see a list of users that are currently blocked to them
+
+
+File To String (UserDatabase method)
+N/A
+Converts contents of instance field File into a String, and returns that String. Reads file using ObjectInputStream, as file is an Object file.
+Rewrite File (UserDatabase method)
+N/A
+Updates file with any updates or modifications made to the instance field ArrayList ‘allusers’.
+
+

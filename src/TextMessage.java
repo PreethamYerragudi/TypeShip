@@ -92,12 +92,14 @@ public class TextMessage implements Message {
      * @return true if the specified object is equal to this TextMessage; false otherwise
      */
     public boolean equals(Object obj) {
-        if (obj instanceof TextMessage other) {
-            return this.message.equals(other.getMessage())
-                    && this.fromUser.equals(other.getFromUser())
-                    && this.toUser.equals(other.getToUser());
+        if (obj == null || !(obj instanceof TextMessage)) {
+            return false;
         }
-        return false;
+        TextMessage other = (TextMessage) obj;
+        return this.message.equals(other.getMessage())
+                && this.fromUser.equals(other.getFromUser())
+                && this.toUser.equals(other.getToUser());
+
     }
 
     /**

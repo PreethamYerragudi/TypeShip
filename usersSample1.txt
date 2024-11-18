@@ -1,0 +1,6 @@
+Arnav,ilikecheese24,true,false
+Vivek,vivektheman,true,false
+Tanay,nasislike,true,false
+Bob,bobthebuilder,false,false
+George,curious123,false,false
+Harold,wonderful101,false,false

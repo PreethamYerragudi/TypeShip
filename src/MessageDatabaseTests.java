@@ -57,8 +57,7 @@ public class MessageDatabaseTests {
                     "hungryPanda&tinyComputer-DMFile.txt\n");
             writerTwo.close();
 
-            File outputTestFile = new File
-                    ("outputTestFile.txt");
+            File outputTestFile = new File("outputTestFile.txt");
         } catch (Exception e) {
             //if the [fileOfUsersIn] and [filesPerUserChatIn]
             // files were unable to be created
@@ -99,8 +98,7 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader
-                    ("hungryPanda&sereneSong-DMFile.txt");
+            FileReader fr = new FileReader("hungryPanda&sereneSong-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {
@@ -129,8 +127,7 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader
-                    ("hungryPanda&wildflowers-DMFile.txt");
+            FileReader fr = new FileReader("hungryPanda&wildflowers-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {
@@ -159,8 +156,7 @@ public class MessageDatabaseTests {
 
         //checks that the output into chat txt file is correct
         try {
-            FileReader fr = new FileReader
-                    ("hungryPanda&bassMusician-DMFile.txt");
+            FileReader fr = new FileReader("hungryPanda&bassMusician-DMFile.txt");
             BufferedReader br = new BufferedReader(fr);
             String line = br.readLine();
             while (line != null) {

@@ -1,7 +1,0 @@
-User: Arnav, ilikecheese24, verified = true, messageRestriction = false
-User: Vivek, vivektheman, verified = true, messageRestriction = false
-User: Tanay, nasislike, verified = true, messageRestriction = false
-User: Bob, bobthebuilder, verified = false, messageRestriction = false
-User: George, curious123, verified = false, messageRestriction = false
-User: Harold, wonderful101, verified = false, messageRestriction = false
-User: Ven, 123, verified = false, messageRestriction = false

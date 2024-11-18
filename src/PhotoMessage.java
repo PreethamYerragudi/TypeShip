@@ -117,13 +117,14 @@ public class PhotoMessage implements Message {
      * @return true if the specified object is equal to this PhotoMessage; false otherwise
      */
     public boolean equals(Object obj) {
-        if (obj instanceof PhotoMessage other) {
-            return this.message.equals(other.getMessage())
-                    && this.imagePath.equals(other.getImagePath())
-                    && this.toUser.equals(other.getToUser())
-                    && this.fromUser.equals(other.getFromUser());
+        if (obj == null || !(obj instanceof PhotoMessage)) {
+            return false;
         }
-        return false;
+        PhotoMessage other = (PhotoMessage) obj;
+        return this.message.equals(other.getMessage())
+                && this.imagePath.equals(other.getImagePath())
+                && this.toUser.equals(other.getToUser())
+                && this.fromUser.equals(other.getFromUser());
     }
 
     /**

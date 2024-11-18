@@ -1,6 +1,7 @@
 import java.io.ObjectInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.text.FieldPosition;
 import java.util.ArrayList;
 import java.io.*;
 
@@ -15,11 +16,13 @@ import java.io.*;
  * @version November 1, 2024
  */
 
-public class UserDatabase implements UserDatabaseInterface {
-    //ArrayList of all the users in the database
-    public static ArrayList<User> allUsers;
+public class UserDatabase implements UserDatabaseInterface, Serializable {
 
-    public static Object mainLock = new Object(); //Used for making all methods that modify 'allUsers' thread-safe
+    //ArrayList of all the users in the database
+    public static ArrayList<User> allUsers = new ArrayList<>();
+
+    public static Object mainLock = new Object();
+    //Used for making all methods that modify 'allUsers' thread-safe
 
     public static File file;
 
@@ -27,30 +30,85 @@ public class UserDatabase implements UserDatabaseInterface {
 
     //Initializes the allUsers arrayList
     public UserDatabase() {
-        setFile("mainUsersDatabase.txt");
+        setFile("mainUserDatabase.txt");
+        //rewriteFile();
         allUsers = new ArrayList<>();
-        updateArrayList();
+        //updateArrayList();
     }
 
     /*
-    Reads all users in a file, formatted by Strings in each line in the file, in the same format as the String in a user
+    Reads all users in a file, formatted by Strings in each
+    line in the file, in the same format as the String in a user
      constructor!
     Reads them into the ArrayList instance field allUsers
      */
 
     public static void main(String[] args) {
 
+        /*
+        UserDatabase main = new UserDatabase();
+        main.addUsers("usersSample1.txt");
+        System.out.println(main.fileToString(file));
+         */
+
+
     }
+
+    /*
+    returns file
+     */
+
+    public File getFile() {
+        return file;
+    }
+
+    /*
+    returns file in String form
+     */
+
+    public String fileToString(File filename) {
+
+        String x = "";
+
+
+        try (ObjectInputStream or = new
+                ObjectInputStream(
+                new FileInputStream(filename.getName()))) {
+
+            while (true) {
+                try {
+                    x += ((User) or.readObject()).toString()
+                            + "\n";
+                } catch (EOFException e) {
+                    break;
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return "Can't convert file to " +
+                    "string because exception occured";
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+            return "Can't convert file to " +
+                    "string because exception occured";
+        }
+        return x;
+    }
+
 
     /*
     rewrites file, must call after every modification to arrayList allUsers
      */
 
     public void rewriteFile() {
-        try (ObjectOutputStream pw = new ObjectOutputStream(new FileOutputStream(file, false))) {
+        try (ObjectOutputStream pw = new
+                ObjectOutputStream(
+                new FileOutputStream(file, false))) {
             synchronized (fileLock) {
-                for(User user : allUsers) {
+                for (User user : allUsers) {
                     pw.writeObject(user);
+                    pw.flush();
                 }
             }
         } catch (IOException e) {
@@ -58,19 +116,24 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
+    /*
+
+    unused method, commented out
+
     public void updateArrayList() {
         if (file.length() == 0) { // Check if file is empty
             return; // Exit the method if file is empty
         }
-        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(file))) {
+        try (ObjectInputStream br = new
+        ObjectInputStream(new FileInputStream(file.getName()))) {
             allUsers.clear();
             synchronized (fileLock) {
                 User user;
-                while(true) {
+                while (true) {
                     try {
                         user = (User) br.readObject();
                         allUsers.add(user);
-                    }catch (EOFException e) {
+                    } catch (EOFException e) {
                         break;
                     }
                 }
@@ -82,28 +145,43 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
+     */
+
+
 
     public void readUsers(String filename) {
 
-        ArrayList<User> readingUsers = new ArrayList<>(); //Makes an ArrayList of users that we read from a file,
+        ArrayList<User> readingUsers = new ArrayList<>();
+        //Makes an ArrayList of users that we read from a file,
         // eventually assigns it to our instance field 'allUsers'
 
-        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(filename))) { //try with resources automatically
+        try (BufferedReader br =
+                     new BufferedReader(
+                             new FileReader(filename))) {
+            //try with resources automatically
             // closes Buffered Reader br
             int count = 0;
             while (br.readLine() != null)
                 count++;
-            ObjectInputStream br2 = new ObjectInputStream(new FileInputStream(filename));
+            BufferedReader br2 =
+                    new BufferedReader(
+                            new FileReader(filename));
             for (int i = 0; i < count; i++) {
-                String[] newUserData = br2.readLine().split(",");
-                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]),
-                        Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their
+                String[] newUserData =
+                        br2.readLine().split(",");
+                readingUsers.add(
+                        new User(newUserData[0], newUserData[1],
+                                Boolean.valueOf(newUserData[2]),
+                                Boolean.valueOf(newUserData[3])));
+                //Assuming users are made with a string input for their
                 // constructor
-                // Users in filename are formatted as username,password,verified,messageRestriction\n
+                // Users in filename are formatted as
+                // username,password,verified,messageRestriction\n
             }
 
             allUsers = readingUsers;
             rewriteFile();
+            br2.close();
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -131,10 +209,12 @@ public class UserDatabase implements UserDatabaseInterface {
         this.file = new File(filename);
     }
 
-    //Returns a string with the information of a user, returns "user not found" if username isn't in ArrayList
+    //Returns a string with the information of a user,
+    // returns "user not found" if username isn't in ArrayList
     public String viewUser(String username) {
         for (User s : allUsers) {
-            if (s.getUsername().equals(username)) //assuming getUsername is coded in User class
+            if (s.getUsername().equals(username))
+                //assuming getUsername is coded in User class
                 return s.toString();
         }
         return "user not found";
@@ -152,7 +232,8 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
-    //Adds given Users to static field ArrayList allUsers (PLURAL version of previous methods)
+    //Adds given Users to static field ArrayList
+    // allUsers (PLURAL version of previous methods)
     public void addUsers(ArrayList<User> usersToAdd) {
         try {
             synchronized (mainLock) {
@@ -165,36 +246,48 @@ public class UserDatabase implements UserDatabaseInterface {
         }
     }
 
-    //Adds given Users to static field ArrayList allUsers (overloaded method, this one takes a file of formatted User
+    //Adds given Users to static field ArrayList
+    // allUsers (overloaded method, this one takes a file of formatted User
     // data, made Thread-Safe
     public void addUsers(String filename) {
-        ArrayList<User> readingUsers = new ArrayList<>(); //makes an ArrayList of users that we read from a file,
+        ArrayList<User> readingUsers = new ArrayList<>();
+        //makes an ArrayList of users that we read from a file,
         // eventually assigns it to our instance field 'allUsers'
 
-        try (ObjectInputStream br = new ObjectInputStream(new FileInputStream(filename))) {
+        try (BufferedReader br = new
+                BufferedReader(new FileReader(filename))) {
             int count = 0;
             while (br.readLine() != null)
                 count++;
-            ObjectInputStream br2 = new ObjectInputStream(new FileInputStream(filename));
+            BufferedReader br2 = new
+                    BufferedReader(new FileReader(filename));
 
             for (int i = 0; i < count; i++) {
 
-                String[] newUserData = br2.readLine().split(",");
-                readingUsers.add(new User(newUserData[0], newUserData[1], Boolean.valueOf(newUserData[2]),
-                        Boolean.valueOf(newUserData[3]))); //Assuming users are made with a string input for their
+                String[] newUserData =
+                        br2.readLine().split(",");
+                readingUsers.add(
+                        new User(newUserData[0], newUserData[1],
+                                Boolean.valueOf(newUserData[2]),
+                                Boolean.valueOf(newUserData[3])));
+                //Assuming users are made with a string input for their
                 // constructor
-                // Users in filename are formatted as username,password,verified,messageRestriction\n
+                // Users in filename are formatted as
+                // username,password,verified,messageRestriction\n
 
             }
-
+            ObjectOutputStream oos = new
+                    ObjectOutputStream(new FileOutputStream(file));
             //adds users from given file to ArrayList allUsers
             synchronized (mainLock) {
                 for (User s : readingUsers) {
                     allUsers.add(s);
+                    oos.writeObject(s);
                 }
             }
-
             rewriteFile();
+            br2.close();
+            oos.close();
         } catch (IOException e) {
             e.printStackTrace();
         } catch (Exception e) {
@@ -208,7 +301,8 @@ public class UserDatabase implements UserDatabaseInterface {
         ArrayList<User> verifiedList = new ArrayList<>();
         synchronized (mainLock) {
             for (User s : allUsers) {
-                if (s.getVerified()) //assuming the user class has a isVerified method
+                if (s.getVerified())
+                    //assuming the user class has a isVerified method
                     verifiedList.add(s);
             }
             return verifiedList;
@@ -219,7 +313,8 @@ public class UserDatabase implements UserDatabaseInterface {
     public User findUser(String username) {
         synchronized (mainLock) {
             for (User s : allUsers) {
-                if (s.getUsername().equals(username)) //assuming the user class has a getUsername method
+                if (s.getUsername().equals(username))
+                    //assuming the user class has a getUsername method
                     return s;
             }
             return null; //CHANGE THIS
