@@ -255,13 +255,13 @@ UserDatabase.java (Class implements UserDatabaseInterface)
 PHASE 2:
 All of our user input currently runs through JOptionPane panels, not the terminal, so this cannot be run on Vocareum, it must be tested through an external source. We purposely did this so as to begin planning ahead for Phase 3.
 
-Sabine Kanz - worked on Client.java, specifically asking the user if they want to create a new user or login to an existing one, what happens if they log into an existing one, coded the main display buttons (so if a player chooses to search with other users, chat with other users, block users, or send a friend request to users), and what happens if a user chooses to block another user. Then Colleen and I collaborated together on what happens if a user chooses to chat with another user.
+Sabine Kanz - worked on Client.java, specifically asking the user if they want to create a new user or login to an existing one, what happens if they log into an existing one, coded the main display buttons (so if a player chooses to search with other users, chat with other users, block users, or send a friend request to users), and what happens if a user chooses to block another user. Then Colleen and I collaborated together on what happens if a user chooses to chat with another user. Also worked on ReadMe
 
-Colleen Li - worked on Client.java, specifically if a user chooses to create a new user, and then what happens if a user chooses to friend another user, and what happens if a user chooses to search for another user. Then Sabine and I collaborated together on what happens if a user chooses to chat with another user.
+Colleen Li - worked on Client.java, specifically if a user chooses to create a new user, and then what happens if a user chooses to friend another user, and what happens if a user chooses to search for another user. Then Sabine and I collaborated together on what happens if a user chooses to chat with another user. Also worked on ReadMe
 
-Venkata Chelliboyina - worked on Server.java, wrote code for sending User data relating to creating new chats, getting list of people the user is currently chatting with, and to message existing users. Me and Preetham worked on ensuring data was being sent in the proper order between sockets and server sockets, and I changed the file in UserDatabase to an object file to more properly send object packets to and from the server and client, rather than Strings representing user data.
+Venkata Chelliboyina - worked on Server.java, wrote code for sending User data relating to creating new chats, getting list of people the user is currently chatting with, and to message existing users. Me and Preetham worked on ensuring data was being sent in the proper order between sockets and server sockets, and I changed the file in UserDatabase to an object file to more properly send object packets to and from the server and client, rather than Strings representing user data. Also worked on ReadMe
 
-Preetham Yerragudi - worked on Server.java, wrote code for sending and receiving friend requests, logging in users from the server side, creating new accounts for non-existing users, and ensuring usernames don’t already exist on the server. Debugged edge cases for logging in, such as invalid strings, blocking users that have already been blocked, and null pointer exceptions when trying to start a chat with someone. Tested everyone’s code together after modifica
+Preetham Yerragudi - Turned in code to Vocareum, worked on Server.java, wrote code for sending and receiving friend requests, logging in users from the server side, creating new accounts for non-existing users, and ensuring usernames don’t already exist on the server. Debugged edge cases for logging in, such as invalid strings, blocking users that have already been blocked, and null pointer exceptions when trying to start a chat with someone. Tested everyone’s code together after modifications were done.
 
 Functionality
 Client.java Class
@@ -275,34 +275,28 @@ Add Friend
 User enters the name of the user they want to be friends with.
 Friend request will be sent if the user is not blocked and not already a friend.
 User will be re-prompted if an error occurs
-
-
+Server checks that the user exists and that the user is not already a friend. Returns to the client if the request was sent successfully or not.
 Search User
 User enters the name of an user they want to find. Shows error if the user is not found (based off of feedback from the server)
 User will be re-prompted if an error occurs
-
-
+Server uses the findUser() method from the userDatabase class to find the user, then checks if the user exists. Returns true if the user does exist, and returns the name and information about the user if the user exists
 Block User
 User enters the name of the user that they want to block. Displays the error and the reason for the error if an error occurs. Reprompts user if an error occurs. Shows “Blocking Success” if the user was blocked successfully.
-
-
+Server checks that the user exists, that the user is not already blocked, and that the user is not trying to block themselves. Returns to the client if blocking was successful or the error that occurred.
 Chat
 User can choose to create a new chat or chat with an existing user (that they already have a chat with).
 If the user wants to start a new chat, user will enter the name of the user they want to start a new chat with.
-If the user wants the user wants to message an existing user (that they already have a chat with), they are given the option to either delete a message or send a message. Then the user inputs the message that they want to
-
-
+If the user wants the user wants to message an existing user (that they already have a chat with), they are given the option to either delete a message or send a message. Then the user inputs the message that they want to either delete/send.
+If create new chat was selected, server checks the user that the new chat is to be created with exists, fails if not. If it does, it creates a new chat with them with a new Message file. If open existing chat is selected, finds existing chat and makes sure it exists. If delete a message is selected, calls the deleteMessage method and updates message file accordingly. If send a message is selected, processes message entered and calls sendMessage.
 See Friend Requests
 Users select this option and is given a dropdown of their friend requests. They are able to accept or deny the friend request.
-Server checks that the user exists
+Server checks that the user exists and checks that the user is not friending themselves.
 See Friends
 User selects this option and is given a list of their current friends
-
-
+Server runs through the database file to check which users are friends. Returns the users until keyword “END” to the client.
 See Blocked Users
 User selects this option to see a list of users that are currently blocked to them
-
-
+Server runs through the database file to check which users are blocked. Returns the users until keyword “END” to the client.
 File To String (UserDatabase method)
 N/A
 Converts contents of instance field File into a String, and returns that String. Reads file using ObjectInputStream, as file is an Object file.
