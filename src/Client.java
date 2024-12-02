@@ -301,6 +301,26 @@ public class Client implements ClientInterface {
 
                     holder.add(footer, BorderLayout.SOUTH);
 
+                    delete.addActionListener(new ActionListener() {
+                        public void actionPerformed(ActionEvent e) {
+                            String message = messageText.getText();
+                            pw.println("delete");
+                            pw.flush();
+                            pw.println(message);
+                            pw.flush();
+                        }
+                    });
+
+                    send.addActionListener(new ActionListener() {
+                        public void actionPerformed(ActionEvent e) {
+                            String message = messageText.getText();
+                            pw.println("send");
+                            pw.flush();
+                            pw.println(message);
+                            pw.flush();
+                        }
+                    });
+
                     //prompts if user wants to open existing chat
                     //or start new chat
                     String chatOptions = showChatOptionsDialog();
@@ -602,18 +622,5 @@ public class Client implements ClientInterface {
 
         return selection;
     }
-
-    ActionListener actionListener = new ActionListener() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (e.getSource() == delete) {
-                String message = messageText.getText();
-            }
-            if (e.getSource() == send) {
-                String message = messageText.getText();
-            }
-        }
-    };
-
 
 }
