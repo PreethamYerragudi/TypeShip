@@ -308,6 +308,7 @@ public class Client implements ClientInterface {
                             pw.flush();
                             pw.println(message);
                             pw.flush();
+                            messageText.setText("");
                         }
                     });
 
@@ -318,6 +319,7 @@ public class Client implements ClientInterface {
                             pw.flush();
                             pw.println(message);
                             pw.flush();
+                            messageText.setText("");
                         }
                     });
 
