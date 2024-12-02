@@ -1,0 +1,185 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class ClientGUI {
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(new Runnable() {
+            public void run() {
+                messagingGUI();
+            }
+        });
+    }
+
+    static JButton menuButton;
+    static JButton delete; // a button to signal that the user wishes to delete the message
+    static JButton send; // a button to signal that the user wishes to send a message
+    static JTextField messageText; // a text field where the user enters text for a message
+
+    public static void messagingGUI() {
+        /*JFrame CREATION FOR MESSAGING*/
+
+        //JFrame
+        JFrame msgFrame = new JFrame();
+        msgFrame.setTitle("Messaging");
+        msgFrame.setSize(393, 852);
+        msgFrame.setResizable(false);
+        msgFrame.setLocationRelativeTo(null);
+        msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        msgFrame.getContentPane().setBackground(new Color(0x667580));
+
+        //HEADER JPanel
+        msgHeader(msgFrame);
+
+        //CONTENT/TXT MSG JPanel
+        JPanel msgPanel = new JPanel();
+        msgPanel.setLayout(new BoxLayout(msgPanel, BoxLayout.Y_AXIS));
+        msgPanel.setBackground(new Color(0x667580));
+
+        for (int i = 1; i <= 50; i++) {
+            JPanel label = new JPanel();
+            JLabel txt = new JLabel(i + "");
+            if (i % 2 == 0) {
+                label.setBackground(new Color(0x98A681));
+                label.setLayout(new FlowLayout(FlowLayout.LEFT));
+                txt.setBackground(new Color(0x98A681));
+            } else {
+                label.setBackground(new Color(0x6A9490));
+                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
+                txt.setBackground(new Color(0x6A9490));
+            }
+            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
+            txt.setForeground(Color.WHITE);
+            txt.setOpaque(true);
+            label.add(txt);
+            msgPanel.add(label);
+        }
+
+        JScrollPane scrollPane = new JScrollPane(msgPanel);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setViewportView(msgPanel);
+        scrollPane.setBackground(new Color(0x445369));
+
+        msgFrame.add(scrollPane, BorderLayout.CENTER);
+
+        //FOOTER JPanel
+        JPanel footer = new JPanel();
+        messageText = new JTextField("", 20);
+        messageText.setBackground(Color.decode("#6A9490"));
+        messageText.setForeground(Color.white);
+        footer.add(messageText);
+
+        delete = new JButton("Delete");
+        delete.setBackground(Color.decode("#D1AD82"));
+        delete.setBorder(null);
+        delete.setPreferredSize(new Dimension(50, 25));
+        footer.add(delete);
+
+        send = new JButton("Send");
+        send.setBackground(Color.decode("#D1AD82"));
+        send.setBorder(null);
+        send.setPreferredSize(new Dimension(40, 25));
+        footer.add(send);
+
+
+        //JFrame
+        msgFrame.getContentPane().add(footer, BorderLayout.SOUTH);
+        msgFrame.setVisible(true);
+
+        menuButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("menu");
+            }
+        });
+
+        delete.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String message = messageText.getText();
+                System.out.println("delete");
+//                pw.flush();
+                System.out.println(message);
+//                pw.flush();
+                messageText.setText("");
+            }
+        });
+
+        send.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String message = messageText.getText();
+                System.out.println("send");
+//                pw.flush();
+                System.out.println(message);
+//                pw.flush();
+                messageText.setText("");
+            }
+        });
+    }
+
+    public static void msgHeader(JFrame frame) {
+        /*HEADING*/
+
+        //HEADER JPanel
+        JPanel heading = new JPanel();
+        heading.setLayout(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+
+        c.fill = GridBagConstraints.HORIZONTAL;
+
+        c.weightx = 0.05;
+        c.insets = new Insets(5, 5, 5, 5);
+        c.ipady = 30;
+        c.gridx = 0;
+        c.gridy = 0;
+
+
+        //menuBtn
+        menuButton = new JButton("<");
+        menuButton.setBackground(new Color(0xD1AD82));
+        menuButton.setForeground(Color.WHITE);
+        menuButton.setFocusPainted(false);
+        menuButton.setFont(new Font("Courier New", Font.BOLD, 21));
+        menuButton.setBorderPainted(false);
+        menuButton.setOpaque(true);
+
+        heading.add(menuButton, c);
+
+        c.weightx = 0.25;
+        c.insets = new Insets(5, 25, 5, 5);
+        c.ipadx = 20;
+        c.ipady = 20;
+        c.gridx = 1;
+        c.gridy = 0;
+
+        //pfp
+        ImageIcon icon = new ImageIcon("");
+        JLabel iconLabel = new JLabel(icon);
+        iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        heading.add(iconLabel, c);
+
+        c.insets = new Insets(5, 5, 5, 5);
+        c.weightx = 0.7;
+        c.ipadx = 10;
+        c.ipady = 0;
+        c.gridx = 2;
+        c.gridy = 0;
+
+        //username
+        JLabel nameLabel = new JLabel("name");
+        nameLabel.setFont(new Font("Courier New", Font.PLAIN, 21));
+        nameLabel.setForeground(Color.WHITE);
+
+        heading.add(nameLabel, c);
+
+        //HEADING JPanel
+        heading.setPreferredSize(new Dimension(383, 50));
+        heading.setBackground(new Color(0x445369));
+        /*END HEADING*/
+
+        frame.getContentPane().add(heading, BorderLayout.NORTH);
+    }
+
+}
