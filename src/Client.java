@@ -274,54 +274,58 @@ public class Client implements ClientInterface {
 
 
                     /*JPANEL CREATION FOR MESSAGING*/
-                    JFrame msgFrame = new JFrame();
-
-                    msgFrame.setTitle("Messaging");
-
-                    Container holder = msgFrame.getContentPane();
-                    holder.setLayout(new BorderLayout());
-//                    JPanel msgPanel = new JPanel();
-
-                    msgFrame.setSize(617, 1107);
-                    msgFrame.setLocationRelativeTo(null);
-                    msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-                    msgFrame.setVisible(true);
-
-
-                    JPanel footer = new JPanel();
-
-                    messageText = new JTextField("");
-                    footer.add(messageText);
-
-                    delete = new JButton("Delete");
-                    footer.add(delete);
-
-                    send = new JButton("Send");
-                    footer.add(send);
-
-                    holder.add(footer, BorderLayout.SOUTH);
-
-                    delete.addActionListener(new ActionListener() {
-                        public void actionPerformed(ActionEvent e) {
-                            String message = messageText.getText();
-                            pw.println("delete");
-                            pw.flush();
-                            pw.println(message);
-                            pw.flush();
-                            messageText.setText("");
-                        }
-                    });
-
-                    send.addActionListener(new ActionListener() {
-                        public void actionPerformed(ActionEvent e) {
-                            String message = messageText.getText();
-                            pw.println("send");
-                            pw.flush();
-                            pw.println(message);
-                            pw.flush();
-                            messageText.setText("");
-                        }
-                    });
+//                    JFrame msgFrame = new JFrame();
+//
+//                    msgFrame.setTitle("Messaging");
+//
+//                    Container holder = msgFrame.getContentPane();
+//                    holder.setLayout(new BorderLayout());
+////                    JPanel msgPanel = new JPanel();
+//
+//                    msgFrame.setSize(617, 1107);
+//                    msgFrame.setLocationRelativeTo(null);
+//                    msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+//                    msgFrame.setVisible(true);
+//
+//
+//                    JPanel footer = new JPanel();
+//
+//                    messageText = new JTextField("");
+//                    footer.add(messageText);
+//
+//                    delete = new JButton("Delete");
+//                    delete.setBackground(Color.decode("#D1AD82"));
+//                    delete.setBorder(null);
+//                    footer.add(delete);
+//
+//                    send = new JButton("Send");
+//                    send.setBackground(Color.decode("#D1AD82"));
+//                    send.setBorder(null);
+//                    footer.add(send);
+//
+//                    holder.add(footer, BorderLayout.SOUTH);
+//
+//                    delete.addActionListener(new ActionListener() {
+//                        public void actionPerformed(ActionEvent e) {
+//                            String message = messageText.getText();
+//                            pw.println("delete");
+//                            pw.flush();
+//                            pw.println(message);
+//                            pw.flush();
+//                            messageText.setText("");
+//                        }
+//                    });
+//
+//                    send.addActionListener(new ActionListener() {
+//                        public void actionPerformed(ActionEvent e) {
+//                            String message = messageText.getText();
+//                            pw.println("send");
+//                            pw.flush();
+//                            pw.println(message);
+//                            pw.flush();
+//                            messageText.setText("");
+//                        }
+//                    });
 
                     //prompts if user wants to open existing chat
                     //or start new chat
