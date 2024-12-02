@@ -5,6 +5,21 @@ import java.awt.event.ActionListener;
 import java.io.*;
 import java.net.Socket;
 
+/**
+ * CS180-Team Project - ClientGUI.java
+ * <p>
+ * A Client class - separate from Client.java - that builds and presents the GUI for all portions of the messaging
+ * application to the user. This functions in conjunction with the Server.java class.
+ * </p>
+ * Purdue University - CS180 - Fall 2024
+ *
+ * @author Sabine Kanz
+ * @author Colleen Li
+ * @author Preetham Yerragudi
+ * @author Venkata Chelliboyina
+ * @version December 2, 2024
+ */
+
 public class ClientGUI {
 
     static JButton menuButton;
