@@ -27,6 +27,9 @@ public class Client implements ClientInterface {
     private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
     private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
     private static String currentUser;
+    static JButton delete; // a button to signal that the user wishes to delete the message
+    static JButton send; // a button to signal that the user wishes to send a message
+    static JTextField messageText; // a text field where the user enters text for a message
 
     public static void main(String[] args) {
         //connects to server
@@ -284,6 +287,19 @@ public class Client implements ClientInterface {
                     msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                     msgFrame.setVisible(true);
 
+
+                    JPanel footer = new JPanel();
+
+                    messageText = new JTextField("");
+                    footer.add(messageText);
+
+                    delete = new JButton("Delete");
+                    footer.add(delete);
+
+                    send = new JButton("Send");
+                    footer.add(send);
+
+                    holder.add(footer, BorderLayout.SOUTH);
 
                     //prompts if user wants to open existing chat
                     //or start new chat
@@ -586,6 +602,18 @@ public class Client implements ClientInterface {
 
         return selection;
     }
+
+    ActionListener actionListener = new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (e.getSource() == delete) {
+                String message = messageText.getText();
+            }
+            if (e.getSource() == send) {
+                String message = messageText.getText();
+            }
+        }
+    };
 
 
 }
