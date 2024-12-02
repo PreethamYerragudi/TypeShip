@@ -2,7 +2,9 @@ import javax.swing.*;
 import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
-import java.util.Arrays;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
 
 
 /**
@@ -107,6 +109,7 @@ public class Client implements ClientInterface {
 
             boolean keepGoing = true;
             //returns to main menu until user wants to quit
+
             do {
                 //displaying main options
                 String action = showUserActionsDialog();
@@ -265,6 +268,23 @@ public class Client implements ClientInterface {
 
                 /*CHAT**/
                 if (action.equals("Chat with Users")) {
+
+
+                    /*JPANEL CREATION FOR MESSAGING*/
+                    JFrame msgFrame = new JFrame();
+
+                    msgFrame.setTitle("Messaging");
+
+                    Container holder = msgFrame.getContentPane();
+                    holder.setLayout(new BorderLayout());
+//                    JPanel msgPanel = new JPanel();
+
+                    msgFrame.setSize(617, 1107);
+                    msgFrame.setLocationRelativeTo(null);
+                    msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                    msgFrame.setVisible(true);
+
+
                     //prompts if user wants to open existing chat
                     //or start new chat
                     String chatOptions = showChatOptionsDialog();
@@ -566,5 +586,6 @@ public class Client implements ClientInterface {
 
         return selection;
     }
+
 
 }
