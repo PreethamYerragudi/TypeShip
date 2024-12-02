@@ -23,13 +23,14 @@ import java.net.Socket;
 public class ClientGUI {
 
     static JButton menuButton;
+    static JButton refresh; // a button for the user to request a refresh of the page and display messages
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
     private static String currentUser;
-    static PrintWriter pw; // printwriter used to send info to the server
-    static BufferedReader bfr; //bufferedReader used to read info from the server
-
+    static PrintWriter pw; // printWriter used to send info to the server
+    static BufferedReader bfr; // bufferedReader used to read info from the server
+    private static File DMFile; // current file of the messaging user
 
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
@@ -130,7 +131,7 @@ public class ClientGUI {
                 //adds stuff to screen
                 JPanel label = new JPanel();
                 JLabel txt = new JLabel("Me: " + message);
-                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
+//                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
                 txt.setBackground(new Color(0x6A9490));
                 label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
                 txt.setForeground(Color.WHITE);
@@ -164,7 +165,6 @@ public class ClientGUI {
         c.gridx = 0;
         c.gridy = 0;
 
-
         //menuBtn
         menuButton = new JButton("<");
         menuButton.setBackground(new Color(0xD1AD82));
@@ -175,6 +175,7 @@ public class ClientGUI {
         menuButton.setOpaque(true);
 
         heading.add(menuButton, c);
+
 
         c.weightx = 0.25;
         c.insets = new Insets(5, 25, 5, 5);
@@ -203,6 +204,44 @@ public class ClientGUI {
         nameLabel.setForeground(Color.WHITE);
 
         heading.add(nameLabel, c);
+
+        //refresh button
+        refresh = new JButton("Refresh");
+        refresh.setBackground(new Color(0xD1AD82));
+        refresh.setForeground(Color.WHITE);
+        refresh.setFocusPainted(false);
+        refresh.setFont(new Font("Courier New", Font.BOLD, 21));
+        refresh.setBorderPainted(false);
+        refresh.setOpaque(true);
+
+        c.gridx = 3;
+        c.gridy = 0;
+        heading.add(refresh, c);
+
+        refresh.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                //add code to reset the messaging file
+                /*
+                * BufferedReader reader = new BufferedReader(new FileReader(DMFile));
+                * ArrayList<String> messages = new ArrayList<String>();
+                * String mess = reader.nextLine();
+                * while(mess != null) {
+                * messages.add(mess);
+                * mess = reader.nextLine();
+                * }
+                * //add editing to message in here so that sensitive information is removed and message can be displayed
+                *
+                * msgPanel.removeAll();
+                * msgPanel.revalidate(); //unsure what this does
+                *
+                * for(String m : messages) {
+                * JPanel lab = new JPanel();
+                * JLabel txt = new JLabel(m);
+                *
+                * }
+                * */
+            }
+        });
 
         //HEADING JPanel
         heading.setPreferredSize(new Dimension(383, 50));
