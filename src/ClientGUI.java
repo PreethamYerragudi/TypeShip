@@ -70,6 +70,9 @@ public class ClientGUI {
         JPanel msgPanel = new JPanel();
         msgPanel.setLayout(new BoxLayout(msgPanel, BoxLayout.Y_AXIS));
         msgPanel.setBackground(new Color(0x667580));
+        JLabel begin = new JLabel("Welcome to chat!");
+        begin.setForeground(Color.white);
+        msgPanel.add(begin);
 
         JScrollPane scrollPane = new JScrollPane(msgPanel);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -127,14 +130,14 @@ public class ClientGUI {
                 //adds stuff to screen
                 JPanel label = new JPanel();
                 JLabel txt = new JLabel("Me: " + message);
-                label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
-                label.setBackground(new Color(0x6A9490));
                 label.setLayout(new FlowLayout(FlowLayout.RIGHT));
                 txt.setBackground(new Color(0x6A9490));
+                label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
                 txt.setForeground(Color.WHITE);
                 txt.setOpaque(true);
                 label.add(txt);
                 msgPanel.add(label);
+                scrollPane.updateUI();
 
                 pw.println("send");
                 pw.flush();
