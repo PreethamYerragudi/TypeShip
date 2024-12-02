@@ -71,25 +71,6 @@ public class ClientGUI {
         msgPanel.setLayout(new BoxLayout(msgPanel, BoxLayout.Y_AXIS));
         msgPanel.setBackground(new Color(0x667580));
 
-        for (int i = 1; i <= 50; i++) {
-            JPanel label = new JPanel();
-            JLabel txt = new JLabel(i + "");
-            if (i % 2 == 0) {
-                label.setBackground(new Color(0x98A681));
-                label.setLayout(new FlowLayout(FlowLayout.LEFT));
-                txt.setBackground(new Color(0x98A681));
-            } else {
-                label.setBackground(new Color(0x6A9490));
-                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
-                txt.setBackground(new Color(0x6A9490));
-            }
-            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
-            txt.setForeground(Color.WHITE);
-            txt.setOpaque(true);
-            label.add(txt);
-            msgPanel.add(label);
-        }
-
         JScrollPane scrollPane = new JScrollPane(msgPanel);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -125,6 +106,7 @@ public class ClientGUI {
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("menu");
+                msgFrame.dispose();
             }
         });
 
@@ -142,6 +124,18 @@ public class ClientGUI {
         send.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
+                //adds stuff to screen
+                JPanel label = new JPanel();
+                JLabel txt = new JLabel("Me: " + message);
+                label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
+                label.setBackground(new Color(0x6A9490));
+                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
+                txt.setBackground(new Color(0x6A9490));
+                txt.setForeground(Color.WHITE);
+                txt.setOpaque(true);
+                label.add(txt);
+                msgPanel.add(label);
+
                 pw.println("send");
                 pw.flush();
                 pw.println(message);
