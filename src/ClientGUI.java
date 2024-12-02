@@ -2,21 +2,39 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.net.Socket;
 
 public class ClientGUI {
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                messagingGUI();
-            }
-        });
-    }
 
     static JButton menuButton;
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
+    private static String currentUser;
+    static PrintWriter pw; // printwriter used to send info to the server
+    static BufferedReader bfr; //bufferedReader used to read info from the server
+
+
+    public static void main(String[] args) {
+        try (Socket socket = new Socket("localhost", 4000)) {
+            JOptionPane.showMessageDialog(null, "Connected to server");
+            bfr = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            pw = new PrintWriter(socket.getOutputStream());
+            SwingUtilities.invokeLater(new Runnable() {
+                public void run() {
+                    messagingGUI();
+                }
+            });
+            bfr.close();
+            pw.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Host or port do not exist!", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
 
     public static void messagingGUI() {
         /*JFrame CREATION FOR MESSAGING*/
@@ -98,10 +116,10 @@ public class ClientGUI {
         delete.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
-                System.out.println("delete");
-//                pw.flush();
-                System.out.println(message);
-//                pw.flush();
+                pw.println("delete");
+                pw.flush();
+                pw.println(message);
+                pw.flush();
                 messageText.setText("");
             }
         });
@@ -109,10 +127,10 @@ public class ClientGUI {
         send.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
-                System.out.println("send");
-//                pw.flush();
-                System.out.println(message);
-//                pw.flush();
+                pw.println("send");
+                pw.flush();
+                pw.println(message);
+                pw.flush();
                 messageText.setText("");
             }
         });
