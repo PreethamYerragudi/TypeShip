@@ -187,7 +187,7 @@ public class TestCaseUser {
                 false);
         TextMessage input = new TextMessage("running test", pete, friend);
         String output = "PurduePete&SophiaRocks-DMFile.txt";
-        pete.sendMessage(input);
+        pete.senDmessage(input);
         String actualOutput = "";
         ArrayList<String> lines = new ArrayList<String>();
         try (BufferedReader reader = new BufferedReader(new FileReader(output))) {
@@ -218,21 +218,21 @@ public class TestCaseUser {
         final User tinyTim = new User("Squat", "mouse", false, true);
         final User marketer = new User("MarketingMan", "marketDegrees", false, false);
         TextMessage toTiny = new TextMessage("hello hello!", marketer, tinyTim);
-        marketer.sendMessage(toTiny);
+        marketer.senDmessage(toTiny);
         ArrayList<User> empty = new ArrayList<User>();
-        ArrayList<User> test = marketer.getPeopleDMing();
+        ArrayList<User> test = marketer.getPeopleDming();
         Assert.assertEquals("Make sure that if someone has a message restriction, only friends can message them!",
                 empty, test);
 
-        ArrayList<User> timTest = tinyTim.getPeopleDMing();
+        ArrayList<User> timTest = tinyTim.getPeopleDming();
         Assert.assertEquals("Make sure that if someone has a message restriction, only friends can message them!",
                 empty, timTest);
 
         final User pete = new User("PurduePete", "BoilerUp!", false, true);
         tinyTim.addFriend(pete);
         TextMessage peteTest = new TextMessage("hi friend! How are you?", pete, tinyTim);
-        pete.sendMessage(peteTest);
-        timTest = tinyTim.getPeopleDMing();
+        pete.senDmessage(peteTest);
+        timTest = tinyTim.getPeopleDming();
         ArrayList<User> timDMs = new ArrayList<User>();
         timDMs.add(pete);
         Assert.assertEquals("Make sure friends can message even if they have message restrictions!", timTest, timDMs);
@@ -240,7 +240,7 @@ public class TestCaseUser {
         ArrayList<User> peteDMs = new ArrayList<User>();
         peteDMs.add(tinyTim);
         Assert.assertEquals("Make sure friends can message even if they have message restrictions!",
-                peteDMs, pete.getPeopleDMing());
+                peteDMs, pete.getPeopleDming());
     }
 
     // tests whether the deleteMessage method can successfully delete a DM
@@ -251,13 +251,13 @@ public class TestCaseUser {
         final User tinyTim = new User("Squat", "mouse", false, false);
 
         TextMessage peteTest = new TextMessage("hi friend! How are you?", pete, tinyTim);
-        pete.sendMessage(peteTest);
+        pete.senDmessage(peteTest);
         TextMessage removeTest = new TextMessage("I'm fine.", tinyTim, pete);
-        tinyTim.sendMessage(removeTest);
+        tinyTim.senDmessage(removeTest);
         tinyTim.deleteMessage(removeTest);
         ArrayList<Message> actual = new ArrayList<Message>();
-        ArrayList<File> files = tinyTim.getDMFiles();
-        ArrayList<User> tinyTimDMing = tinyTim.getPeopleDMing();
+        ArrayList<File> files = tinyTim.getDmFiles();
+        ArrayList<User> tinyTimDMing = tinyTim.getPeopleDming();
         File f;
         int index = -1;
         for (int i = 0; i < tinyTimDMing.size(); i++) {
@@ -297,9 +297,9 @@ public class TestCaseUser {
         ArrayList<User> expectedTinyTim = new ArrayList<User>();
         expectedTinyTim.add(pete);
         TextMessage peteTest = new TextMessage("hi friend! How are you?", pete, tinyTim);
-        pete.sendMessage(peteTest);
-        ArrayList<User> actualPete = pete.getPeopleDMing();
-        ArrayList<User> actualTinyTim = tinyTim.getPeopleDMing();
+        pete.senDmessage(peteTest);
+        ArrayList<User> actualPete = pete.getPeopleDming();
+        ArrayList<User> actualTinyTim = tinyTim.getPeopleDming();
 
         Assert.assertEquals("Make sure that addPeopleDMing functions correctly!", expectedPete, actualPete);
 

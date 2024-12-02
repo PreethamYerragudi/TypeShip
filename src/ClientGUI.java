@@ -13,6 +13,7 @@ public class ClientGUI {
         });
     }
 
+    static JButton menuButton;
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
@@ -39,7 +40,6 @@ public class ClientGUI {
 
         for (int i = 1; i <= 50; i++) {
             JPanel label = new JPanel();
-            label.setPreferredSize(new Dimension(100, 50));
             JLabel txt = new JLabel(i + "");
             if (i % 2 == 0) {
                 label.setBackground(new Color(0x98A681));
@@ -89,6 +89,12 @@ public class ClientGUI {
         msgFrame.getContentPane().add(footer, BorderLayout.SOUTH);
         msgFrame.setVisible(true);
 
+        menuButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("menu");
+            }
+        });
+
         delete.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
@@ -130,7 +136,7 @@ public class ClientGUI {
 
 
         //menuBtn
-        JButton menuButton = new JButton("<");
+        menuButton = new JButton("<");
         menuButton.setBackground(new Color(0xD1AD82));
         menuButton.setForeground(Color.WHITE);
         menuButton.setFocusPainted(false);
@@ -164,6 +170,7 @@ public class ClientGUI {
         //username
         JLabel nameLabel = new JLabel("name");
         nameLabel.setFont(new Font("Courier New", Font.PLAIN, 21));
+        nameLabel.setForeground(Color.WHITE);
 
         heading.add(nameLabel, c);
 
