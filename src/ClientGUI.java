@@ -32,6 +32,39 @@ public class ClientGUI {
         //HEADER JPanel
         msgHeader(msgFrame);
 
+        //CONTENT/TXT MSG JPanel
+        JPanel msgPanel = new JPanel();
+        msgPanel.setLayout(new BoxLayout(msgPanel, BoxLayout.Y_AXIS));
+        msgPanel.setBackground(new Color(0x667580));
+
+        for (int i = 1; i <= 50; i++) {
+            JPanel label = new JPanel();
+            label.setPreferredSize(new Dimension(100, 50));
+            JLabel txt = new JLabel(i + "");
+            if (i % 2 == 0) {
+                label.setBackground(new Color(0x98A681));
+                label.setLayout(new FlowLayout(FlowLayout.LEFT));
+                txt.setBackground(new Color(0x98A681));
+            } else {
+                label.setBackground(new Color(0x6A9490));
+                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
+                txt.setBackground(new Color(0x6A9490));
+            }
+            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
+            txt.setForeground(Color.WHITE);
+            txt.setOpaque(true);
+            label.add(txt);
+            msgPanel.add(label);
+        }
+
+        JScrollPane scrollPane = new JScrollPane(msgPanel);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.setViewportView(msgPanel);
+        scrollPane.setBackground(new Color(0x445369));
+
+        msgFrame.add(scrollPane, BorderLayout.CENTER);
+
         //FOOTER JPanel
         JPanel footer = new JPanel();
         messageText = new JTextField("", 20);
