@@ -41,5 +41,4 @@ public interface UserDatabaseInterface {
     boolean removeUser(String username); //removes user with given username from file and array list
 
 
-
 }

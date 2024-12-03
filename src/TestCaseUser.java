@@ -120,9 +120,11 @@ public class TestCaseUser {
         Assert.assertFalse("Ensure that the setter method for messageRestriction works!",
                 test.getMessageRestriction());
         test.setUsername("sam");
-        assertEquals("Ensure that the setter method for the username works!", "sam", test.getUsername());
+        assertEquals("Ensure that the setter method for the username works!", "sam",
+                test.getUsername());
         test.setPassword("steven56");
-        assertEquals("Ensure that the setter method for the password works!", "steven56", test.getPassword());
+        assertEquals("Ensure that the setter method for the password works!", "steven56",
+                test.getPassword());
     }
 
     // this tests the setter and getter methods for the PfpLocation

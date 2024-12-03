@@ -2,21 +2,55 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.net.Socket;
+
+/**
+ * CS180-Team Project - ClientGUI.java
+ * <p>
+ * A Client class - separate from Client.java - that builds and presents the GUI for all portions of the messaging
+ * application to the user. This functions in conjunction with the Server.java class.
+ * </p>
+ * Purdue University - CS180 - Fall 2024
+ *
+ * @author Sabine Kanz
+ * @author Colleen Li
+ * @author Preetham Yerragudi
+ * @author Venkata Chelliboyina
+ * @version December 2, 2024
+ */
 
 public class ClientGUI {
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(new Runnable() {
-            public void run() {
-                messagingGUI();
-            }
-        });
-    }
-
     static JButton menuButton;
+    static JButton refresh; // a button for the user to request a refresh of the page and display messages
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
+    private static String currentUser;
+    static PrintWriter pw; // printWriter used to send info to the server
+    static BufferedReader bfr; // bufferedReader used to read info from the server
+    private static File DMFile; // current file of the messaging user
+
+    public static void main(String[] args) {
+        try (Socket socket = new Socket("localhost", 4000)) {
+            JOptionPane.showMessageDialog(null, "Connected to server");
+            bfr = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            pw = new PrintWriter(socket.getOutputStream());
+            SwingUtilities.invokeLater(new Runnable() {
+                public void run() {
+                    messagingGUI();
+                }
+            });
+            bfr.close();
+            pw.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Host or port do not exist!", "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
 
     public static void messagingGUI() {
         /*JFrame CREATION FOR MESSAGING*/
@@ -35,35 +69,23 @@ public class ClientGUI {
 
         //CONTENT/TXT MSG JPanel
         JPanel msgPanel = new JPanel();
-        msgPanel.setLayout(new BoxLayout(msgPanel, BoxLayout.Y_AXIS));
+        msgPanel.setSize(msgFrame.getContentPane().getSize());
+        BoxLayout boxLayout = new BoxLayout(msgPanel, BoxLayout.Y_AXIS);
+        msgPanel.setLayout(boxLayout);
         msgPanel.setBackground(new Color(0x667580));
 
-        for (int i = 1; i <= 50; i++) {
-            JPanel label = new JPanel();
-            JLabel txt = new JLabel(i + "");
-            if (i % 2 == 0) {
-                label.setBackground(new Color(0x98A681));
-                label.setLayout(new FlowLayout(FlowLayout.LEFT));
-                txt.setBackground(new Color(0x98A681));
-            } else {
-                label.setBackground(new Color(0x6A9490));
-                label.setLayout(new FlowLayout(FlowLayout.RIGHT));
-                txt.setBackground(new Color(0x6A9490));
-            }
-            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 20, 5));
-            txt.setForeground(Color.WHITE);
-            txt.setOpaque(true);
-            label.add(txt);
-            msgPanel.add(label);
-        }
+        JLabel begin = new JLabel("Welcome to chat!");
+        begin.setBorder(BorderFactory.createEmptyBorder(10,0,10,0));
+        begin.setAlignmentX(Component.CENTER_ALIGNMENT);
+        begin.setForeground(Color.white);
+        msgPanel.add(begin);
 
         JScrollPane scrollPane = new JScrollPane(msgPanel);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        scrollPane.setViewportView(msgPanel);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.setBackground(new Color(0x445369));
 
-        msgFrame.add(scrollPane, BorderLayout.CENTER);
+        msgFrame.getContentPane().add(scrollPane, BorderLayout.CENTER);
 
         //FOOTER JPanel
         JPanel footer = new JPanel();
@@ -92,16 +114,17 @@ public class ClientGUI {
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("menu");
+                msgFrame.dispose();
             }
         });
 
         delete.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
-                System.out.println("delete");
-//                pw.flush();
-                System.out.println(message);
-//                pw.flush();
+                pw.println("delete");
+                pw.flush();
+                pw.println(message);
+                pw.flush();
                 messageText.setText("");
             }
         });
@@ -109,10 +132,20 @@ public class ClientGUI {
         send.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
-                System.out.println("send");
-//                pw.flush();
-                System.out.println(message);
-//                pw.flush();
+                //adds stuff to screen
+                JLabel txt = new JLabel("Me: " + message);
+                txt.setAlignmentX(Component.CENTER_ALIGNMENT);
+                txt.setBackground(new Color(0x6A9490));
+                txt.setForeground(Color.WHITE);
+                txt.setOpaque(true);
+                msgPanel.add(txt);
+
+                scrollPane.updateUI();
+
+                pw.println("send");
+                pw.flush();
+                pw.println(message);
+                pw.flush();
                 messageText.setText("");
             }
         });
@@ -133,7 +166,6 @@ public class ClientGUI {
         c.ipady = 30;
         c.gridx = 0;
         c.gridy = 0;
-
 
         //menuBtn
         menuButton = new JButton("<");
@@ -173,6 +205,44 @@ public class ClientGUI {
         nameLabel.setForeground(Color.WHITE);
 
         heading.add(nameLabel, c);
+
+        //refresh button
+        refresh = new JButton("Refresh");
+        refresh.setBackground(new Color(0xD1AD82));
+        refresh.setForeground(Color.WHITE);
+        refresh.setFocusPainted(false);
+        refresh.setFont(new Font("Courier New", Font.BOLD, 21));
+        refresh.setBorderPainted(false);
+        refresh.setOpaque(true);
+
+        c.gridx = 3;
+        c.gridy = 0;
+        heading.add(refresh, c);
+
+        refresh.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                //add code to reset the messaging file
+                /*
+                * BufferedReader reader = new BufferedReader(new FileReader(DMFile));
+                * ArrayList<String> messages = new ArrayList<String>();
+                * String mess = reader.nextLine();
+                * while(mess != null) {
+                * messages.add(mess);
+                * mess = reader.nextLine();
+                * }
+                * //add editing to message in here so that sensitive information is removed and message can be displayed
+                *
+                * msgPanel.removeAll();
+                * msgPanel.revalidate(); //unsure what this does
+                *
+                * for(String m : messages) {
+                * JPanel lab = new JPanel();
+                * JLabel txt = new JLabel(m);
+                *
+                * }
+                * */
+            }
+        });
 
         //HEADING JPanel
         heading.setPreferredSize(new Dimension(383, 50));

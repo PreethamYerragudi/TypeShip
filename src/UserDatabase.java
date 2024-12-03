@@ -148,7 +148,6 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
      */
 
 
-
     public void readUsers(String filename) {
 
         ArrayList<User> readingUsers = new ArrayList<>();
@@ -343,7 +342,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
 
     }
 
-    public boolean replaceUser(String username, User user){
+    public boolean replaceUser(String username, User user) {
         synchronized (mainLock) {
             for (int i = 0; i < allUsers.size(); i++) {
                 if (allUsers.get(i).getUsername().equals(username)) {
