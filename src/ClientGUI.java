@@ -228,7 +228,7 @@ public class ClientGUI {
         msgPanel.setBackground(new Color(0x667580));
 
         JLabel begin = new JLabel("Welcome to chat!");
-        begin.setBorder(BorderFactory.createEmptyBorder(10,0,10,0));
+        begin.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
         begin.setAlignmentX(Component.CENTER_ALIGNMENT);
         begin.setForeground(Color.white);
         msgPanel.add(begin);
@@ -286,7 +286,8 @@ public class ClientGUI {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
                 //adds stuff to screen
-                JLabel txt = new JLabel("Me: " + message);
+                JLabel txt = new JLabel();
+                txt.setText("<html> <div style=\"width: 280px;\">" + "Me: " + message + "<hr></div></html>");
                 txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                 txt.setBackground(new Color(0x6A9490));
                 txt.setForeground(Color.WHITE);
@@ -316,12 +317,15 @@ public class ClientGUI {
 
         c.weightx = 0.05;
         c.insets = new Insets(5, 5, 5, 5);
-        c.ipady = 30;
         c.gridx = 0;
         c.gridy = 0;
 
         //menuBtn
-        menuButton = new JButton("<");
+        ImageIcon menuIcon = new ImageIcon("icons/menu.png");
+        Image menuImage = menuIcon.getImage();
+        Image newMenuImage = menuImage.getScaledInstance(20, 20, java.awt.Image.SCALE_SMOOTH);
+        menuIcon = new ImageIcon(newMenuImage);
+        menuButton = new JButton(menuIcon);
         menuButton.setBackground(new Color(0xD1AD82));
         menuButton.setForeground(Color.WHITE);
         menuButton.setFocusPainted(false);
@@ -331,69 +335,73 @@ public class ClientGUI {
 
         heading.add(menuButton, c);
 
-        c.weightx = 0.25;
+        c.weightx = 0.05;
         c.insets = new Insets(5, 25, 5, 5);
-        c.ipadx = 20;
-        c.ipady = 20;
         c.gridx = 1;
         c.gridy = 0;
 
         //pfp
-        ImageIcon icon = new ImageIcon("");
-        JLabel iconLabel = new JLabel(icon);
+        ImageIcon pfp = new ImageIcon("pfp/default.png");
+        Image pfpImage = pfp.getImage();
+        Image newProfileImage = pfpImage.getScaledInstance(40, 40, java.awt.Image.SCALE_SMOOTH);
+        pfp = new ImageIcon(newProfileImage);
+        JLabel iconLabel = new JLabel(pfp);
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         heading.add(iconLabel, c);
 
         c.insets = new Insets(5, 5, 5, 5);
-        c.weightx = 0.7;
-        c.ipadx = 10;
-        c.ipady = 0;
+        c.weightx = 0.85;
         c.gridx = 2;
         c.gridy = 0;
 
         //username
-        JLabel nameLabel = new JLabel("name");
+        JLabel nameLabel = new JLabel("username");
         nameLabel.setFont(new Font("Courier New", Font.PLAIN, 21));
         nameLabel.setForeground(Color.WHITE);
 
         heading.add(nameLabel, c);
 
         //refresh button
-        refresh = new JButton("Refresh");
+        ImageIcon refreshIcon = new ImageIcon("icons/refresh.png");
+        Image refreshImage = refreshIcon.getImage();
+        Image newRefreshImage = refreshImage.getScaledInstance(20, 20, java.awt.Image.SCALE_SMOOTH);
+        refreshIcon = new ImageIcon(newRefreshImage);
+        refresh = new JButton(refreshIcon);
         refresh.setBackground(new Color(0xD1AD82));
         refresh.setForeground(Color.WHITE);
         refresh.setFocusPainted(false);
-        refresh.setFont(new Font("Courier New", Font.BOLD, 21));
+        refresh.setFont(new Font("Courier New", Font.BOLD, 14));
         refresh.setBorderPainted(false);
         refresh.setOpaque(true);
 
         c.gridx = 3;
         c.gridy = 0;
+        c.weightx = 0.05;
         heading.add(refresh, c);
 
         refresh.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 //add code to reset the messaging file
                 /*
-                * BufferedReader reader = new BufferedReader(new FileReader(DMFile));
-                * ArrayList<String> messages = new ArrayList<String>();
-                * String mess = reader.nextLine();
-                * while(mess != null) {
-                * messages.add(mess);
-                * mess = reader.nextLine();
-                * }
-                * //add editing to message in here so that sensitive information is removed and message can be displayed
-                *
-                * msgPanel.removeAll();
-                * msgPanel.revalidate(); //unsure what this does
-                *
-                * for(String m : messages) {
-                * JPanel lab = new JPanel();
-                * JLabel txt = new JLabel(m);
-                *
-                * }
-                * */
+                 * BufferedReader reader = new BufferedReader(new FileReader(DMFile));
+                 * ArrayList<String> messages = new ArrayList<String>();
+                 * String mess = reader.nextLine();
+                 * while(mess != null) {
+                 * messages.add(mess);
+                 * mess = reader.nextLine();
+                 * }
+                 * //add editing to message in here so that sensitive information is removed and message can be displayed
+                 *
+                 * msgPanel.removeAll();
+                 * msgPanel.revalidate(); //unsure what this does
+                 *
+                 * for(String m : messages) {
+                 * JPanel lab = new JPanel();
+                 * JLabel txt = new JLabel(m);
+                 *
+                 * }
+                 * */
             }
         });
 
