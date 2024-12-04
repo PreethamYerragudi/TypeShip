@@ -49,12 +49,18 @@ public class Server implements Runnable, ServerInterface {
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(client.getInputStream()));
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
-            boolean logIn = Boolean.parseBoolean(br.readLine());
+            String choice = br.readLine();
+            while(choice == null) {
+                choice = br.readLine();
+            }
+            boolean logIn = Boolean.parseBoolean(choice);
             if (logIn) {
                 System.out.println("Logging in");
                 while (true) {
                     String username = br.readLine();
+                    while(username == null) {username = br.readLine();}
                     String password = br.readLine();
+                    while(password == null) {password = br.readLine();}
                     user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("false");
@@ -74,8 +80,13 @@ public class Server implements Runnable, ServerInterface {
                 }
             } else {
                 System.out.println("Creating new account");
+                String username;
+                String password;
                 while (true) {
-                    String username = br.readLine();
+                    username = br.readLine();
+                    while(username == null) {username = br.readLine();}
+                    password = br.readLine();
+                    while(password == null) {password = br.readLine();}
                     if (userDatabase.findUser(username) != null || username == null || username.equals("")) {
                         pw.println("false");
                         pw.flush();
@@ -85,8 +96,6 @@ public class Server implements Runnable, ServerInterface {
                         break;
                     }
                 }
-                String username = br.readLine();
-                String password = br.readLine();
                 user = new User(username, password);
                 userDatabase.addUser(user);
                 System.out.println("Created" + user);

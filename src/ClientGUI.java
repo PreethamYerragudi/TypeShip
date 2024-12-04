@@ -28,22 +28,22 @@ public class ClientGUI {
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
     private static String currentUser;
-    static PrintWriter pw; // printWriter used to send info to the server
-    static BufferedReader bfr; // bufferedReader used to read info from the server
+   private static PrintWriter pw; // printWriter used to send info to the server
+  private static BufferedReader bfr; // bufferedReader used to read info from the server
     private static File DMFile; // current file of the messaging user
-
+    private static JFrame frame;
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
+
             JOptionPane.showMessageDialog(null, "Connected to server");
             bfr = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             pw = new PrintWriter(socket.getOutputStream());
             SwingUtilities.invokeLater(new Runnable() {
                 public void run() {
-                    messagingGUI();
+                    openMenu();
                 }
             });
-            bfr.close();
-            pw.close();
+            while (true) {}
         } catch (Exception e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null, "Host or port do not exist!", "Error",
@@ -52,7 +52,160 @@ public class ClientGUI {
     }
 
 
-    public static void messagingGUI() {
+    private static void send(String message){
+        pw.println(message);
+        pw.flush();
+    }
+
+
+    private static String get(){
+        try {
+            return bfr.readLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static void openMenu() {
+        frame = new JFrame("Main Menu");
+        frame.setSize(392, 753);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(new Color(0x667580));
+        JLabel title = new JLabel("TYPE SHIP");
+        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setForeground(Color.WHITE);
+        JButton logInButton = new JButton("Log In");
+        JButton createAccountButton = new JButton("Create Account");
+        logInButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                send("true");
+                frame.dispose();
+                logInPage();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
+            }
+        });
+        createAccountButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                send("false");
+                frame.dispose();
+                createUser();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
+            }
+        });
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(title, gbc);
+        JPanel buttonsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
+        buttonsPanel.setBackground(new Color(0x667580));
+        buttonsPanel.add(logInButton);
+        buttonsPanel.add(createAccountButton);
+        gbc.gridy = 1;
+        panel.add(buttonsPanel, gbc);
+        frame.add(panel);
+        frame.setVisible(true);
+    }
+
+
+    public static void logInPage() {
+        frame = new JFrame("Log In");
+        frame.setSize(392, 753);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(new Color(0x667580));
+        JLabel title = new JLabel("LOG IN");
+        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setForeground(Color.WHITE);
+        JTextField username = new JTextField();
+        username.setText("Username");
+        JTextField password = new JTextField();
+        password.setText("Password");
+        JButton loginButton = new JButton("Login");
+        loginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                send(username.getText());
+                send(password.getText());
+                if(Boolean.parseBoolean(get())){
+                    System.out.println("works");
+                    frame.dispose();
+                    messagingGUI(pw,bfr);
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
+                }else{
+                    JOptionPane.showMessageDialog(frame, "Wrong Credentials");
+                }
+            }
+        });
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(title, gbc);
+        JPanel buttonsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
+        buttonsPanel.setBackground(new Color(0x667580));
+        buttonsPanel.add(username);
+        buttonsPanel.add(password);
+        buttonsPanel.add(loginButton);
+        gbc.gridy = 1;
+        panel.add(buttonsPanel, gbc);
+        frame.add(panel);
+        frame.setVisible(true);
+    }
+
+    public static void createUser() {
+        frame = new JFrame("Create User");
+        frame.setSize(392, 753);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        JPanel panel = new JPanel(new GridBagLayout());
+        panel.setBackground(new Color(0x667580));
+        JLabel title = new JLabel("CREATE USER");
+        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setForeground(Color.WHITE);
+        JTextField username = new JTextField();
+        username.setText("Username");
+        JTextField password = new JTextField();
+        password.setText("Password");
+        JButton loginButton = new JButton("Create User");
+        loginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                send(username.getText());
+                send(password.getText());
+                if(Boolean.parseBoolean(get())){
+                    System.out.println("works");
+                    frame.dispose();
+                    logInPage();
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
+                }else{
+                    JOptionPane.showMessageDialog(frame, "Wrong Credentials");
+                }
+            }
+        });
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.CENTER;
+        panel.add(title, gbc);
+        JPanel buttonsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
+        buttonsPanel.setBackground(new Color(0x667580));
+        buttonsPanel.add(username);
+        buttonsPanel.add(password);
+        buttonsPanel.add(loginButton);
+        gbc.gridy = 1;
+        panel.add(buttonsPanel, gbc);
+        frame.add(panel);
+        frame.setVisible(true);
+    }
+
+    public static void messagingGUI(PrintWriter pw, BufferedReader bfr) {
         /*JFrame CREATION FOR MESSAGING*/
 
         //JFrame

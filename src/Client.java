@@ -36,7 +36,6 @@ public class Client implements ClientInterface {
         try (Socket socket = new Socket("localhost", 4000)) {
             JOptionPane.showMessageDialog(null, "Connected to server");
             String choice = showUserOptionsDialog();
-
             BufferedReader bfr = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             PrintWriter pw = new PrintWriter(socket.getOutputStream());
             String username = "";
