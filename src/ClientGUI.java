@@ -20,7 +20,7 @@ import java.net.Socket;
  * @version December 2, 2024
  */
 
-public class ClientGUI {
+public class ClientGUI implements ClientGUIInterface {
 
     static JButton menuButton;
     static JButton refresh; // a button for the user to request a refresh of the page and display messages
@@ -28,10 +28,11 @@ public class ClientGUI {
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
     private static String currentUser;
-   private static PrintWriter pw; // printWriter used to send info to the server
-  private static BufferedReader bfr; // bufferedReader used to read info from the server
+    private static PrintWriter pw; // printWriter used to send info to the server
+    private static BufferedReader bfr; // bufferedReader used to read info from the server
     private static File DMFile; // current file of the messaging user
     private static JFrame frame;
+
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
 
@@ -43,7 +44,8 @@ public class ClientGUI {
                     openMenu();
                 }
             });
-            while (true) {}
+            while (true) {
+            }
         } catch (Exception e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null, "Host or port do not exist!", "Error",
@@ -52,13 +54,13 @@ public class ClientGUI {
     }
 
 
-    private static void send(String message){
+    private static void send(String message) {
         pw.println(message);
         pw.flush();
     }
 
 
-    private static String get(){
+    private static String get() {
         try {
             return bfr.readLine();
         } catch (IOException e) {
@@ -68,16 +70,30 @@ public class ClientGUI {
     }
 
     public static void openMenu() {
-        frame = new JFrame("Main Menu");
-        frame.setSize(392, 753);
+        frame = new JFrame("Type Ship");
+        frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(new Color(0x667580));
         JLabel title = new JLabel("TYPE SHIP");
-        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setFont(new Font("Courier New", Font.PLAIN, 50));
         title.setForeground(Color.WHITE);
         JButton logInButton = new JButton("Log In");
+        logInButton.setFont(new Font("Courier New", Font.PLAIN, 24));
+        logInButton.setBackground(new Color(0xDBD1B4));
+        logInButton.setBorderPainted(false);
+        logInButton.setFocusPainted(false);
+        logInButton.setForeground(Color.BLACK);
+        logInButton.setOpaque(true);
         JButton createAccountButton = new JButton("Create Account");
+        createAccountButton.setFont(new Font("Courier New", Font.PLAIN, 24));
+        createAccountButton.setBackground(new Color(0xDBD1B4));
+        createAccountButton.setForeground(Color.BLACK);
+        createAccountButton.setFocusPainted(false);
+        createAccountButton.setBorderPainted(false);
+        createAccountButton.setOpaque(true);
         logInButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("true");
@@ -115,29 +131,43 @@ public class ClientGUI {
 
     public static void logInPage() {
         frame = new JFrame("Log In");
-        frame.setSize(392, 753);
+        frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(new Color(0x667580));
         JLabel title = new JLabel("LOG IN");
-        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setFont(new Font("Courier New", Font.PLAIN, 50));
         title.setForeground(Color.WHITE);
         JTextField username = new JTextField();
         username.setText("Username");
+        username.setFont(new Font("Courier New", Font.PLAIN, 24));
+        username.setBackground(new Color(0xDBD1B4));
+        username.setForeground(Color.BLACK);
         JTextField password = new JTextField();
         password.setText("Password");
+        password.setFont(new Font("Courier New", Font.PLAIN, 24));
+        password.setBackground(new Color(0xDBD1B4));
+        password.setForeground(Color.BLACK);
         JButton loginButton = new JButton("Login");
+        loginButton.setFont(new Font("Courier New", Font.PLAIN, 24));
+        loginButton.setBackground(new Color(0xD9D9D9));
+        loginButton.setForeground(Color.BLACK);
+        loginButton.setFocusPainted(false);
+        loginButton.setBorderPainted(false);
+        loginButton.setOpaque(true);
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send(username.getText());
                 send(password.getText());
-                if(Boolean.parseBoolean(get())){
+                if (Boolean.parseBoolean(get())) {
                     System.out.println("works");
                     frame.dispose();
-                    messagingGUI(pw,bfr);
+                    messagingGUI(pw, bfr);
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(frame, "Wrong Credentials");
                 }
             }
@@ -161,29 +191,43 @@ public class ClientGUI {
 
     public static void createUser() {
         frame = new JFrame("Create User");
-        frame.setSize(392, 753);
+        frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBackground(new Color(0x667580));
         JLabel title = new JLabel("CREATE USER");
-        title.setFont(new Font("Arial", Font.BOLD, 30));
+        title.setFont(new Font("Courier New", Font.PLAIN, 50));
         title.setForeground(Color.WHITE);
         JTextField username = new JTextField();
         username.setText("Username");
+        username.setFont(new Font("Courier New", Font.PLAIN, 24));
+        username.setBackground(new Color(0xDBD1B4));
+        username.setForeground(Color.BLACK);
         JTextField password = new JTextField();
         password.setText("Password");
+        password.setFont(new Font("Courier New", Font.PLAIN, 24));
+        password.setBackground(new Color(0xDBD1B4));
+        password.setForeground(Color.BLACK);
         JButton loginButton = new JButton("Create User");
+        loginButton.setFont(new Font("Courier New", Font.PLAIN, 24));
+        loginButton.setBackground(new Color(0xD9D9D9));
+        loginButton.setForeground(Color.BLACK);
+        loginButton.setFocusPainted(false);
+        loginButton.setBorderPainted(false);
+        loginButton.setOpaque(true);
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send(username.getText());
                 send(password.getText());
-                if(Boolean.parseBoolean(get())){
+                if (Boolean.parseBoolean(get())) {
                     System.out.println("works");
                     frame.dispose();
                     logInPage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(frame, "Wrong Credentials");
                 }
             }
@@ -228,6 +272,7 @@ public class ClientGUI {
         msgPanel.setBackground(new Color(0x667580));
 
         JLabel begin = new JLabel("Welcome to chat!");
+        begin.setFont(new Font("Courier New", Font.PLAIN, 12));
         begin.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
         begin.setAlignmentX(Component.CENTER_ALIGNMENT);
         begin.setForeground(Color.white);
@@ -288,6 +333,7 @@ public class ClientGUI {
                 //adds stuff to screen
                 JLabel txt = new JLabel();
                 txt.setText("<html> <div style=\"width: 280px;\">" + "Me: " + message + "<hr></div></html>");
+                txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                 txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                 txt.setBackground(new Color(0x6A9490));
                 txt.setForeground(Color.WHITE);
@@ -391,7 +437,8 @@ public class ClientGUI {
                  * messages.add(mess);
                  * mess = reader.nextLine();
                  * }
-                 * //add editing to message in here so that sensitive information is removed and message can be displayed
+                 * //add editing to message in here so that sensitive information is removed and
+                 * message can be displayed
                  *
                  * msgPanel.removeAll();
                  * msgPanel.revalidate(); //unsure what this does
