@@ -30,7 +30,6 @@ public class ClientGUI {
     private static String currentUser;
     static PrintWriter pw; // printWriter used to send info to the server
     static BufferedReader bfr; // bufferedReader used to read info from the server
-    private static File DMFile; // current file of the messaging user
 
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
@@ -238,7 +237,8 @@ public class ClientGUI {
                  * messages.add(mess);
                  * mess = reader.nextLine();
                  * }
-                 * //add editing to message in here so that sensitive information is removed and message can be displayed
+                 * //add editing to message in here so that sensitive information is removed and
+                 * message can be displayed
                  *
                  * msgPanel.removeAll();
                  * msgPanel.revalidate(); //unsure what this does

@@ -60,7 +60,7 @@ public class User implements UserInterface, Serializable {
         this.pfpLocation = null;
     }
 
-    // contructor
+    // constructor
     // @parameters String username is username of User, String password is password of user
     // everything else is set to default value
     public User(String username, String password) {
