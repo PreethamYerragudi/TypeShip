@@ -20,7 +20,7 @@ import java.net.Socket;
  * @version December 2, 2024
  */
 
-public class ClientGUI {
+public class ClientGUI implements ClientGUIInterface {
 
     static JButton menuButton;
     static JButton refresh; // a button for the user to request a refresh of the page and display messages
