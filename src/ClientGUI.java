@@ -508,31 +508,31 @@ public class ClientGUI implements ClientGUIInterface {
 
     public static void createFriendsListGUI() {
 
-
-
-
-        JFrame frame = new JFrame("Friends List");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame = new JFrame("Friends List");
         frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
-        frame.getContentPane().setBackground(Color.decode("#6A9490"));
+        frame.getContentPane().setBackground(Color.decode("#667580"));
 
 
 
 
         JLabel titleLabel = new JLabel("Your Friends");
         titleLabel.setOpaque(true);
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(100, 80, 20, 5));
-        titleLabel.setFont(new Font("Times New Roman", Font.BOLD, 20));
-        titleLabel.setBackground(Color.decode("#6A9490"));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(50, 80, 20, 5));
+        titleLabel.setFont(new Font("Courier New", Font.PLAIN, 30));
+        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setBackground(Color.decode("#667580"));
 
 
         frame.add(titleLabel, BorderLayout.NORTH);
 
 
         JPanel emptySpace = new JPanel();
-        emptySpace.setSize(frame.getWidth(), 350);
-        emptySpace.setBackground(Color.decode("#6A9490"));
+        emptySpace.setSize(frame.getWidth(), 10);
+        emptySpace.setBackground(Color.decode("#667580"));
 
 
         frame.getContentPane().add(emptySpace);
@@ -550,6 +550,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         JPanel reqs = new JPanel();
+        reqs.setBackground(Color.decode("#667580"));
 
 
         reqs.setLayout(new GridBagLayout());
@@ -585,13 +586,16 @@ public class ClientGUI implements ClientGUIInterface {
             currReq.setBackground(Color.decode("#D9D9D9"));
             currReq.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
 
-
             JLabel friendName = new JLabel(requestNames.get(i));
-
+            friendName.setFont(new Font("Courier New", Font.PLAIN, 16));
+            friendName.setForeground(Color.black);
 
             JButton accept = new JButton();
             accept.setText("View User");
-            accept.setBackground(Color.decode("#6A9490"));
+            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
+            accept.setBorderPainted(false);
+            accept.setFocusPainted(false);
+            accept.setForeground(Color.black);
             accept.setPreferredSize(new Dimension(140, 20));
             accept.addActionListener(new ActionListener() {
                 @Override
@@ -605,7 +609,7 @@ public class ClientGUI implements ClientGUIInterface {
 
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
-            buttons.setBackground(Color.decode("#6A9490"));
+            buttons.setBackground(Color.decode("#D1AD82"));
             buttons.add(accept, BorderLayout.WEST);
 
 
@@ -627,14 +631,13 @@ public class ClientGUI implements ClientGUIInterface {
         }
 
 
-        frame.add(reqs, BorderLayout.SOUTH);
+        frame.add(reqs, BorderLayout.CENTER);
         frame.setVisible(true);
 
 
 
 
     }
-
 
     public static void viewUser() {
         System.out.println("View Profile button clicked");
@@ -645,31 +648,31 @@ public class ClientGUI implements ClientGUIInterface {
 
     public static void createBlockedUsersListGUI() {
 
-
-
-
-        JFrame frame = new JFrame("Blocked List");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
-        frame.getContentPane().setBackground(Color.decode("#6A9490"));
+        frame.getContentPane().setBackground(Color.decode("#667580"));
 
 
 
 
         JLabel titleLabel = new JLabel("Blocked Users");
         titleLabel.setOpaque(true);
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(100, 80, 20, 5));
-        titleLabel.setFont(new Font("Times New Roman", Font.BOLD, 20));
-        titleLabel.setBackground(Color.decode("#6A9490"));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(50, 80, 20, 5));
+        titleLabel.setFont(new Font("Courier New", Font.PLAIN, 30));
+        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setBackground(Color.decode("#667580"));
 
 
         frame.add(titleLabel, BorderLayout.NORTH);
 
 
         JPanel emptySpace = new JPanel();
-        emptySpace.setSize(frame.getWidth(), 350);
-        emptySpace.setBackground(Color.decode("#6A9490"));
+        emptySpace.setSize(frame.getWidth(), 10);
+        emptySpace.setBackground(Color.decode("#667580"));
 
 
         frame.getContentPane().add(emptySpace);
@@ -687,7 +690,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         JPanel blockedList = new JPanel();
-
+        blockedList.setBackground(Color.decode("#667580"));
 
         blockedList.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -724,11 +727,16 @@ public class ClientGUI implements ClientGUIInterface {
 
 
             JLabel friendName = new JLabel(blockedNames.get(i));
+            friendName.setFont(new Font("Courier New", Font.PLAIN, 16));
+            friendName.setForeground(Color.black);
 
 
             JButton accept = new JButton();
-            accept.setText("Unblock User");
-            accept.setBackground(Color.decode("#6A9490"));
+            accept.setText("Unblock");
+            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
+            accept.setBorderPainted(false);
+            accept.setFocusPainted(false);
+            accept.setForeground(Color.black);
             accept.setPreferredSize(new Dimension(140, 20));
             accept.addActionListener(new ActionListener() {
                 @Override
@@ -742,7 +750,7 @@ public class ClientGUI implements ClientGUIInterface {
 
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
-            buttons.setBackground(Color.decode("#6A9490"));
+            buttons.setBackground(Color.decode("#D1AD82"));
             buttons.add(accept, BorderLayout.WEST);
 
 
@@ -764,7 +772,7 @@ public class ClientGUI implements ClientGUIInterface {
         }
 
 
-        frame.add(blockedList, BorderLayout.SOUTH);
+        frame.add(blockedList, BorderLayout.CENTER);
         frame.setVisible(true);
 
 
@@ -1023,20 +1031,20 @@ public class ClientGUI implements ClientGUIInterface {
         /*JFrame CREATION FOR MESSAGING*/
 
         //JFrame
-        JFrame msgFrame = new JFrame();
-        msgFrame.setTitle("Messaging");
-        msgFrame.setSize(393, 852);
-        msgFrame.setResizable(false);
-        msgFrame.setLocationRelativeTo(null);
-        msgFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        msgFrame.getContentPane().setBackground(new Color(0x667580));
+        frame = new JFrame();
+        frame.setTitle("Messaging");
+        frame.setSize(393, 852);
+        frame.setResizable(false);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.getContentPane().setBackground(new Color(0x667580));
 
         //HEADER JPanel
-        msgHeader(msgFrame);
+        msgHeader(frame);
 
         //CONTENT/TXT MSG JPanel
         JPanel msgPanel = new JPanel();
-        msgPanel.setSize(msgFrame.getContentPane().getSize());
+        msgPanel.setSize(frame.getContentPane().getSize());
         BoxLayout boxLayout = new BoxLayout(msgPanel, BoxLayout.Y_AXIS);
         msgPanel.setLayout(boxLayout);
         msgPanel.setBackground(new Color(0x667580));
@@ -1053,7 +1061,7 @@ public class ClientGUI implements ClientGUIInterface {
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPane.setBackground(new Color(0x445369));
 
-        msgFrame.getContentPane().add(scrollPane, BorderLayout.CENTER);
+        frame.getContentPane().add(scrollPane, BorderLayout.CENTER);
 
         //FOOTER JPanel
         JPanel footer = new JPanel();
@@ -1076,13 +1084,13 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         //JFrame
-        msgFrame.getContentPane().add(footer, BorderLayout.SOUTH);
-        msgFrame.setVisible(true);
+        frame.getContentPane().add(footer, BorderLayout.SOUTH);
+        frame.setVisible(true);
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 System.out.println("menu");
-                msgFrame.dispose();
+                frame.dispose();
             }
         });
 
