@@ -64,10 +64,13 @@ public class Server implements Runnable, ServerInterface {
                     user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("false");
+                        System.out.println("User " + username + " not found");
+                        System.out.println(userDatabase.getAllUsers());
                         pw.flush();
                         continue;
                     } else {
                         if (!user.getPassword().equals(password)) {
+                            System.out.println("Wrong password");
                             pw.println("false");
                             pw.flush();
                             continue;
@@ -102,6 +105,7 @@ public class Server implements Runnable, ServerInterface {
             }
             while (true) {
                 String action = br.readLine();
+                while(action == null) {action = br.readLine();}
                 if (action.equals("friend request")) {
                     String toUsername = br.readLine();
                     String fromUsername = br.readLine();
