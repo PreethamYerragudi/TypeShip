@@ -231,7 +231,6 @@ public class ClientGUI implements ClientGUIInterface {
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-
                 }else{
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
@@ -302,15 +301,6 @@ public class ClientGUI implements ClientGUIInterface {
         search.setBorderPainted(false);
         search.setForeground(Color.WHITE);
         search.setOpaque(true);
-        search.addActionListener(new ActionListener() {
-           public void actionPerformed(ActionEvent e) {
-               frame.dispose();
-               send("search user");
-               friendOrBlockUsersGUI();
-               frame.getContentPane().revalidate();
-               frame.getContentPane().repaint();
-           }
-        });
         JButton seeFriends = new JButton("See Friends");
         seeFriends.setFont(new Font("Courier New", Font.PLAIN, 20));
         seeFriends.setBackground(new Color(0xD1AD82));
@@ -819,16 +809,32 @@ public class ClientGUI implements ClientGUIInterface {
 
         //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRA
 
+
+
+
         ArrayList<String> allUsers = new ArrayList<>(); //FIND HOW TO GET ALL USERS INTO AN ARRAY
-
-            String username = get();
-            while(!username.equals("END")) {
-                System.out.println(username);
-                allUsers.add(username);
-                username = get();
-            }
-
         ArrayList<String> searchedUsers = new ArrayList<>();//usernames of all friend requests NEED TO GET SOMEHOW
+
+
+        allUsers.add("Bob");
+        allUsers.add("Alice");
+        allUsers.add("John");
+        allUsers.add("Johnny");
+        allUsers.add("Sara");
+        allUsers.add("Mike");
+        allUsers.add("A");
+        allUsers.add("B");
+        allUsers.add("C");
+        allUsers.add("D");
+        allUsers.add("E");
+        allUsers.add("F");
+        allUsers.add("G");
+
+
+
+
+
+
         JPanel buttons = new JPanel();
         buttons.setPreferredSize(new Dimension(200, 20));
         buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
@@ -862,7 +868,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.add(buttons, BorderLayout.CENTER);
 
 
-        searchRes = refreshSearches("");
+        searchRes = refreshSearches(searchedString, allUsers);
 
 
         JScrollPane scrPane = new JScrollPane(searchRes);
@@ -878,11 +884,11 @@ public class ClientGUI implements ClientGUIInterface {
         enterSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                send("search user");
                 //searchEntered(enterSearch.getText());
                 searchedString = searchUsers.getText();
                 frame.remove(searchRes);
-                searchRes = refreshSearches(searchedString);
+                System.out.println(searchedString);
+                searchRes = refreshSearches(searchedString, allUsers);
                 JScrollPane scrPane = new JScrollPane(searchRes);
                 scrPane.setPreferredSize(new Dimension(393, 500));
                 frame.add(scrPane, BorderLayout.SOUTH);
@@ -890,6 +896,9 @@ public class ClientGUI implements ClientGUIInterface {
                 refreshButton = false;
             }
         });
+
+
+
 
         cancelSearch.addActionListener(new ActionListener() {
             @Override
@@ -904,15 +913,19 @@ public class ClientGUI implements ClientGUIInterface {
 
 
 
-    public static JPanel refreshSearches(String user) {
+    public static JPanel refreshSearches(String x, ArrayList<String> allUsersList) {
+
+
+        System.out.println("refresh method entered");
         ArrayList<String> searchedUsers = new ArrayList<>();
 
-        send(user);
-        String potentialUsers = get();
-        while(!potentialUsers.equals("END")) {
-            searchedUsers.add(potentialUsers);
-            potentialUsers = get();
+
+        for (String s : allUsersList) {
+            if (s.toLowerCase().contains(x.toLowerCase())) {
+                searchedUsers.add(s);
+            }
         }
+
 
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
 
