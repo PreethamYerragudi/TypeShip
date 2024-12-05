@@ -64,13 +64,10 @@ public class Server implements Runnable, ServerInterface {
                     user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("false");
-                        System.out.println("User " + username + " not found");
-                        System.out.println(userDatabase.getAllUsers());
                         pw.flush();
                         continue;
                     } else {
                         if (!user.getPassword().equals(password)) {
-                            System.out.println("Wrong password");
                             pw.println("false");
                             pw.flush();
                             continue;
@@ -125,15 +122,23 @@ public class Server implements Runnable, ServerInterface {
                     }
 
                 } else if (action.equals("search user")) {
-                    User userUnique = userDatabase.findUser(br.readLine());
-                    if (userUnique == null) {
-                        pw.println("user not found");
-                        pw.flush();
-                    } else {
-                        pw.println("true");
-                        pw.println(userUnique);
+                    System.out.println("Searching user");
+                    for(User u: userDatabase.getAllUsers()){
+                        pw.println(u.getUsername());
                         pw.flush();
                     }
+                    pw.println("END");
+                    pw.flush();
+                    String searchedString = br.readLine();
+                    while(searchedString == null) {searchedString = br.readLine();}
+                    for(User u: userDatabase.getAllUsers()){
+                        if(u.getUsername().contains(searchedString)){
+                            pw.println(u.getUsername());
+                            pw.flush();
+                        }
+                    }
+                    pw.println("END");
+                    pw.flush();
                 } else if (action.equals("see friend requests")) {
                     User currUser = userDatabase.findUser(br.readLine());
                     System.out.println("See friend requests" + currUser);

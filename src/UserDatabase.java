@@ -33,7 +33,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         setFile("mainUserDatabase.txt");
         //rewriteFile();
         allUsers = new ArrayList<>();
-        //updateArrayList();
+        updateArrayList();
     }
 
     /*
@@ -116,10 +116,6 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         }
     }
 
-    /*
-
-    unused method, commented out
-
     public void updateArrayList() {
         if (file.length() == 0) { // Check if file is empty
             return; // Exit the method if file is empty
@@ -145,7 +141,8 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         }
     }
 
-     */
+
+
 
 
     public void readUsers(String filename) {
@@ -342,7 +339,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
 
     }
 
-    public boolean replaceUser(String username, User user) {
+    public boolean replaceUser(String username, User user){
         synchronized (mainLock) {
             for (int i = 0; i < allUsers.size(); i++) {
                 if (allUsers.get(i).getUsername().equals(username)) {
