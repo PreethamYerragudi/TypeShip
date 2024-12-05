@@ -226,13 +226,12 @@ public class ClientGUI implements ClientGUIInterface {
             public void actionPerformed(ActionEvent e) {
                 send(username.getText());
                 send(password.getText());
-                if(Boolean.parseBoolean(get())){
+                if (Boolean.parseBoolean(get())) {
                     frame.dispose();
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
             }
@@ -262,7 +261,6 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-
         JPanel content = new JPanel();
         content.setSize(frame.getContentPane().getSize());
         content.setBackground(new Color(0x667580));
@@ -290,7 +288,6 @@ public class ClientGUI implements ClientGUIInterface {
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setViewportView(existingChats);
         scrollPane.setBackground(new Color(0x445369));
-
 
         JPanel buttonContainer = new JPanel();
         buttonContainer.setBorder(BorderFactory.createEmptyBorder(28, 0, 28, 0));
@@ -698,6 +695,7 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
+
         blockedNames.add("Bob");
         blockedNames.add("John");
         blockedNames.add("Jack");
@@ -903,6 +901,7 @@ public class ClientGUI implements ClientGUIInterface {
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
         }
+
 
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
 
