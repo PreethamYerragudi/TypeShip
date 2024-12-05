@@ -226,12 +226,13 @@ public class ClientGUI implements ClientGUIInterface {
             public void actionPerformed(ActionEvent e) {
                 send(username.getText());
                 send(password.getText());
-                if (Boolean.parseBoolean(get())) {
+                if(Boolean.parseBoolean(get())){
                     frame.dispose();
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                } else {
+
+                }else{
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
             }
@@ -261,6 +262,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
+
         JPanel content = new JPanel();
         content.setSize(frame.getContentPane().getSize());
         content.setBackground(new Color(0x667580));
@@ -288,6 +290,7 @@ public class ClientGUI implements ClientGUIInterface {
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setViewportView(existingChats);
         scrollPane.setBackground(new Color(0x445369));
+
 
         JPanel buttonContainer = new JPanel();
         buttonContainer.setBorder(BorderFactory.createEmptyBorder(28, 0, 28, 0));
@@ -695,7 +698,6 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-
         blockedNames.add("Bob");
         blockedNames.add("John");
         blockedNames.add("Jack");
@@ -812,24 +814,15 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         ArrayList<String> allUsers = new ArrayList<>(); //FIND HOW TO GET ALL USERS INTO AN ARRAY
+
+        String username = get();
+        while(!username.equals("END")) {
+            System.out.println(username);
+            allUsers.add(username);
+            username = get();
+        }
+
         ArrayList<String> searchedUsers = new ArrayList<>();//usernames of all friend requests NEED TO GET SOMEHOW
-
-
-        allUsers.add("Bob");
-        allUsers.add("Alice");
-        allUsers.add("John");
-        allUsers.add("Johnny");
-        allUsers.add("Sara");
-        allUsers.add("Mike");
-        allUsers.add("A");
-        allUsers.add("B");
-        allUsers.add("C");
-        allUsers.add("D");
-        allUsers.add("E");
-        allUsers.add("F");
-        allUsers.add("G");
-
-
         JPanel buttons = new JPanel();
         buttons.setPreferredSize(new Dimension(200, 20));
         buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
@@ -866,7 +859,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.add(buttons, BorderLayout.CENTER);
 
 
-        searchRes = refreshSearches(searchedString, allUsers);
+        searchRes = refreshSearches("");
 
 
         JScrollPane scrPane = new JScrollPane(searchRes);
@@ -880,11 +873,11 @@ public class ClientGUI implements ClientGUIInterface {
         enterSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                send("search user");
                 //searchEntered(enterSearch.getText());
                 searchedString = searchUsers.getText();
                 frame.remove(searchRes);
-                System.out.println(searchedString);
-                searchRes = refreshSearches(searchedString, allUsers);
+                searchRes = refreshSearches(searchedString);
                 JScrollPane scrPane = new JScrollPane(searchRes);
                 scrPane.setPreferredSize(new Dimension(393, 500));
                 frame.add(scrPane, BorderLayout.SOUTH);
@@ -892,7 +885,6 @@ public class ClientGUI implements ClientGUIInterface {
                 refreshButton = false;
             }
         });
-
 
         cancelSearch.addActionListener(new ActionListener() {
             @Override
@@ -902,20 +894,15 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
-
-    public static JPanel refreshSearches(String x, ArrayList<String> allUsersList) {
-
-
-        System.out.println("refresh method entered");
+    public static JPanel refreshSearches(String user) {
         ArrayList<String> searchedUsers = new ArrayList<>();
 
-
-        for (String s : allUsersList) {
-            if (s.toLowerCase().contains(x.toLowerCase())) {
-                searchedUsers.add(s);
-            }
+        send(user);
+        String potentialUsers = get();
+        while(!potentialUsers.equals("END")) {
+            searchedUsers.add(potentialUsers);
+            potentialUsers = get();
         }
-
 
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
 
