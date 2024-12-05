@@ -226,12 +226,13 @@ public class ClientGUI implements ClientGUIInterface {
             public void actionPerformed(ActionEvent e) {
                 send(username.getText());
                 send(password.getText());
-                if (Boolean.parseBoolean(get())) {
+                if(Boolean.parseBoolean(get())){
                     frame.dispose();
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                } else {
+
+                }else{
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
             }
@@ -261,6 +262,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
+
         JPanel content = new JPanel();
         content.setSize(frame.getContentPane().getSize());
         content.setBackground(new Color(0x667580));
@@ -289,35 +291,27 @@ public class ClientGUI implements ClientGUIInterface {
         scrollPane.setViewportView(existingChats);
         scrollPane.setBackground(new Color(0x445369));
 
+
         JPanel buttonContainer = new JPanel();
         buttonContainer.setBorder(BorderFactory.createEmptyBorder(28, 0, 28, 0));
         buttonContainer.setPreferredSize(new Dimension(380, 150));
         JButton search = new JButton("Search");
-        search.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("search user");
-                    frame.dispose();
-                    friendOrBlockUsersGUI();
-                    frame.getContentPane().revalidate();
-                    frame.getContentPane().repaint();
-            }
-        });
         search.setFont(new Font("Courier New", Font.PLAIN, 20));
         search.setBackground(new Color(0xD1AD82));
         search.setFocusPainted(false);
         search.setBorderPainted(false);
         search.setForeground(Color.WHITE);
         search.setOpaque(true);
-        JButton seeFriends = new JButton("See Friends");
-        seeFriends.addActionListener(new ActionListener() {
+        search.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                send("see friends");
                 frame.dispose();
-                createFriendsListGUI();
+                send("search user");
+                friendOrBlockUsersGUI();
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
             }
         });
+        JButton seeFriends = new JButton("See Friends");
         seeFriends.setFont(new Font("Courier New", Font.PLAIN, 20));
         seeFriends.setBackground(new Color(0xD1AD82));
         seeFriends.setFocusPainted(false);
@@ -325,15 +319,6 @@ public class ClientGUI implements ClientGUIInterface {
         seeFriends.setForeground(Color.WHITE);
         seeFriends.setOpaque(true);
         JButton seeBlocked = new JButton("See Blocked");
-        seeBlocked.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("see blocked");
-                frame.dispose();
-                createBlockedUsersListGUI();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-            }
-        });
         seeBlocked.setFont(new Font("Courier New", Font.PLAIN, 20));
         seeBlocked.setBackground(new Color(0xD1AD82));
         seeBlocked.setFocusPainted(false);
@@ -341,15 +326,6 @@ public class ClientGUI implements ClientGUIInterface {
         seeBlocked.setForeground(Color.WHITE);
         seeBlocked.setOpaque(true);
         JButton friendReqs = new JButton("Friend Requests");
-        friendReqs.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("see friend requests");
-                frame.dispose();
-                createFriendsListGUI();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-            }
-        });
         friendReqs.setFont(new Font("Courier New", Font.PLAIN, 20));
         friendReqs.setBackground(new Color(0xD1AD82));
         friendReqs.setFocusPainted(false);
@@ -363,6 +339,8 @@ public class ClientGUI implements ClientGUIInterface {
         buttonContainer.add(friendReqs);
         buttonContainer.add(search);
         buttonContainer.setBackground(new Color(0x445369));
+
+
 
 
         content.add(title);
@@ -386,6 +364,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.getContentPane().setBackground(Color.decode("#6A9490"));
 
 
+
+
         JLabel titleLabel = new JLabel("Incoming Friend Requests");
         titleLabel.setOpaque(true);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(100, 80, 20, 5));
@@ -407,6 +387,8 @@ public class ClientGUI implements ClientGUIInterface {
         //frame.getContentPane().add();
 
 
+
+
         //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
 
 
@@ -424,6 +406,8 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
+
+
 
 
         requestNames.add("Bob");
@@ -491,6 +475,8 @@ public class ClientGUI implements ClientGUIInterface {
         }
 
 
+
+
         for (int i = 0; i < requests.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
@@ -506,6 +492,8 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
+
+
     public static void acceptRequest() {
         System.out.println("Accept button clicked");
     }
@@ -516,8 +504,9 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static void createFriendsListGUI() {
 
+
+    public static void createFriendsListGUI() {
 
         frame = new JFrame("Friends List");
         frame.setSize(393, 852);
@@ -526,6 +515,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
         frame.getContentPane().setBackground(Color.decode("#667580"));
+
+
 
 
         JLabel titleLabel = new JLabel("Your Friends");
@@ -550,6 +541,8 @@ public class ClientGUI implements ClientGUIInterface {
         //frame.getContentPane().add();
 
 
+
+
         //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
 
 
@@ -568,6 +561,8 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
+
+
 
 
         requestNames.add("Bob");
@@ -610,6 +605,8 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
+
+
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
@@ -624,6 +621,8 @@ public class ClientGUI implements ClientGUIInterface {
         }
 
 
+
+
         for (int i = 0; i < requests.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
@@ -636,6 +635,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
 
 
+
+
     }
 
     public static void viewUser() {
@@ -643,8 +644,9 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static void createBlockedUsersListGUI() {
 
+
+    public static void createBlockedUsersListGUI() {
 
         frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
@@ -653,6 +655,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
         frame.getContentPane().setBackground(Color.decode("#667580"));
+
+
 
 
         JLabel titleLabel = new JLabel("Blocked Users");
@@ -677,6 +681,8 @@ public class ClientGUI implements ClientGUIInterface {
         //frame.getContentPane().add();
 
 
+
+
         //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
 
 
@@ -694,6 +700,8 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
+
+
 
 
         blockedNames.add("Bob");
@@ -738,6 +746,8 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
+
+
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
@@ -752,6 +762,8 @@ public class ClientGUI implements ClientGUIInterface {
         }
 
 
+
+
         for (int i = 0; i < blockedPanels.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
@@ -764,7 +776,11 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
 
 
+
+
     }
+
+
 
 
     public static void unblockUser() {
@@ -772,30 +788,29 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
+
+
     public static void friendOrBlockUsersGUI() {
 
 
         frame = new JFrame("User Search");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(393, 852);
-        frame.setResizable(false);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
-        frame.getContentPane().setBackground(Color.decode("#667580"));
+        frame.getContentPane().setBackground(Color.decode("#6A9490"));
 
 
         JPanel header = new JPanel();
         header.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 150));
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        header.setBackground(Color.decode("#667580"));
+        header.setBackground(Color.decode("#6A9490"));
 
 
         JLabel titleLabel = new JLabel("Search For User");
         titleLabel.setOpaque(true);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(50, 75, 50, 0));
-        titleLabel.setFont(new Font("Courier New", Font.PLAIN, 30));
-        titleLabel.setBackground(Color.decode("#667580"));
-        titleLabel.setForeground(Color.white);
+        titleLabel.setFont(new Font("Times New Roman", Font.BOLD, 30));
+        titleLabel.setBackground(Color.decode("#6A9490"));
 
 
         header.add(titleLabel);
@@ -805,31 +820,23 @@ public class ClientGUI implements ClientGUIInterface {
         frame.add(header, BorderLayout.NORTH);
 
 
+
+
         //frame.getContentPane().add();
 
 
         //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRA
 
-
         ArrayList<String> allUsers = new ArrayList<>(); //FIND HOW TO GET ALL USERS INTO AN ARRAY
+
+        String username = get();
+        while(!username.equals("END")) {
+            System.out.println(username);
+            allUsers.add(username);
+            username = get();
+        }
+
         ArrayList<String> searchedUsers = new ArrayList<>();//usernames of all friend requests NEED TO GET SOMEHOW
-
-
-        allUsers.add("Bob");
-        allUsers.add("Alice");
-        allUsers.add("John");
-        allUsers.add("Johnny");
-        allUsers.add("Sara");
-        allUsers.add("Mike");
-        allUsers.add("A");
-        allUsers.add("B");
-        allUsers.add("C");
-        allUsers.add("D");
-        allUsers.add("E");
-        allUsers.add("F");
-        allUsers.add("G");
-
-
         JPanel buttons = new JPanel();
         buttons.setPreferredSize(new Dimension(200, 20));
         buttons.setLayout(new BoxLayout(buttons, BoxLayout.Y_AXIS));
@@ -837,19 +844,16 @@ public class ClientGUI implements ClientGUIInterface {
 
         JTextField searchUsers = new JTextField();
         searchUsers.setMaximumSize(new Dimension(300, 30));
-        searchUsers.setFont(new Font("Courier New", Font.PLAIN, 14));
         searchUsers.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 
         JButton enterSearch = new JButton("Search");
         enterSearch.setPreferredSize(new Dimension(150, 30));
         enterSearch.setMaximumSize(new Dimension(150, 30));
-        enterSearch.setFont(new Font("Courier New", Font.PLAIN, 14));
         enterSearch.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 
         JButton cancelSearch = new JButton("Cancel Search");
-        cancelSearch.setFont(new Font("Courier New", Font.PLAIN, 14));
         cancelSearch.setPreferredSize(new Dimension(150, 30));
         cancelSearch.setMaximumSize(new Dimension(150, 30));
         cancelSearch.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -866,7 +870,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.add(buttons, BorderLayout.CENTER);
 
 
-        searchRes = refreshSearches(searchedString, allUsers);
+        searchRes = refreshSearches("");
 
 
         JScrollPane scrPane = new JScrollPane(searchRes);
@@ -877,14 +881,16 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
 
 
+
+
         enterSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                send("search user");
                 //searchEntered(enterSearch.getText());
                 searchedString = searchUsers.getText();
                 frame.remove(searchRes);
-                System.out.println(searchedString);
-                searchRes = refreshSearches(searchedString, allUsers);
+                searchRes = refreshSearches(searchedString);
                 JScrollPane scrPane = new JScrollPane(searchRes);
                 scrPane.setPreferredSize(new Dimension(393, 500));
                 frame.add(scrPane, BorderLayout.SOUTH);
@@ -892,7 +898,6 @@ public class ClientGUI implements ClientGUIInterface {
                 refreshButton = false;
             }
         });
-
 
         cancelSearch.addActionListener(new ActionListener() {
             @Override
@@ -903,19 +908,19 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static JPanel refreshSearches(String x, ArrayList<String> allUsersList) {
 
 
-        System.out.println("refresh method entered");
+
+
+    public static JPanel refreshSearches(String user) {
         ArrayList<String> searchedUsers = new ArrayList<>();
 
-
-        for (String s : allUsersList) {
-            if (s.toLowerCase().contains(x.toLowerCase())) {
-                searchedUsers.add(s);
-            }
+        send(user);
+        String potentialUsers = get();
+        while(!potentialUsers.equals("END")) {
+            searchedUsers.add(potentialUsers);
+            potentialUsers = get();
         }
-
 
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
 
@@ -924,14 +929,12 @@ public class ClientGUI implements ClientGUIInterface {
 
 
             JLabel userName = new JLabel(searchedUsers.get(i));
-            userName.setFont(new Font("Courier New", Font.PLAIN, 14));
 
 
             JButton addFriend = new JButton();
             addFriend.setText("Add Friend");
-            addFriend.setFont(new Font("Courier New", Font.PLAIN, 14));
-            addFriend.setBackground(Color.decode("#667580"));
-            addFriend.setPreferredSize(new Dimension(115, 20));
+            addFriend.setBackground(Color.decode("#6A9490"));
+            addFriend.setPreferredSize(new Dimension(100, 20));
             addFriend.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -940,11 +943,12 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
+
+
             JButton blockUser = new JButton();
             blockUser.setText("Block");
-            blockUser.setFont(new Font("Courier New", Font.PLAIN, 14));
-            blockUser.setBackground(Color.decode("#667580"));
-            blockUser.setPreferredSize(new Dimension(115, 20));
+            blockUser.setBackground(Color.decode("#FF6961"));
+            blockUser.setPreferredSize(new Dimension(100, 20));
             blockUser.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -962,7 +966,7 @@ public class ClientGUI implements ClientGUIInterface {
 
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
-            buttons.setBackground(Color.decode("#667580"));
+            buttons.setBackground(Color.decode("#6A9490"));
             buttons.add(addFriend, BorderLayout.WEST);
             buttons.add(blockUser, BorderLayout.EAST);
 
@@ -987,6 +991,9 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
+
+
+
         for (int i = 0; i < searchedResultsPanels.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
@@ -994,12 +1001,21 @@ public class ClientGUI implements ClientGUIInterface {
             gbc.gridy++;
         }
 
+
         return searchResults;
+
+
     }
+
+
+
 
     public static void addFriend() {
         System.out.println("Add Friend clicked");
     }
+
+
+
 
     public static void searchEntered(String x) {
         System.out.println("Searched " + x);
@@ -1010,7 +1026,8 @@ public class ClientGUI implements ClientGUIInterface {
         System.out.println("Block User clicked");
     }
 
-    public static void messagingGUI() {
+
+    public static void messagingGUI(PrintWriter pw, BufferedReader bfr) {
         /*JFrame CREATION FOR MESSAGING*/
 
         //JFrame
