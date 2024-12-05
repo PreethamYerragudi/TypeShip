@@ -319,6 +319,17 @@ public class ClientGUI implements ClientGUIInterface {
         seeFriends.setBorderPainted(false);
         seeFriends.setForeground(Color.WHITE);
         seeFriends.setOpaque(true);
+        seeFriends.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                send("see friends");
+                frame.dispose();
+                createFriendsListGUI();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
+
+            }
+        });
+
         JButton seeBlocked = new JButton("See Blocked");
         seeBlocked.setFont(new Font("Courier New", Font.PLAIN, 20));
         seeBlocked.setBackground(new Color(0xD1AD82));
@@ -540,7 +551,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
 
-
+        send(globalUsername);
         frame = new JFrame("Friends List");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(393, 852);
@@ -577,8 +588,11 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
-
-
+        String friend = get();
+        while(!friend.equals("END")) {
+            requestNames.add(friend);
+            friend = get();
+        }
         JPanel reqs = new JPanel();
 
 
@@ -590,15 +604,6 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-
-
-
-        requestNames.add("Bob");
-        requestNames.add("John");
-        requestNames.add("Jack");
-        requestNames.add("Jill");
-
 
         int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
 

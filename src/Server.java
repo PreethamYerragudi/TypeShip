@@ -171,6 +171,7 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("see friends")) {
                     String username = br.readLine();
+                    while (username == null) {username = br.readLine();}
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> friends = currUser.getFriends();
                     ArrayList<String> friendsUsernames = new ArrayList<>();
