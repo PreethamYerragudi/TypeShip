@@ -104,8 +104,10 @@ public class Server implements Runnable, ServerInterface {
                 String action = br.readLine();
                 while(action == null) {action = br.readLine();}
                 if (action.equals("friend request")) {
-                    String toUsername = br.readLine();
                     String fromUsername = br.readLine();
+                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    String toUsername = br.readLine();
+                    while (toUsername == null) {toUsername = br.readLine();}
                     User fromUser = userDatabase.findUser(fromUsername);
                     User toUser = userDatabase.findUser(toUsername);
                     if (toUser == null) {
@@ -123,12 +125,6 @@ public class Server implements Runnable, ServerInterface {
 
                 } else if (action.equals("search user")) {
                     System.out.println("Searching user");
-                    for(User u: userDatabase.getAllUsers()){
-                        pw.println(u.getUsername());
-                        pw.flush();
-                    }
-                    pw.println("END");
-                    pw.flush();
                     String searchedString = br.readLine();
                     while(searchedString == null) {searchedString = br.readLine();}
                     for(User u: userDatabase.getAllUsers()){
@@ -140,7 +136,9 @@ public class Server implements Runnable, ServerInterface {
                     pw.println("END");
                     pw.flush();
                 } else if (action.equals("see friend requests")) {
-                    User currUser = userDatabase.findUser(br.readLine());
+                    String fromUsername = br.readLine();
+                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    User currUser = userDatabase.findUser(fromUsername);
                     System.out.println("See friend requests" + currUser);
                     ArrayList<User> friendReqs = currUser.getFriendRequests();
                     ArrayList<String> friendReqUsernames = new ArrayList<>();
@@ -148,16 +146,28 @@ public class Server implements Runnable, ServerInterface {
                         friendReqUsernames.add(s.getUsername());
                     }
                     for (String s : friendReqUsernames) {
+                        System.out.println(s);
                         pw.println(s);
                         pw.flush();
                     }
                     pw.println("END");
                     pw.flush();
-                    if (!br.readLine().equals("empty")) {
-                        User friend = userDatabase.findUser(br.readLine());
-                        currUser.addFriend(friend);
-                        userDatabase.replaceUser(currUser.getUsername(), currUser);
-                        userDatabase.replaceUser(friend.getUsername(), friend);
+                    String newChoice = br.readLine();
+                    while(newChoice == null) {newChoice = br.readLine();}
+                    if (!newChoice.equals("empty")) {
+                        if(newChoice.equals("accept")){
+                            String friendName = br.readLine();
+                            while (friendName == null) {friendName = br.readLine();}
+                            User friend = userDatabase.findUser(friendName);
+                            currUser.addFriend(friend);
+                            userDatabase.replaceUser(currUser.getUsername(), currUser);
+                            userDatabase.replaceUser(friend.getUsername(), friend);
+                        }else{
+                            String friendName = br.readLine();
+                            while (friendName == null) {friendName = br.readLine();}
+                            currUser.removeFriendRequest(friendName);
+                            userDatabase.replaceUser(currUser.getUsername(), currUser);
+                        }
                     }
                 } else if (action.equals("see friends")) {
                     String username = br.readLine();

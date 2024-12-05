@@ -6,7 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainUserDatabase.txt" beforeDir="false" afterPath="$PROJECT_DIR$/mainUserDatabase.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ClientGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ClientGUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,7 +57,7 @@
     "Application.UserDatabase.executor": "Run",
     "JUnit.RunUserDatabaseTest.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "friendsBranch",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -132,7 +134,7 @@
       <workItem from="1731691627974" duration="1402000" />
       <workItem from="1731781212666" duration="23687000" />
       <workItem from="1733415979242" duration="188000" />
-      <workItem from="1733416173853" duration="5528000" />
+      <workItem from="1733416173853" duration="10679000" />
     </task>
     <servers />
   </component>
