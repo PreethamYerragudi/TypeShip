@@ -76,6 +76,8 @@ public class Server implements Runnable, ServerInterface {
                     System.out.println(user);
                     pw.println("true");
                     pw.flush();
+                    pw.println(username);
+                    pw.flush();
                     break;
                 }
             } else {
@@ -99,9 +101,12 @@ public class Server implements Runnable, ServerInterface {
                 user = new User(username, password);
                 userDatabase.addUser(user);
                 System.out.println("Created" + user);
+                pw.println(username);
+                pw.flush();
             }
             while (true) {
                 String action = br.readLine();
+                System.out.println(action);
                 while(action == null) {action = br.readLine();}
                 if (action.equals("friend request")) {
                     String fromUsername = br.readLine();
@@ -210,6 +215,7 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("see blocked")) {
                     String username = br.readLine();
+                    System.out.println(username);
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> blocked = currUser.getBlocked();
                     ArrayList<String> blockedUsernames = new ArrayList<>();
