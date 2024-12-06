@@ -469,11 +469,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton accept = new JButton();
             accept.setText("Accept");
-            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
+            accept.setFont(new Font("Courier New", Font.PLAIN, 12));
             accept.setBorderPainted(false);
             accept.setFocusPainted(false);
             accept.setForeground(Color.black);
-            accept.setPreferredSize(new Dimension(140, 20));
+            accept.setBackground(Color.decode("#90EE90"));
+            accept.setPreferredSize(new Dimension(80, 20));
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -484,11 +485,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton reject = new JButton();
             reject.setText("Reject");
-            reject.setFont(new Font("Courier New", Font.PLAIN, 16));
+            reject.setFont(new Font("Courier New", Font.PLAIN, 12));
             reject.setBorderPainted(false);
             reject.setFocusPainted(false);
             reject.setForeground(Color.black);
-            reject.setPreferredSize(new Dimension(140, 20));
+            reject.setBackground(Color.decode("#FF474D"));
+            reject.setPreferredSize(new Dimension(80, 20));
             reject.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -501,6 +503,7 @@ public class ClientGUI implements ClientGUIInterface {
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
             buttons.add(accept, BorderLayout.WEST);
+            buttons.add(reject, BorderLayout.EAST);
 
             currReq.add(friendName, BorderLayout.WEST);
             currReq.add(buttons, BorderLayout.EAST);
