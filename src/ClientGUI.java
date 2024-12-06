@@ -558,7 +558,6 @@ public class ClientGUI implements ClientGUIInterface {
     public static void createFriendsListGUI() {
         send(globalUsername);
         frame = new JFrame("Friends List");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(393, 852);
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
@@ -628,7 +627,6 @@ public class ClientGUI implements ClientGUIInterface {
 
         reqs.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
@@ -706,7 +704,6 @@ public class ClientGUI implements ClientGUIInterface {
 
     public static void createBlockedUsersListGUI() {
         send(globalUsername);
-
         frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -777,7 +774,6 @@ public class ClientGUI implements ClientGUIInterface {
 
         blockedList.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
