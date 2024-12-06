@@ -49,12 +49,18 @@ public class Server implements Runnable, ServerInterface {
 
         try (BufferedReader br = new BufferedReader(new InputStreamReader(client.getInputStream()));
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
-            boolean logIn = Boolean.parseBoolean(br.readLine());
+            String choice = br.readLine();
+            while(choice == null) {
+                choice = br.readLine();
+            }
+            boolean logIn = Boolean.parseBoolean(choice);
             if (logIn) {
                 System.out.println("Logging in");
                 while (true) {
                     String username = br.readLine();
+                    while(username == null) {username = br.readLine();}
                     String password = br.readLine();
+                    while(password == null) {password = br.readLine();}
                     user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("false");
@@ -70,12 +76,19 @@ public class Server implements Runnable, ServerInterface {
                     System.out.println(user);
                     pw.println("true");
                     pw.flush();
+                    pw.println(username);
+                    pw.flush();
                     break;
                 }
             } else {
                 System.out.println("Creating new account");
+                String username;
+                String password;
                 while (true) {
-                    String username = br.readLine();
+                    username = br.readLine();
+                    while(username == null) {username = br.readLine();}
+                    password = br.readLine();
+                    while(password == null) {password = br.readLine();}
                     if (userDatabase.findUser(username) != null || username == null || username.equals("")) {
                         pw.println("false");
                         pw.flush();
@@ -85,17 +98,21 @@ public class Server implements Runnable, ServerInterface {
                         break;
                     }
                 }
-                String username = br.readLine();
-                String password = br.readLine();
                 user = new User(username, password);
                 userDatabase.addUser(user);
                 System.out.println("Created" + user);
+                pw.println(username);
+                pw.flush();
             }
             while (true) {
                 String action = br.readLine();
+                System.out.println(action);
+                while(action == null) {action = br.readLine();}
                 if (action.equals("friend request")) {
-                    String toUsername = br.readLine();
                     String fromUsername = br.readLine();
+                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    String toUsername = br.readLine();
+                    while (toUsername == null) {toUsername = br.readLine();}
                     User fromUser = userDatabase.findUser(fromUsername);
                     User toUser = userDatabase.findUser(toUsername);
                     if (toUser == null) {
@@ -112,17 +129,21 @@ public class Server implements Runnable, ServerInterface {
                     }
 
                 } else if (action.equals("search user")) {
-                    User userUnique = userDatabase.findUser(br.readLine());
-                    if (userUnique == null) {
-                        pw.println("user not found");
-                        pw.flush();
-                    } else {
-                        pw.println("true");
-                        pw.println(userUnique);
-                        pw.flush();
+                    System.out.println("Searching user");
+                    String searchedString = br.readLine();
+                    while(searchedString == null) {searchedString = br.readLine();}
+                    for(User u: userDatabase.getAllUsers()){
+                        if(u.getUsername().contains(searchedString)){
+                            pw.println(u.getUsername());
+                            pw.flush();
+                        }
                     }
+                    pw.println("END");
+                    pw.flush();
                 } else if (action.equals("see friend requests")) {
-                    User currUser = userDatabase.findUser(br.readLine());
+                    String fromUsername = br.readLine();
+                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    User currUser = userDatabase.findUser(fromUsername);
                     System.out.println("See friend requests" + currUser);
                     ArrayList<User> friendReqs = currUser.getFriendRequests();
                     ArrayList<String> friendReqUsernames = new ArrayList<>();
@@ -130,19 +151,32 @@ public class Server implements Runnable, ServerInterface {
                         friendReqUsernames.add(s.getUsername());
                     }
                     for (String s : friendReqUsernames) {
+                        System.out.println(s);
                         pw.println(s);
                         pw.flush();
                     }
                     pw.println("END");
                     pw.flush();
-                    if (!br.readLine().equals("empty")) {
-                        User friend = userDatabase.findUser(br.readLine());
-                        currUser.addFriend(friend);
-                        userDatabase.replaceUser(currUser.getUsername(), currUser);
-                        userDatabase.replaceUser(friend.getUsername(), friend);
+                    String newChoice = br.readLine();
+                    while(newChoice == null) {newChoice = br.readLine();}
+                    if (!newChoice.equals("empty")) {
+                        if(newChoice.equals("accept")){
+                            String friendName = br.readLine();
+                            while (friendName == null) {friendName = br.readLine();}
+                            User friend = userDatabase.findUser(friendName);
+                            currUser.addFriend(friend);
+                            userDatabase.replaceUser(currUser.getUsername(), currUser);
+                            userDatabase.replaceUser(friend.getUsername(), friend);
+                        }else{
+                            String friendName = br.readLine();
+                            while (friendName == null) {friendName = br.readLine();}
+                            currUser.removeFriendRequest(friendName);
+                            userDatabase.replaceUser(currUser.getUsername(), currUser);
+                        }
                     }
                 } else if (action.equals("see friends")) {
                     String username = br.readLine();
+                    while (username == null) {username = br.readLine();}
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> friends = currUser.getFriends();
                     ArrayList<String> friendsUsernames = new ArrayList<>();
@@ -156,10 +190,14 @@ public class Server implements Runnable, ServerInterface {
                     pw.println("END");
                     pw.flush();
                 } else if (action.equals("blocking user")) {
-                    User block = userDatabase.findUser(br.readLine());
-                    User currUser = userDatabase.findUser(br.readLine());
+                    String currUsername = br.readLine();
+                    while (currUsername == null) {currUsername = br.readLine();}
+                    String blockedUsername = br.readLine();
+                    while (blockedUsername == null) {blockedUsername = br.readLine();}
+                    User block = userDatabase.findUser(blockedUsername);
+                    User currUser = userDatabase.findUser(currUsername);
                     if (block == null) {
-                        pw.println("false-User does not exist");
+                        pw.println("User does not exist");
                         pw.flush();
                     } else {
                         boolean passed = currUser.addBlockedUser(block);
@@ -177,6 +215,7 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("see blocked")) {
                     String username = br.readLine();
+                    System.out.println(username);
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> blocked = currUser.getBlocked();
                     ArrayList<String> blockedUsernames = new ArrayList<>();

@@ -1,7 +1,6 @@
 import java.io.ObjectInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.text.FieldPosition;
 import java.util.ArrayList;
 import java.io.*;
 
@@ -33,7 +32,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         setFile("mainUserDatabase.txt");
         //rewriteFile();
         allUsers = new ArrayList<>();
-        //updateArrayList();
+        updateArrayList();
     }
 
     /*
@@ -116,10 +115,6 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         }
     }
 
-    /*
-
-    unused method, commented out
-
     public void updateArrayList() {
         if (file.length() == 0) { // Check if file is empty
             return; // Exit the method if file is empty
@@ -145,7 +140,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
         }
     }
 
-     */
+
 
 
 

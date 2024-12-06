@@ -1,7 +1,5 @@
 // import statements here (if any)
 
-import java.util.Objects;
-
 /**
  * Message Interface
  * <p>
@@ -28,7 +26,8 @@ public interface Message {
             // Split the message content and retrieve the message and image path
             String[] content = message.split("-> ");
             String msg = content[1].substring(0, content[1].indexOf("<") - 1);
-            String imagePath = content[1].substring(content[1].indexOf("ImagePath:") + 10, content[1].lastIndexOf(">"));
+            String imagePath = content[1].substring(content[1].indexOf("ImagePath:") + 10,
+                    content[1].lastIndexOf(">"));
 
             // Split and parse the users involved in the message (from and to)
             String[] users = content[0].split("-");
