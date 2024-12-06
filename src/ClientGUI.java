@@ -39,6 +39,7 @@ public class ClientGUI implements ClientGUIInterface {
     static JPanel searchRes;
     private static JScrollPane scrPane;
     private static String globalUsername;
+
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
 
@@ -233,7 +234,7 @@ public class ClientGUI implements ClientGUIInterface {
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
                     globalUsername = username.getText();
-                }else{
+                } else {
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
             }
@@ -326,17 +327,6 @@ public class ClientGUI implements ClientGUIInterface {
         seeFriends.setBorderPainted(false);
         seeFriends.setForeground(Color.WHITE);
         seeFriends.setOpaque(true);
-        seeFriends.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("see friends");
-                frame.dispose();
-                createFriendsListGUI();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-
-            }
-        });
-
         JButton seeBlocked = new JButton("See Blocked");
         seeBlocked.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -353,15 +343,6 @@ public class ClientGUI implements ClientGUIInterface {
         seeBlocked.setBorderPainted(false);
         seeBlocked.setForeground(Color.WHITE);
         seeBlocked.setOpaque(true);
-        seeBlocked.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("see blocked");
-                frame.dispose();
-                createBlockedUsersListGUI();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-            }
-        });
         JButton friendReqs = new JButton("Friend Requests");
         friendReqs.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -378,16 +359,6 @@ public class ClientGUI implements ClientGUIInterface {
         friendReqs.setBorderPainted(false);
         friendReqs.setForeground(Color.WHITE);
         friendReqs.setOpaque(true);
-        friendReqs.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                frame.dispose();
-                send("see friend requests");
-                send(globalUsername);
-                createFriendRequestsGUI();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-            }
-        });
 
         buttonContainer.add(seeFriends);
         buttonContainer.add(seeBlocked);
@@ -406,6 +377,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createFriendRequestsGUI() {
+        send(globalUsername);
         frame = new JFrame("Friend Requests");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -437,7 +409,6 @@ public class ClientGUI implements ClientGUIInterface {
                 frame.getContentPane().repaint();
             }
         });
-
         JLabel titleLabel = new JLabel("Friend Requests");
         titleLabel.setOpaque(true);
         titleLabel.setBorder(BorderFactory.createEmptyBorder(50, 20, 20, 5));
@@ -465,9 +436,9 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
-      
+
         String friendReqName = get();
-        while(!friendReqName.equals("END")) {
+        while (!friendReqName.equals("END")) {
             requestNames.add(friendReqName);
             friendReqName = get();
         }
@@ -553,35 +524,18 @@ public class ClientGUI implements ClientGUIInterface {
             reqs.add(requests.get(i), gbc);
             gbc.gridy++;
         }
-        JButton back = new JButton();
-        back.setText("Back");
-        back.setBackground(Color.decode("#FF6961"));
-        back.setPreferredSize(new Dimension(80, 20));
-        back.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                send("empty");
-                frame.dispose();
-                homepage();
-                frame.getContentPane().revalidate();
-                frame.getContentPane().repaint();
-            }
-        });
-        JPanel backButtons = new JPanel();
-        backButtons.add(back);
-        frame.add(reqs, BorderLayout.NORTH);
-        frame.add(backButtons, BorderLayout.SOUTH);
+
+        frame.add(reqs, BorderLayout.CENTER);
         frame.setVisible(true);
 
 
     }
 
-    
-
 
     public static void acceptRequest(String friendName) {
         send("accept");
         send(friendName);
-        JOptionPane.showMessageDialog(frame, friendName+" Accepted", "Accepted", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(frame, friendName + " Accepted", "Accepted", JOptionPane.INFORMATION_MESSAGE);
         frame.dispose();
         homepage();
         frame.getContentPane().revalidate();
@@ -592,7 +546,7 @@ public class ClientGUI implements ClientGUIInterface {
     public static void rejectRequest(String friendName) {
         send("reject");
         send(friendName);
-        JOptionPane.showMessageDialog(frame, friendName+" Rejected", "Rejected", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(frame, friendName + " Rejected", "Rejected", JOptionPane.ERROR_MESSAGE);
         frame.dispose();
         homepage();
         frame.getContentPane().revalidate();
@@ -663,7 +617,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
         String friend = get();
-        while(!friend.equals("END")) {
+        while (!friend.equals("END")) {
             requestNames.add(friend);
             friend = get();
         }
@@ -751,6 +705,8 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createBlockedUsersListGUI() {
+        send(globalUsername);
+
         frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -811,7 +767,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<String> blockedNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
         String blockedName = get();
-        while(!blockedName.equals("END")) {
+        while (!blockedName.equals("END")) {
             blockedNames.add(blockedName);
             blockedName = get();
         }
@@ -827,7 +783,7 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-      
+
         String blocked = get();
         while (!blocked.equals("END")) {
             blockedNames.add(blocked);
@@ -1006,7 +962,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         searchRes = refreshSearches("");
         searchRes.setBackground(Color.decode("#667580"));
-        
+
         scrPane = new JScrollPane(searchRes);
         scrPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -1049,7 +1005,7 @@ public class ClientGUI implements ClientGUIInterface {
         System.out.println(user);
         send(user);
         String potentialUsers = get();
-        while(!potentialUsers.equals("END")) {
+        while (!potentialUsers.equals("END")) {
             System.out.println(potentialUsers);
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
@@ -1148,9 +1104,9 @@ public class ClientGUI implements ClientGUIInterface {
         send(globalUsername);
         send(toUsername);
         String reaction = get();
-        if(reaction.equals("true")) {
+        if (reaction.equals("true")) {
             JOptionPane.showMessageDialog(null, "Friend Request Sent to " + toUsername);
-        }else {
+        } else {
             JOptionPane.showMessageDialog(null, "Friend Request Failed");
         }
     }
@@ -1165,9 +1121,9 @@ public class ClientGUI implements ClientGUIInterface {
         send(globalUsername);
         send(toUsername);
         String reaction = get();
-        if(reaction.equals("true")) {
+        if (reaction.equals("true")) {
             JOptionPane.showMessageDialog(null, "Friend Request Sent to " + toUsername);
-        }else {
+        } else {
             JOptionPane.showMessageDialog(null, reaction);
         }
     }
@@ -1259,7 +1215,6 @@ public class ClientGUI implements ClientGUIInterface {
         frame.add(content);
         frame.setVisible(true);
     }
-
 
 
     public static void messagingGUI() {
