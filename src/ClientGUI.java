@@ -32,7 +32,6 @@ public class ClientGUI implements ClientGUIInterface {
     private static String currentUser;
     private static PrintWriter pw; // printWriter used to send info to the server
     private static BufferedReader bfr; // bufferedReader used to read info from the server
-    private static File DMFile; // current file of the messaging user
     private static JFrame frame;
     static String searchedString = "";
     static boolean refreshButton = false;
@@ -736,7 +735,6 @@ public class ClientGUI implements ClientGUIInterface {
 
         }
 
-
         for (int i = 0; i < requests.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
             gbc.weightx = 1.0;
@@ -1297,6 +1295,25 @@ public class ClientGUI implements ClientGUIInterface {
         begin.setAlignmentX(Component.CENTER_ALIGNMENT);
         begin.setForeground(Color.white);
         msgPanel.add(begin);
+
+
+        String mess = get();
+        while(!mess.equals("END")) {
+            Message m = Message.convertToMessage(mess);
+            String holder = m.getFromUser().getUsername();
+            holder += ": " + m.getMessage();
+            JLabel next = new JLabel(holder);
+            next.setFont(new Font("Courier New", Font.PLAIN, 12));
+            next.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+            next.setAlignmentX(Component.CENTER_ALIGNMENT);
+            if(m.getFromUser().getUsername().equals(globalUsername)) {
+                next.setBackground(Color.black);
+            } else {
+                next.setBackground(Color.green);
+            }
+            next.setForeground(Color.white);
+            msgPanel.add(next);
+        }
 
         JScrollPane scrollPane = new JScrollPane(msgPanel);
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
