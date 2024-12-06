@@ -37,6 +37,7 @@ public class ClientGUI implements ClientGUIInterface {
     static boolean stopSearch = false;
     static JPanel searchRes;
     private static JScrollPane scrPane;
+    private static JScrollPane scrPane2;
     private static String globalUsername;
     private static JPanel msgPanel;
     private static JScrollPane messScrollPane;
@@ -283,15 +284,8 @@ public class ClientGUI implements ClientGUIInterface {
         existingChatsLabel.setForeground(Color.WHITE);
 
 
-        JPanel existingChats = new JPanel();
-        existingChats.setLayout(new BoxLayout(existingChats, BoxLayout.Y_AXIS));
-        existingChats.setPreferredSize(new Dimension(380, 500));
-        existingChats.setBackground(new Color(0x667580));
-        JScrollPane scrollPane = new JScrollPane(existingChats);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        scrollPane.setViewportView(existingChats);
-        scrollPane.setBackground(new Color(0x445369));
+        JScrollPane scrollPane = getCurrentChats();
+
 
         JPanel buttonContainer = new JPanel();
         buttonContainer.setBorder(BorderFactory.createEmptyBorder(28, 0, 28, 0));
@@ -401,11 +395,11 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setFont(new Font("Courier New", Font.BOLD, 21));
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
-
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("empty");
                 frame.dispose();
+                send("empty");
                 homepage();
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
@@ -476,11 +470,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton accept = new JButton();
             accept.setText("Accept");
-            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
+            accept.setFont(new Font("Courier New", Font.PLAIN, 12));
             accept.setBorderPainted(false);
             accept.setFocusPainted(false);
             accept.setForeground(Color.black);
-            accept.setPreferredSize(new Dimension(140, 20));
+            accept.setBackground(Color.decode("#90EE90"));
+            accept.setPreferredSize(new Dimension(80, 20));
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -491,11 +486,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton reject = new JButton();
             reject.setText("Reject");
-            reject.setFont(new Font("Courier New", Font.PLAIN, 16));
+            reject.setFont(new Font("Courier New", Font.PLAIN, 12));
             reject.setBorderPainted(false);
             reject.setFocusPainted(false);
             reject.setForeground(Color.black);
-            reject.setPreferredSize(new Dimension(140, 20));
+            reject.setBackground(Color.decode("#FF474D"));
+            reject.setPreferredSize(new Dimension(80, 20));
             reject.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -508,6 +504,7 @@ public class ClientGUI implements ClientGUIInterface {
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
             buttons.add(accept, BorderLayout.WEST);
+            buttons.add(reject, BorderLayout.EAST);
 
             currReq.add(friendName, BorderLayout.WEST);
             currReq.add(buttons, BorderLayout.EAST);
@@ -564,7 +561,6 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
         frame.getContentPane().setBackground(Color.decode("#667580"));
-
         JPanel header = new JPanel();
         header.setBackground(Color.decode("#667580"));
 
@@ -651,12 +647,14 @@ public class ClientGUI implements ClientGUIInterface {
             accept.setFocusPainted(false);
             accept.setForeground(Color.black);
             accept.setPreferredSize(new Dimension(140, 20));
+
+            int finalI = i;
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     viewUser();
                     frame.dispose();
-                    profile();
+                    profile(requestNames.get(finalI));
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
                 }
@@ -988,37 +986,46 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
+
     public static JPanel refreshSearches(String user) {
         ArrayList<String> searchedUsers = new ArrayList<>();
         System.out.println(user);
         send(user);
         String potentialUsers = get();
-        while (!potentialUsers.equals("END")) {
+        while(!potentialUsers.equals("END")) {
             System.out.println(potentialUsers);
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
         }
 
 
+
+
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
 
 
+
+
         for (int i = 0; i < searchedUsers.size(); i++) {
+
+
 
 
             JLabel userName = new JLabel(searchedUsers.get(i));
             userName.setFont(new Font("Courier New", Font.PLAIN, 14));
 
 
+
+
             JButton addFriend = new JButton();
-            addFriend.setText("Add Friend");
-            addFriend.setFont(new Font("Courier New", Font.PLAIN, 14));
+            addFriend.setText("Friend");
+            addFriend.setFont(new Font("Courier New", Font.PLAIN, 10));
             addFriend.setBackground(Color.decode("#D1AD82"));
             addFriend.setForeground(Color.black);
             addFriend.setOpaque(true);
             addFriend.setFocusPainted(false);
             addFriend.setBorderPainted(false);
-            addFriend.setPreferredSize(new Dimension(130, 20));
+            addFriend.setPreferredSize(new Dimension(70, 20));
             addFriend.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -1027,21 +1034,73 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
+
+
             JButton blockUser = new JButton();
             blockUser.setText("Block");
-            blockUser.setFont(new Font("Courier New", Font.PLAIN, 14));
+            blockUser.setFont(new Font("Courier New", Font.PLAIN, 10));
             blockUser.setBackground(Color.decode("#D1AD82"));
             blockUser.setForeground(Color.black);
             blockUser.setOpaque(true);
             blockUser.setFocusPainted(false);
             blockUser.setBorderPainted(false);
-            blockUser.setPreferredSize(new Dimension(100, 20));
+            blockUser.setPreferredSize(new Dimension(70, 20));
             blockUser.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     blockUser(userName.getText());
                 }
             });
+
+
+
+            JButton viewProfile = new JButton();
+            viewProfile.setText("View");
+            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
+            viewProfile.setBackground(Color.decode("#D1AD82"));
+            viewProfile.setForeground(Color.black);
+            viewProfile.setOpaque(true);
+            viewProfile.setFocusPainted(false);
+            viewProfile.setBorderPainted(false);
+            viewProfile.setPreferredSize(new Dimension(70, 20));
+            int finalI = i;
+            viewProfile.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+
+                    //VIEW USER METHOD
+
+
+                }
+            });
+
+
+
+
+
+            viewProfile = new JButton();
+            viewProfile.setText("View");
+            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
+            viewProfile.setBackground(Color.decode("#D1AD82"));
+            viewProfile.setForeground(Color.black);
+            viewProfile.setOpaque(true);
+            viewProfile.setFocusPainted(false);
+            viewProfile.setBorderPainted(false);
+            viewProfile.setPreferredSize(new Dimension(70, 20));
+            viewProfile.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+                    frame.dispose();
+                    profile(searchedUsers.get(finalI));
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
+
+                }
+            });
+
+
 
 
             JPanel currUserPanel = new JPanel();
@@ -1051,9 +1110,14 @@ public class ClientGUI implements ClientGUIInterface {
             currUserPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
 
 
+
+
             JPanel buttons = new JPanel();
             buttons.add(addFriend, BorderLayout.WEST);
             buttons.add(blockUser, BorderLayout.EAST);
+            buttons.add(viewProfile);
+
+
 
 
             currUserPanel.add(userName, BorderLayout.WEST);
@@ -1061,19 +1125,27 @@ public class ClientGUI implements ClientGUIInterface {
             searchedResultsPanels.add(currUserPanel);
 
 
+
+
         }
+
+
 
 
         JPanel searchResults = new JPanel();
         searchResults.setLayout(new GridBagLayout());
 
 
+
+
         GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
+
 
         for (int i = 0; i < searchedResultsPanels.size(); i++) {
             gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -1082,8 +1154,136 @@ public class ClientGUI implements ClientGUIInterface {
             gbc.gridy++;
         }
 
+
         return searchResults;
     }
+
+    public static JScrollPane getCurrentChats() {
+
+
+        ArrayList<String> allCurrChats = new ArrayList<>(); //LIST OF ALL CURRENT CHAT USERNAMES
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+        allCurrChats.add("Bob");
+        allCurrChats.add("Reginald");
+        allCurrChats.add("Steve");
+
+
+
+        ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
+
+
+
+
+        for (int i = 0; i < allCurrChats.size(); i++) {
+
+
+
+
+            JLabel userName = new JLabel(allCurrChats.get(i));
+            userName.setFont(new Font("Courier New", Font.PLAIN, 14));
+
+
+
+
+            JButton enterChat = new JButton();
+            enterChat.setText("Open Chat");
+            enterChat.setFont(new Font("Courier New", Font.PLAIN, 14));
+            enterChat.setBackground(Color.decode("#D1AD82"));
+            enterChat.setForeground(Color.black);
+            enterChat.setOpaque(true);
+            enterChat.setFocusPainted(false);
+            enterChat.setBorderPainted(false);
+            enterChat.setPreferredSize(new Dimension(130, 20));
+            enterChat.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+
+                    //ADD FUNCTIONALITY TO OPEN USER'S CHAT!!!!!
+
+
+                }
+            });
+
+
+
+
+            JPanel currUserPanel = new JPanel();
+            currUserPanel.setPreferredSize(new Dimension(393, 30));
+            currUserPanel.setLayout(new BorderLayout());
+            currUserPanel.setBackground(Color.decode("#D9D9D9"));
+            currUserPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
+
+
+
+
+            currUserPanel.add(userName, BorderLayout.WEST);
+            currUserPanel.add(enterChat, BorderLayout.EAST);
+            currChatsPanels.add(currUserPanel);
+
+
+
+
+        }
+
+
+
+
+        JPanel currChats = new JPanel();
+        currChats.setLayout(new GridBagLayout());
+        currChats.setLayout(new BoxLayout(currChats, BoxLayout.Y_AXIS));
+        currChats.setPreferredSize(new Dimension(380, 500));
+        currChats.setBackground(new Color(0x445369));
+
+
+
+
+
+
+
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.weighty = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 1;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+
+        for (int i = 0; i < currChatsPanels.size(); i++) {
+            gbc.fill = GridBagConstraints.HORIZONTAL;
+            gbc.weightx = 1.0;
+            currChats.add(currChatsPanels.get(i), gbc);
+            gbc.gridy++;
+        }
+
+
+        scrPane2 = new JScrollPane(currChats);
+        scrPane2.setPreferredSize(new Dimension(393, 500));
+        scrPane2.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrPane2.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrPane2.setViewportView(currChats);
+        scrPane2.setBackground(new Color(0x445369));
+        return scrPane2;
+
+
+    }
+
 
 
     public static void addFriend(String toUsername) {
@@ -1113,9 +1313,10 @@ public class ClientGUI implements ClientGUIInterface {
         } else {
             JOptionPane.showMessageDialog(null, reaction);
         }
+        System.out.println("user blocked");
     }
 
-    public static void profile() {
+    public static void profile(String usernameLocal) {
         frame = new JFrame("Profile");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -1158,7 +1359,7 @@ public class ClientGUI implements ClientGUIInterface {
         JLabel iconLabel = new JLabel(pfp);
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JLabel usernameLabel = new JLabel("username");
+        JLabel usernameLabel = new JLabel(usernameLocal);
         usernameLabel.setBackground(new Color(0x667580));
         usernameLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 25, 0));
         usernameLabel.setFont(new Font("Courier New", Font.PLAIN, 32));
@@ -1193,6 +1394,28 @@ public class ClientGUI implements ClientGUIInterface {
         buttonContainer.add(block);
         buttonContainer.add(sendFriendRequest);
         buttonContainer.setBackground(new Color(0x445369));
+
+
+        message.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                messagingGUI();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
+            }
+        });
+
+        block.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                blockUser(usernameLabel.getText());
+                homepage();
+                frame.revalidate();
+                frame.repaint();
+            }
+        });
 
 
         content.add(iconLabel);

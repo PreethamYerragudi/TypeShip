@@ -1,5 +1,3 @@
-import java.io.*;
-
 /**
  * MessageDatabaseInterface.java
  * Interface that provides what the MessageDatabase should do
