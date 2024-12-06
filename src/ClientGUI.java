@@ -176,6 +176,8 @@ public class ClientGUI implements ClientGUIInterface {
                 } else {
                     JOptionPane.showMessageDialog(frame, "Wrong Credentials");
                 }
+                currentUser = get();
+                System.out.println(currentUser);
             }
         });
         GridBagConstraints gbc = new GridBagConstraints();
@@ -235,6 +237,8 @@ public class ClientGUI implements ClientGUIInterface {
                 } else {
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
+                currentUser = get();
+                System.out.println(currentUser);
             }
         });
         GridBagConstraints gbc = new GridBagConstraints();
@@ -297,10 +301,10 @@ public class ClientGUI implements ClientGUIInterface {
         search.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("search user");
-                    frame.dispose();
-                    friendOrBlockUsersGUI();
-                    frame.getContentPane().revalidate();
-                    frame.getContentPane().repaint();
+                frame.dispose();
+                friendOrBlockUsersGUI();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
             }
         });
         search.setFont(new Font("Courier New", Font.PLAIN, 20));
@@ -378,7 +382,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createFriendRequestsGUI() {
-
+        send(currentUser);
         frame = new JFrame("Friend Requests");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -439,10 +443,14 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
 
+        String friendReqName = get();
+        while(!friendReqName.equals("END")) {
+            requestNames.add(friendReqName);
+            friendReqName = get();
+        }
 
         JPanel reqs = new JPanel();
         reqs.setBackground(Color.decode("#667580"));
-
 
         reqs.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -664,7 +672,10 @@ public class ClientGUI implements ClientGUIInterface {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     viewUser();
+                    frame.dispose();
                     profile();
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
                 }
             });
 
@@ -703,8 +714,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createBlockedUsersListGUI() {
-
-
+        send(currentUser);
         frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -778,12 +788,16 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
+        String blocked = get();
+        while (!blocked.equals("END")) {
+            blockedNames.add(blocked);
+            blocked = get();
+        }
 
         blockedNames.add("Bob");
         blockedNames.add("John");
         blockedNames.add("Jack");
         blockedNames.add("Jill");
-
 
         int numFriendReqs = blockedNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
 
@@ -806,14 +820,14 @@ public class ClientGUI implements ClientGUIInterface {
             friendName.setForeground(Color.black);
 
 
-            JButton accept = new JButton();
-            accept.setText("Unblock");
-            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
-            accept.setBorderPainted(false);
-            accept.setFocusPainted(false);
-            accept.setForeground(Color.black);
-            accept.setPreferredSize(new Dimension(140, 20));
-            accept.addActionListener(new ActionListener() {
+            JButton unblock = new JButton();
+            unblock.setText("Unblock");
+            unblock.setFont(new Font("Courier New", Font.PLAIN, 16));
+            unblock.setBorderPainted(false);
+            unblock.setFocusPainted(false);
+            unblock.setForeground(Color.black);
+            unblock.setPreferredSize(new Dimension(140, 20));
+            unblock.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     unblockUser();
@@ -824,7 +838,7 @@ public class ClientGUI implements ClientGUIInterface {
             JPanel buttons = new JPanel();
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
-            buttons.add(accept, BorderLayout.WEST);
+            buttons.add(unblock, BorderLayout.WEST);
 
 
             currBlocked.add(friendName, BorderLayout.WEST);
@@ -856,7 +870,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void friendOrBlockUsersGUI() {
-
         frame = new JFrame("User Search");
         frame.setSize(393, 852);
         frame.setResizable(false);
