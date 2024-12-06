@@ -396,6 +396,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setOpaque(true);
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 send("empty");
                 homepage();
@@ -575,6 +576,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
