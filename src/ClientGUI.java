@@ -29,7 +29,6 @@ public class ClientGUI implements ClientGUIInterface {
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
-    private static String currentUser;
     private static PrintWriter pw; // printWriter used to send info to the server
     private static BufferedReader bfr; // bufferedReader used to read info from the server
     private static File DMFile; // current file of the messaging user
