@@ -556,7 +556,6 @@ public class ClientGUI implements ClientGUIInterface {
     public static void createFriendsListGUI() {
         send(globalUsername);
         frame = new JFrame("Friends List");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(393, 852);
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
@@ -764,6 +763,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         ArrayList<String> blockedNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
+
         String blockedName = get();
         while (!blockedName.equals("END")) {
             blockedNames.add(blockedName);
@@ -781,17 +781,6 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        String blocked = get();
-        while (!blocked.equals("END")) {
-            blockedNames.add(blocked);
-            blocked = get();
-        }
-
-        blockedNames.add("Bob");
-        blockedNames.add("John");
-        blockedNames.add("Jack");
-        blockedNames.add("Jill");
 
         int numFriendReqs = blockedNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
 
@@ -1169,8 +1158,7 @@ public class ClientGUI implements ClientGUIInterface {
         JLabel iconLabel = new JLabel(pfp);
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-
-        JLabel usernameLabel = new JLabel("Username: ");
+        JLabel usernameLabel = new JLabel("username");
         usernameLabel.setBackground(new Color(0x667580));
         usernameLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 25, 0));
         usernameLabel.setFont(new Font("Courier New", Font.PLAIN, 32));
