@@ -252,8 +252,19 @@ public class Server implements Runnable, ServerInterface {
                                 }
                             }
                             File DmFile = currUser.getDmFiles().get(dmIndex);
-                            pw.println(DmFile);
-                            pw.flush();
+                            try(BufferedReader bfr = new BufferedReader(new FileReader(DmFile))) {
+                                String message = bfr.readLine();
+                                while(message != null){
+                                    pw.println(message);
+                                    pw.flush();
+                                    message = bfr.readLine();
+                                }
+                                pw.println("END");
+                                pw.flush();
+
+                            } catch (Exception e) {
+                                e.printStackTrace();
+                            }
                             String msgAction = br.readLine();
                             if (msgAction.equals("send")) {
                                 System.out.println("send");

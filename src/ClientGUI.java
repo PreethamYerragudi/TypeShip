@@ -622,8 +622,6 @@ public class ClientGUI implements ClientGUIInterface {
         }
         JPanel reqs = new JPanel();
         reqs.setBackground(Color.decode("#667580"));
-
-
         reqs.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -632,14 +630,8 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
-
-
         ArrayList<JPanel> requests = new ArrayList<>();
-
-
         for (int i = 0; i < numFriendReqs; i++) {
-
-
             JPanel currReq = new JPanel();
             currReq.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 30));
             currReq.setLayout(new BorderLayout());
