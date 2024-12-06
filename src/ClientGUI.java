@@ -448,7 +448,6 @@ public class ClientGUI implements ClientGUIInterface {
 
         reqs.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
@@ -1067,7 +1066,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
