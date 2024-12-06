@@ -7,7 +7,6 @@
     <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ClientGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ClientGUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -135,7 +134,7 @@
       <workItem from="1733415979242" duration="188000" />
       <workItem from="1733416173853" duration="13214000" />
       <workItem from="1733504497863" duration="180000" />
-      <workItem from="1733504840647" duration="1400000" />
+      <workItem from="1733504840647" duration="1961000" />
     </task>
     <servers />
   </component>

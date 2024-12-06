@@ -400,10 +400,10 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setFont(new Font("Courier New", Font.BOLD, 21));
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
-
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
+                send("empty");
                 homepage();
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
@@ -564,7 +564,6 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setLayout(new BorderLayout()); // One column, multiple rows
         frame.getContentPane().setBackground(Color.decode("#667580"));
-
         JPanel header = new JPanel();
         header.setBackground(Color.decode("#667580"));
 
