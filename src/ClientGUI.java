@@ -42,7 +42,6 @@ public class ClientGUI implements ClientGUIInterface {
     private static JPanel msgPanel;
     private static JScrollPane messScrollPane;
 
-
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
 
@@ -398,6 +397,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setOpaque(true);
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 send("empty");
                 homepage();
@@ -578,6 +578,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
@@ -628,7 +629,6 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
         ArrayList<JPanel> requests = new ArrayList<>();
-
         for (int i = 0; i < numFriendReqs; i++) {
             JPanel currReq = new JPanel();
             currReq.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 30));
@@ -1052,6 +1052,8 @@ public class ClientGUI implements ClientGUIInterface {
                 }
             });
 
+
+
             JButton viewProfile = new JButton();
             viewProfile.setText("View");
             viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
@@ -1062,6 +1064,30 @@ public class ClientGUI implements ClientGUIInterface {
             viewProfile.setBorderPainted(false);
             viewProfile.setPreferredSize(new Dimension(70, 20));
             int finalI = i;
+            viewProfile.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+
+                    //VIEW USER METHOD
+
+
+                }
+            });
+
+
+
+
+
+            viewProfile = new JButton();
+            viewProfile.setText("View");
+            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
+            viewProfile.setBackground(Color.decode("#D1AD82"));
+            viewProfile.setForeground(Color.black);
+            viewProfile.setOpaque(true);
+            viewProfile.setFocusPainted(false);
+            viewProfile.setBorderPainted(false);
+            viewProfile.setPreferredSize(new Dimension(70, 20));
             viewProfile.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
