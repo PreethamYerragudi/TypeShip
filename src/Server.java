@@ -185,10 +185,14 @@ public class Server implements Runnable, ServerInterface {
                     pw.println("END");
                     pw.flush();
                 } else if (action.equals("blocking user")) {
-                    User block = userDatabase.findUser(br.readLine());
-                    User currUser = userDatabase.findUser(br.readLine());
+                    String currUsername = br.readLine();
+                    while (currUsername == null) {currUsername = br.readLine();}
+                    String blockedUsername = br.readLine();
+                    while (blockedUsername == null) {blockedUsername = br.readLine();}
+                    User block = userDatabase.findUser(blockedUsername);
+                    User currUser = userDatabase.findUser(currUsername);
                     if (block == null) {
-                        pw.println("false-User does not exist");
+                        pw.println("User does not exist");
                         pw.flush();
                     } else {
                         boolean passed = currUser.addBlockedUser(block);
