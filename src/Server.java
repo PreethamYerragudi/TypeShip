@@ -228,6 +228,18 @@ public class Server implements Runnable, ServerInterface {
                     }
                     pw.println("END");
                     pw.flush();
+                    String newChoice = br.readLine();
+                    while(newChoice == null) {newChoice = br.readLine();}
+                    if (!newChoice.equals("empty")) {
+                        if (newChoice.equals("unblock")) {
+                            String blockedName = br.readLine();
+                            while (blockedName == null) {blockedName = br.readLine();}
+                            User blockedUser = userDatabase.findUser(blockedName);
+                            currUser.removeBlockedUser(blockedUser);
+                            userDatabase.replaceUser(currUser.getUsername(), currUser);
+                            userDatabase.replaceUser(blockedUser.getUsername(), blockedUser);
+                        }
+                    }
                 } else if (action.equals("chat with users")) {
                     User currUser = new User();
                     String chatAction = br.readLine();
