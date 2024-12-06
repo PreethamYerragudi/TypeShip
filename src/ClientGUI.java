@@ -37,10 +37,10 @@ public class ClientGUI implements ClientGUIInterface {
     static boolean stopSearch = false;
     static JPanel searchRes;
     private static JScrollPane scrPane;
+    private static JScrollPane scrPane2;
     private static String globalUsername;
     private static JPanel msgPanel;
     private static JScrollPane messScrollPane;
-    private static JScrollPane scrPane2;
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
 
@@ -283,10 +283,7 @@ public class ClientGUI implements ClientGUIInterface {
         existingChatsLabel.setForeground(Color.WHITE);
 
 
-        JPanel existingChats = new JPanel();
-        existingChats.setLayout(new BoxLayout(existingChats, BoxLayout.Y_AXIS));
-        existingChats.setPreferredSize(new Dimension(380, 500));
-        existingChats.setBackground(new Color(0x667580));
+
         JScrollPane scrollPane = getCurrentChats();
 
         JPanel buttonContainer = new JPanel();
@@ -471,11 +468,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton accept = new JButton();
             accept.setText("Accept");
-            accept.setFont(new Font("Courier New", Font.PLAIN, 16));
+            accept.setFont(new Font("Courier New", Font.PLAIN, 12));
             accept.setBorderPainted(false);
             accept.setFocusPainted(false);
             accept.setForeground(Color.black);
-            accept.setPreferredSize(new Dimension(140, 20));
+            accept.setBackground(Color.decode("#90EE90"));
+            accept.setPreferredSize(new Dimension(80, 20));
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -485,11 +483,12 @@ public class ClientGUI implements ClientGUIInterface {
 
             JButton reject = new JButton();
             reject.setText("Reject");
-            reject.setFont(new Font("Courier New", Font.PLAIN, 16));
+            reject.setFont(new Font("Courier New", Font.PLAIN, 12));
             reject.setBorderPainted(false);
             reject.setFocusPainted(false);
             reject.setForeground(Color.black);
-            reject.setPreferredSize(new Dimension(140, 20));
+            reject.setBackground(Color.decode("#FF474D"));
+            reject.setPreferredSize(new Dimension(80, 20));
             reject.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -502,6 +501,7 @@ public class ClientGUI implements ClientGUIInterface {
             buttons.setLayout(new BorderLayout());
             buttons.setBackground(Color.decode("#D1AD82"));
             buttons.add(accept, BorderLayout.WEST);
+            buttons.add(reject, BorderLayout.EAST);
 
             currReq.add(friendName, BorderLayout.WEST);
             currReq.add(buttons, BorderLayout.EAST);
@@ -714,6 +714,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
@@ -797,7 +798,7 @@ public class ClientGUI implements ClientGUIInterface {
             unblock.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    unblockUser();
+                    unblockUser(friendName.getText());
                 }
             });
 
@@ -831,8 +832,16 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static void unblockUser() {
+    public static void unblockUser(String blockedName) {
         System.out.println("unblock user pressed");
+        send("unblock");
+        send(blockedName);
+        JOptionPane.showMessageDialog(frame, blockedName + " was unblocked!",
+                "Unblocked!", JOptionPane.INFORMATION_MESSAGE);
+        frame.dispose();
+        homepage();
+        frame.getContentPane().revalidate();
+        frame.getContentPane().repaint();
     }
 
 
@@ -971,6 +980,7 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
+
     public static JPanel refreshSearches(String user) {
         ArrayList<String> searchedUsers = new ArrayList<>();
         System.out.println(user);
@@ -1037,6 +1047,30 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
             JButton viewProfile = new JButton();
+            viewProfile.setText("View");
+            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
+            viewProfile.setBackground(Color.decode("#D1AD82"));
+            viewProfile.setForeground(Color.black);
+            viewProfile.setOpaque(true);
+            viewProfile.setFocusPainted(false);
+            viewProfile.setBorderPainted(false);
+            viewProfile.setPreferredSize(new Dimension(70, 20));
+            viewProfile.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+
+                    //VIEW USER METHOD
+
+
+                }
+            });
+
+
+
+
+
+            viewProfile = new JButton();
             viewProfile.setText("View");
             viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
             viewProfile.setBackground(Color.decode("#D1AD82"));
@@ -1136,10 +1170,6 @@ public class ClientGUI implements ClientGUIInterface {
         allCurrChats.add("Bob");
         allCurrChats.add("Reginald");
         allCurrChats.add("Steve");
-
-
-
-
 
 
         ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
@@ -1267,7 +1297,7 @@ public class ClientGUI implements ClientGUIInterface {
         send(toUsername);
         String reaction = get();
         if (reaction.equals("true")) {
-            JOptionPane.showMessageDialog(null, "Friend Request Sent to " + toUsername);
+            JOptionPane.showMessageDialog(null, "Blocked " + toUsername);
         } else {
             JOptionPane.showMessageDialog(null, reaction);
         }

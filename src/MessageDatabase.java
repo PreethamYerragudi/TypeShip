@@ -243,7 +243,7 @@ public class MessageDatabase implements
 
         try (PrintWriter pw = new PrintWriter(new FileWriter(filesPerUserChatIn, true))) {
             //continues if chat with User username does not already exist
-            String[] chatArray = chatArrayList.getFirst().split(",");
+            String[] chatArray = chatArrayList.get(0).split(","); //chatArrayList.getFirst().split(",");
             String currentUser = chatArray[0];
 
             //writes new chat info into chats txt

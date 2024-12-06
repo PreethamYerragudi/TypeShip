@@ -1,7 +1,5 @@
 // import statements here (if any)
 
-import java.util.Objects;
-
 /**
  * Message Interface
  * <p>
