@@ -215,7 +215,7 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("see blocked")) {
                     String username = br.readLine();
-                    System.out.println(username);
+                    while (username == null) {username = br.readLine();}
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> blocked = currUser.getBlocked();
                     ArrayList<String> blockedUsernames = new ArrayList<>();
