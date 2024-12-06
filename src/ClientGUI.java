@@ -38,6 +38,8 @@ public class ClientGUI implements ClientGUIInterface {
     static JPanel searchRes;
     private static JScrollPane scrPane;
     private static String globalUsername;
+    private static JPanel msgPanel;
+    private static JScrollPane messScrollPane;
 
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
@@ -1219,7 +1221,7 @@ public class ClientGUI implements ClientGUIInterface {
         msgHeader(frame);
 
         //CONTENT/TXT MSG JPanel
-        JPanel msgPanel = new JPanel();
+        msgPanel = new JPanel();
         msgPanel.setSize(frame.getContentPane().getSize());
         BoxLayout boxLayout = new BoxLayout(msgPanel, BoxLayout.Y_AXIS);
         msgPanel.setLayout(boxLayout);
@@ -1234,7 +1236,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         String mess = get();
-        while(!mess.equals("END")) {
+        while (!mess.equals("END")) {
             Message m = Message.convertToMessage(mess);
             String holder = m.getFromUser().getUsername();
             holder += ": " + m.getMessage();
@@ -1242,21 +1244,22 @@ public class ClientGUI implements ClientGUIInterface {
             next.setFont(new Font("Courier New", Font.PLAIN, 12));
             next.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
             next.setAlignmentX(Component.CENTER_ALIGNMENT);
-            if(m.getFromUser().getUsername().equals(globalUsername)) {
+            if (m.getFromUser().getUsername().equals(globalUsername)) {
                 next.setBackground(Color.black);
             } else {
                 next.setBackground(Color.green);
             }
             next.setForeground(Color.white);
             msgPanel.add(next);
+            mess = get();
         }
 
-        JScrollPane scrollPane = new JScrollPane(msgPanel);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        scrollPane.setBackground(new Color(0x445369));
+        messScrollPane = new JScrollPane(msgPanel);
+        messScrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        messScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        messScrollPane.setBackground(new Color(0x445369));
 
-        frame.getContentPane().add(scrollPane, BorderLayout.CENTER);
+        frame.getContentPane().add(messScrollPane, BorderLayout.CENTER);
 
         //FOOTER JPanel
         JPanel footer = new JPanel();
@@ -1315,7 +1318,7 @@ public class ClientGUI implements ClientGUIInterface {
                 txt.setOpaque(true);
                 msgPanel.add(txt);
 
-                scrollPane.updateUI();
+                messScrollPane.updateUI();
 
                 pw.println("send");
                 pw.flush();
@@ -1404,26 +1407,34 @@ public class ClientGUI implements ClientGUIInterface {
         refresh.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 //add code to reset the messaging file
-                /*
-                 * BufferedReader reader = new BufferedReader(new FileReader(DMFile));
-                 * ArrayList<String> messages = new ArrayList<String>();
-                 * String mess = reader.nextLine();
-                 * while(mess != null) {
-                 * messages.add(mess);
-                 * mess = reader.nextLine();
-                 * }
-                 * //add editing to message in here so that sensitive information is removed and
-                 * message can be displayed
-                 *
-                 * msgPanel.removeAll();
-                 * msgPanel.revalidate(); //unsure what this does
-                 *
-                 * for(String m : messages) {
-                 * JPanel lab = new JPanel();
-                 * JLabel txt = new JLabel(m);
-                 *
-                 * }
-                 * */
+                pw.println("refresh");
+                ArrayList<Message> messages = new ArrayList<Message>();
+                String mess = get();
+                while(!mess.equals("END")) {
+                    Message m = Message.convertToMessage(mess);
+                    messages.add(m);
+                    mess = get();
+                }
+
+                msgPanel.removeAll(); //clear message panel
+
+                for (Message m : messages) {
+                    String text = m.getFromUser().getUsername();
+                    text += ": " + m.getMessage();
+                    JLabel txt = new JLabel(text);
+                    txt.setFont(new Font("Courier New", Font.PLAIN, 12));
+                    txt.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+                    txt.setAlignmentX(Component.CENTER_ALIGNMENT);
+                    if (m.getFromUser().getUsername().equals(globalUsername)) {
+                        txt.setBackground(Color.black);
+                    } else {
+                        txt.setBackground(Color.green);
+                    }
+                    txt.setForeground(Color.white);
+                    msgPanel.add(txt);
+                }
+
+                messScrollPane.updateUI();
             }
         });
 
