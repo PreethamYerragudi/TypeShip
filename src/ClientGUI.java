@@ -404,6 +404,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
@@ -581,6 +582,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
