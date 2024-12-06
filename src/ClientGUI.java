@@ -1179,7 +1179,6 @@ public class ClientGUI implements ClientGUIInterface {
                 @Override
                 public void actionPerformed(ActionEvent e) {
 
-
                     //ADD FUNCTIONALITY TO OPEN USER'S CHAT!!!!!
 
 
