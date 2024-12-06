@@ -42,6 +42,7 @@ public class ClientGUI implements ClientGUIInterface {
     private static JPanel msgPanel;
     private static JScrollPane messScrollPane;
 
+
     public static void main(String[] args) {
         try (Socket socket = new Socket("localhost", 4000)) {
 
@@ -627,6 +628,7 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.fill = GridBagConstraints.HORIZONTAL;
         int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
         ArrayList<JPanel> requests = new ArrayList<>();
+
         for (int i = 0; i < numFriendReqs; i++) {
             JPanel currReq = new JPanel();
             currReq.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 30));
@@ -645,12 +647,14 @@ public class ClientGUI implements ClientGUIInterface {
             accept.setFocusPainted(false);
             accept.setForeground(Color.black);
             accept.setPreferredSize(new Dimension(140, 20));
+
+            int finalI = i;
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     viewUser();
                     frame.dispose();
-                    profile();
+                    profile(requestNames.get(finalI));
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
                 }
@@ -1048,8 +1052,6 @@ public class ClientGUI implements ClientGUIInterface {
                 }
             });
 
-
-
             JButton viewProfile = new JButton();
             viewProfile.setText("View");
             viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
@@ -1059,13 +1061,15 @@ public class ClientGUI implements ClientGUIInterface {
             viewProfile.setFocusPainted(false);
             viewProfile.setBorderPainted(false);
             viewProfile.setPreferredSize(new Dimension(70, 20));
+            int finalI = i;
             viewProfile.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
 
-
-                    //VIEW USER METHOD
-
+                    frame.dispose();
+                    profile(searchedUsers.get(finalI));
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
 
                 }
             });
@@ -1283,9 +1287,10 @@ public class ClientGUI implements ClientGUIInterface {
         } else {
             JOptionPane.showMessageDialog(null, reaction);
         }
+        System.out.println("user blocked");
     }
 
-    public static void profile() {
+    public static void profile(String usernameLocal) {
         frame = new JFrame("Profile");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -1328,7 +1333,7 @@ public class ClientGUI implements ClientGUIInterface {
         JLabel iconLabel = new JLabel(pfp);
         iconLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JLabel usernameLabel = new JLabel("username");
+        JLabel usernameLabel = new JLabel(usernameLocal);
         usernameLabel.setBackground(new Color(0x667580));
         usernameLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 25, 0));
         usernameLabel.setFont(new Font("Courier New", Font.PLAIN, 32));
@@ -1363,6 +1368,28 @@ public class ClientGUI implements ClientGUIInterface {
         buttonContainer.add(block);
         buttonContainer.add(sendFriendRequest);
         buttonContainer.setBackground(new Color(0x445369));
+
+
+        message.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                messagingGUI();
+                frame.getContentPane().revalidate();
+                frame.getContentPane().repaint();
+            }
+        });
+
+        block.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                frame.dispose();
+                blockUser(usernameLabel.getText());
+                homepage();
+                frame.revalidate();
+                frame.repaint();
+            }
+        });
 
 
         content.add(iconLabel);
