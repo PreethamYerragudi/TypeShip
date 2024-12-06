@@ -383,7 +383,7 @@ public class ClientGUI implements ClientGUIInterface {
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
                 send("see friend requests");
-                send(globalUsername);
+
                 createFriendRequestsGUI();
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
@@ -407,7 +407,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createFriendRequestsGUI() {
-
+        send(globalUsername);
         frame = new JFrame("Friend Requests");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -671,8 +671,6 @@ public class ClientGUI implements ClientGUIInterface {
         }
         JPanel reqs = new JPanel();
         reqs.setBackground(Color.decode("#667580"));
-
-
         reqs.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -682,14 +680,8 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
         int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
-
-
         ArrayList<JPanel> requests = new ArrayList<>();
-
-
         for (int i = 0; i < numFriendReqs; i++) {
-
-
             JPanel currReq = new JPanel();
             currReq.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 30));
             currReq.setLayout(new BorderLayout());
