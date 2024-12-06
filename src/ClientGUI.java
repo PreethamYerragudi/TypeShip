@@ -29,7 +29,6 @@ public class ClientGUI implements ClientGUIInterface {
     static JButton delete; // a button to signal that the user wishes to delete the message
     static JButton send; // a button to signal that the user wishes to send a message
     static JTextField messageText; // a text field where the user enters text for a message
-    private static String currentUser;
     private static PrintWriter pw; // printWriter used to send info to the server
     private static BufferedReader bfr; // bufferedReader used to read info from the server
     private static File DMFile; // current file of the messaging user
@@ -177,8 +176,6 @@ public class ClientGUI implements ClientGUIInterface {
                 } else {
                     JOptionPane.showMessageDialog(frame, "Wrong Credentials");
                 }
-                currentUser = get();
-                System.out.println(currentUser);
             }
         });
         GridBagConstraints gbc = new GridBagConstraints();
@@ -239,8 +236,6 @@ public class ClientGUI implements ClientGUIInterface {
                 }else{
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
-                currentUser = get();
-                System.out.println(currentUser);
             }
         });
         GridBagConstraints gbc = new GridBagConstraints();
@@ -411,7 +406,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createFriendRequestsGUI() {
-        send(currentUser);
         frame = new JFrame("Friend Requests");
         frame.setSize(393, 852);
         frame.setResizable(false);
@@ -757,7 +751,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     public static void createBlockedUsersListGUI() {
-        send(currentUser);
         frame = new JFrame("Blocked List");
         frame.setSize(393, 852);
         frame.setResizable(false);
