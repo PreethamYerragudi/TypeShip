@@ -719,6 +719,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                send("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
@@ -802,7 +803,7 @@ public class ClientGUI implements ClientGUIInterface {
             unblock.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    unblockUser();
+                    unblockUser(friendName.getText());
                 }
             });
 
@@ -836,8 +837,16 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static void unblockUser() {
+    public static void unblockUser(String blockedName) {
         System.out.println("unblock user pressed");
+        send("unblock");
+        send(blockedName);
+        JOptionPane.showMessageDialog(frame, blockedName + " was unblocked!",
+                "Unblocked!", JOptionPane.INFORMATION_MESSAGE);
+        frame.dispose();
+        homepage();
+        frame.getContentPane().revalidate();
+        frame.getContentPane().repaint();
     }
 
 
@@ -1097,7 +1106,7 @@ public class ClientGUI implements ClientGUIInterface {
         send(toUsername);
         String reaction = get();
         if (reaction.equals("true")) {
-            JOptionPane.showMessageDialog(null, "Friend Request Sent to " + toUsername);
+            JOptionPane.showMessageDialog(null, "Blocked " + toUsername);
         } else {
             JOptionPane.showMessageDialog(null, reaction);
         }
