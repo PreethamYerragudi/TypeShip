@@ -1025,7 +1025,7 @@ public class ClientGUI implements ClientGUIInterface {
             addFriend.setOpaque(true);
             addFriend.setFocusPainted(false);
             addFriend.setBorderPainted(false);
-            addFriend.setPreferredSize(new Dimension(70, 20));
+            addFriend.setPreferredSize(new Dimension(80, 20));
             addFriend.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -1044,7 +1044,7 @@ public class ClientGUI implements ClientGUIInterface {
             blockUser.setOpaque(true);
             blockUser.setFocusPainted(false);
             blockUser.setBorderPainted(false);
-            blockUser.setPreferredSize(new Dimension(70, 20));
+            blockUser.setPreferredSize(new Dimension(75, 20));
             blockUser.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
@@ -1062,7 +1062,7 @@ public class ClientGUI implements ClientGUIInterface {
             viewProfile.setOpaque(true);
             viewProfile.setFocusPainted(false);
             viewProfile.setBorderPainted(false);
-            viewProfile.setPreferredSize(new Dimension(70, 20));
+            viewProfile.setPreferredSize(new Dimension(75, 20));
             int finalI = i;
             viewProfile.addActionListener(new ActionListener() {
                 @Override
@@ -1070,28 +1070,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
                     //VIEW USER METHOD
-
-
-                }
-            });
-
-
-
-
-
-            viewProfile = new JButton();
-            viewProfile.setText("View");
-            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
-            viewProfile.setBackground(Color.decode("#D1AD82"));
-            viewProfile.setForeground(Color.black);
-            viewProfile.setOpaque(true);
-            viewProfile.setFocusPainted(false);
-            viewProfile.setBorderPainted(false);
-            viewProfile.setPreferredSize(new Dimension(70, 20));
-            viewProfile.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-
                     frame.dispose();
                     profile(searchedUsers.get(finalI));
                     frame.getContentPane().revalidate();
@@ -1100,31 +1078,20 @@ public class ClientGUI implements ClientGUIInterface {
                 }
             });
 
-
-
-
             JPanel currUserPanel = new JPanel();
             currUserPanel.setPreferredSize(new Dimension(393, 30));
             currUserPanel.setLayout(new BorderLayout());
             currUserPanel.setBackground(Color.decode("#D9D9D9"));
             currUserPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
 
-
-
-
             JPanel buttons = new JPanel();
             buttons.add(addFriend, BorderLayout.WEST);
-            buttons.add(blockUser, BorderLayout.EAST);
-            buttons.add(viewProfile);
-
-
-
+            buttons.add(blockUser, BorderLayout.CENTER);
+            buttons.add(viewProfile, BorderLayout.EAST);
 
             currUserPanel.add(userName, BorderLayout.WEST);
             currUserPanel.add(buttons, BorderLayout.EAST);
             searchedResultsPanels.add(currUserPanel);
-
-
 
 
         }
