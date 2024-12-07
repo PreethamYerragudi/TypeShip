@@ -328,7 +328,7 @@ public class Server implements Runnable, ServerInterface {
                     while (!chatAct.equals("empty")) {
                         if (chatAct.equals("delete")) {
                             Message m = new TextMessage(br.readLine(), currUser, toUser);
-                            boolean success = currUser.deleteMessage(m); //potentially send back so as to display successful JOP?
+                            boolean success = currUser.deleteMessage(m);
                             pw.println(success);
                             pw.flush();
                         } else if (chatAct.equals("send")) {

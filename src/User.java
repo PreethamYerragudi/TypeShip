@@ -294,7 +294,8 @@ public class User implements UserInterface, Serializable {
         }
         try (PrintWriter pw = new PrintWriter(new FileWriter(f))) { // overwrites what is already in the file
             for (Message m : messages) {
-                pw.print(m);
+                pw.println(m);
+                pw.flush();
             }
         } catch (IOException e) {
             e.printStackTrace();
