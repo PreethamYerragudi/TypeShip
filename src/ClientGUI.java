@@ -1182,11 +1182,14 @@ public class ClientGUI implements ClientGUIInterface {
             enterChat.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-
-
                     //ADD FUNCTIONALITY TO OPEN USER'S CHAT!!!!!
-
-
+                    frame.dispose();
+                    send("chat with users");
+                    send(globalUsername);
+                    send(userName.getText());
+                    messagingGUI(userName.getText());
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
                 }
             });
 
