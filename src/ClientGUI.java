@@ -992,29 +992,21 @@ public class ClientGUI implements ClientGUIInterface {
         System.out.println(user);
         send(user);
         String potentialUsers = get();
-        while(!potentialUsers.equals("END")) {
+        while (!potentialUsers.equals("END")) {
             System.out.println(potentialUsers);
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
         }
 
 
-
-
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
-
-
 
 
         for (int i = 0; i < searchedUsers.size(); i++) {
 
 
-
-
             JLabel userName = new JLabel(searchedUsers.get(i));
             userName.setFont(new Font("Courier New", Font.PLAIN, 14));
-
-
 
 
             JButton addFriend = new JButton();
@@ -1034,8 +1026,6 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
-
-
             JButton blockUser = new JButton();
             blockUser.setText("Block");
             blockUser.setFont(new Font("Courier New", Font.PLAIN, 10));
@@ -1051,7 +1041,6 @@ public class ClientGUI implements ClientGUIInterface {
                     blockUser(userName.getText());
                 }
             });
-
 
 
             JButton viewProfile = new JButton();
@@ -1076,9 +1065,6 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
-
-
-
             viewProfile = new JButton();
             viewProfile.setText("View");
             viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
@@ -1101,15 +1087,11 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
-
-
             JPanel currUserPanel = new JPanel();
             currUserPanel.setPreferredSize(new Dimension(393, 30));
             currUserPanel.setLayout(new BorderLayout());
             currUserPanel.setBackground(Color.decode("#D9D9D9"));
             currUserPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
-
-
 
 
             JPanel buttons = new JPanel();
@@ -1118,28 +1100,19 @@ public class ClientGUI implements ClientGUIInterface {
             buttons.add(viewProfile);
 
 
-
-
             currUserPanel.add(userName, BorderLayout.WEST);
             currUserPanel.add(buttons, BorderLayout.EAST);
             searchedResultsPanels.add(currUserPanel);
 
 
-
-
         }
-
-
 
 
         JPanel searchResults = new JPanel();
         searchResults.setLayout(new GridBagLayout());
 
 
-
-
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.weighty = 0;
         gbc.gridy = 0;
@@ -1182,21 +1155,14 @@ public class ClientGUI implements ClientGUIInterface {
         allCurrChats.add("Steve");
 
 
-
         ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
-
-
 
 
         for (int i = 0; i < allCurrChats.size(); i++) {
 
 
-
-
             JLabel userName = new JLabel(allCurrChats.get(i));
             userName.setFont(new Font("Courier New", Font.PLAIN, 14));
-
-
 
 
             JButton enterChat = new JButton();
@@ -1220,8 +1186,6 @@ public class ClientGUI implements ClientGUIInterface {
             });
 
 
-
-
             JPanel currUserPanel = new JPanel();
             currUserPanel.setPreferredSize(new Dimension(393, 30));
             currUserPanel.setLayout(new BorderLayout());
@@ -1229,18 +1193,12 @@ public class ClientGUI implements ClientGUIInterface {
             currUserPanel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 40));
 
 
-
-
             currUserPanel.add(userName, BorderLayout.WEST);
             currUserPanel.add(enterChat, BorderLayout.EAST);
             currChatsPanels.add(currUserPanel);
 
 
-
-
         }
-
-
 
 
         JPanel currChats = new JPanel();
@@ -1248,12 +1206,6 @@ public class ClientGUI implements ClientGUIInterface {
         currChats.setLayout(new BoxLayout(currChats, BoxLayout.Y_AXIS));
         currChats.setPreferredSize(new Dimension(380, 500));
         currChats.setBackground(new Color(0x445369));
-
-
-
-
-
-
 
 
         GridBagConstraints gbc = new GridBagConstraints();
@@ -1283,7 +1235,6 @@ public class ClientGUI implements ClientGUIInterface {
 
 
     }
-
 
 
     public static void addFriend(String toUsername) {
@@ -1400,6 +1351,9 @@ public class ClientGUI implements ClientGUIInterface {
             @Override
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
+                send("chat with users");
+                send(globalUsername);
+                send(usernameLocal);
                 messagingGUI();
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
@@ -1508,6 +1462,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                pw.println("empty");
                 frame.dispose();
                 homepage();
                 frame.getContentPane().revalidate();
@@ -1523,6 +1478,14 @@ public class ClientGUI implements ClientGUIInterface {
                 pw.println(message);
                 pw.flush();
                 messageText.setText("");
+                boolean success = Boolean.parseBoolean(get());
+                if (success) {
+                    JOptionPane.showMessageDialog(null, "Message deleted successfully!",
+                            "Success", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error encountered when deleting message",
+                            "Error", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
 
@@ -1546,6 +1509,14 @@ public class ClientGUI implements ClientGUIInterface {
                 pw.println(message);
                 pw.flush();
                 messageText.setText("");
+                boolean success = Boolean.parseBoolean(get());
+                if (success) {
+                    JOptionPane.showMessageDialog(null, "Message sent successfully!",
+                            "Success", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Error encountered when sending message",
+                            "Error", JOptionPane.ERROR_MESSAGE);
+                }
             }
         });
     }
@@ -1629,9 +1600,10 @@ public class ClientGUI implements ClientGUIInterface {
             public void actionPerformed(ActionEvent e) {
                 //add code to reset the messaging file
                 pw.println("refresh");
+                pw.flush();
                 ArrayList<Message> messages = new ArrayList<Message>();
                 String mess = get();
-                while(!mess.equals("END")) {
+                while (!mess.equals("END")) {
                     Message m = Message.convertToMessage(mess);
                     messages.add(m);
                     mess = get();

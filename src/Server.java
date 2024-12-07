@@ -50,7 +50,7 @@ public class Server implements Runnable, ServerInterface {
         try (BufferedReader br = new BufferedReader(new InputStreamReader(client.getInputStream()));
              PrintWriter pw = new PrintWriter(new OutputStreamWriter(client.getOutputStream()))) {
             String choice = br.readLine();
-            while(choice == null) {
+            while (choice == null) {
                 choice = br.readLine();
             }
             boolean logIn = Boolean.parseBoolean(choice);
@@ -58,9 +58,13 @@ public class Server implements Runnable, ServerInterface {
                 System.out.println("Logging in");
                 while (true) {
                     String username = br.readLine();
-                    while(username == null) {username = br.readLine();}
+                    while (username == null) {
+                        username = br.readLine();
+                    }
                     String password = br.readLine();
-                    while(password == null) {password = br.readLine();}
+                    while (password == null) {
+                        password = br.readLine();
+                    }
                     user = userDatabase.findUser(username);
                     if (user == null) {
                         pw.println("false");
@@ -86,9 +90,13 @@ public class Server implements Runnable, ServerInterface {
                 String password;
                 while (true) {
                     username = br.readLine();
-                    while(username == null) {username = br.readLine();}
+                    while (username == null) {
+                        username = br.readLine();
+                    }
                     password = br.readLine();
-                    while(password == null) {password = br.readLine();}
+                    while (password == null) {
+                        password = br.readLine();
+                    }
                     if (userDatabase.findUser(username) != null || username == null || username.equals("")) {
                         pw.println("false");
                         pw.flush();
@@ -107,12 +115,18 @@ public class Server implements Runnable, ServerInterface {
             while (true) {
                 String action = br.readLine();
                 System.out.println(action);
-                while(action == null) {action = br.readLine();}
+                while (action == null) {
+                    action = br.readLine();
+                }
                 if (action.equals("friend request")) {
                     String fromUsername = br.readLine();
-                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    while (fromUsername == null) {
+                        fromUsername = br.readLine();
+                    }
                     String toUsername = br.readLine();
-                    while (toUsername == null) {toUsername = br.readLine();}
+                    while (toUsername == null) {
+                        toUsername = br.readLine();
+                    }
                     User fromUser = userDatabase.findUser(fromUsername);
                     User toUser = userDatabase.findUser(toUsername);
                     if (toUser == null) {
@@ -131,9 +145,11 @@ public class Server implements Runnable, ServerInterface {
                 } else if (action.equals("search user")) {
                     System.out.println("Searching user");
                     String searchedString = br.readLine();
-                    while(searchedString == null) {searchedString = br.readLine();}
-                    for(User u: userDatabase.getAllUsers()){
-                        if(u.getUsername().contains(searchedString)){
+                    while (searchedString == null) {
+                        searchedString = br.readLine();
+                    }
+                    for (User u : userDatabase.getAllUsers()) {
+                        if (u.getUsername().contains(searchedString)) {
                             pw.println(u.getUsername());
                             pw.flush();
                         }
@@ -142,7 +158,9 @@ public class Server implements Runnable, ServerInterface {
                     pw.flush();
                 } else if (action.equals("see friend requests")) {
                     String fromUsername = br.readLine();
-                    while (fromUsername == null) {fromUsername = br.readLine();}
+                    while (fromUsername == null) {
+                        fromUsername = br.readLine();
+                    }
                     User currUser = userDatabase.findUser(fromUsername);
                     System.out.println("See friend requests" + currUser);
                     ArrayList<User> friendReqs = currUser.getFriendRequests();
@@ -158,25 +176,33 @@ public class Server implements Runnable, ServerInterface {
                     pw.println("END");
                     pw.flush();
                     String newChoice = br.readLine();
-                    while(newChoice == null) {newChoice = br.readLine();}
+                    while (newChoice == null) {
+                        newChoice = br.readLine();
+                    }
                     if (!newChoice.equals("empty")) {
-                        if(newChoice.equals("accept")){
+                        if (newChoice.equals("accept")) {
                             String friendName = br.readLine();
-                            while (friendName == null) {friendName = br.readLine();}
+                            while (friendName == null) {
+                                friendName = br.readLine();
+                            }
                             User friend = userDatabase.findUser(friendName);
                             currUser.addFriend(friend);
                             userDatabase.replaceUser(currUser.getUsername(), currUser);
                             userDatabase.replaceUser(friend.getUsername(), friend);
-                        }else{
+                        } else {
                             String friendName = br.readLine();
-                            while (friendName == null) {friendName = br.readLine();}
+                            while (friendName == null) {
+                                friendName = br.readLine();
+                            }
                             currUser.removeFriendRequest(friendName);
                             userDatabase.replaceUser(currUser.getUsername(), currUser);
                         }
                     }
                 } else if (action.equals("see friends")) {
                     String username = br.readLine();
-                    while (username == null) {username = br.readLine();}
+                    while (username == null) {
+                        username = br.readLine();
+                    }
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> friends = currUser.getFriends();
                     ArrayList<String> friendsUsernames = new ArrayList<>();
@@ -191,9 +217,13 @@ public class Server implements Runnable, ServerInterface {
                     pw.flush();
                 } else if (action.equals("blocking user")) {
                     String currUsername = br.readLine();
-                    while (currUsername == null) {currUsername = br.readLine();}
+                    while (currUsername == null) {
+                        currUsername = br.readLine();
+                    }
                     String blockedUsername = br.readLine();
-                    while (blockedUsername == null) {blockedUsername = br.readLine();}
+                    while (blockedUsername == null) {
+                        blockedUsername = br.readLine();
+                    }
                     User block = userDatabase.findUser(blockedUsername);
                     User currUser = userDatabase.findUser(currUsername);
                     if (block == null) {
@@ -215,7 +245,9 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("see blocked")) {
                     String username = br.readLine();
-                    while (username == null) {username = br.readLine();}
+                    while (username == null) {
+                        username = br.readLine();
+                    }
                     User currUser = userDatabase.findUser(username);
                     ArrayList<User> blocked = currUser.getBlocked();
                     ArrayList<String> blockedUsernames = new ArrayList<>();
@@ -229,11 +261,15 @@ public class Server implements Runnable, ServerInterface {
                     pw.println("END");
                     pw.flush();
                     String newChoice = br.readLine();
-                    while(newChoice == null) {newChoice = br.readLine();}
+                    while (newChoice == null) {
+                        newChoice = br.readLine();
+                    }
                     if (!newChoice.equals("empty")) {
                         if (newChoice.equals("unblock")) {
                             String blockedName = br.readLine();
-                            while (blockedName == null) {blockedName = br.readLine();}
+                            while (blockedName == null) {
+                                blockedName = br.readLine();
+                            }
                             User blockedUser = userDatabase.findUser(blockedName);
                             currUser.removeBlockedUser(blockedUser);
                             userDatabase.replaceUser(currUser.getUsername(), currUser);
@@ -241,80 +277,129 @@ public class Server implements Runnable, ServerInterface {
                         }
                     }
                 } else if (action.equals("chat with users")) {
-                    User currUser = new User();
-                    String chatAction = br.readLine();
+
+                    User currUser = userDatabase.findUser(br.readLine());
+                    User toUser = userDatabase.findUser(br.readLine());
+
+                    String chatAction = MessageDatabase.findChat(currUser, toUser);
                     System.out.println(chatAction);
-                    if (chatAction.equals("message existing user")) { //change phrase to actual phrase
-                        currUser = userDatabase.findUser(br.readLine());
-                        ArrayList<User> chattingWith = currUser.getPeopleDming();
-                        for (User s : chattingWith) {
-                            pw.println(s.getUsername());
-                        }
-                        pw.println("END");
-                        pw.flush();
 
-                        if (br.readLine().equals("chat with")) {
-                            String user = br.readLine();
-                            System.out.println(user);
-                            User otherUser = userDatabase.findUser(user);
-                            int dmIndex = -1;
-                            for (int i = 0; i < chattingWith.size(); i++) {
-                                if (chattingWith.get(i).getUsername().equals(otherUser.getUsername())) {
-                                    dmIndex = i;
-                                }
-                            }
-                            File DmFile = currUser.getDmFiles().get(dmIndex);
-                            try(BufferedReader bfr = new BufferedReader(new FileReader(DmFile))) {
-                                String message = bfr.readLine();
-                                while(message != null){
-                                    pw.println(message);
-                                    pw.flush();
-                                    message = bfr.readLine();
-                                }
-                                pw.println("END");
-                                pw.flush();
-
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                            }
-                            String msgAction = br.readLine();
-                            if (msgAction.equals("send")) {
-                                System.out.println("send");
-                                String msg = br.readLine();
-                                System.out.println(msg);
-                                TextMessage newMess = new TextMessage(msg, currUser, otherUser);
-                                currUser.senDmessage(newMess);
-                                //pw.println(DmFile);
-                            } else if (msgAction.equals("delete")) {
-                                String msg = br.readLine();
-                                currUser.deleteMessage(new TextMessage(msg, currUser, otherUser));
-                                //pw.println(DmFile);
-                            }
-                        }
-                    } else {
-//                            System.out.println(chatAction);
-                        boolean messageSent = false;
-                        while (!messageSent) {
-                            currUser = userDatabase.findUser(br.readLine()); //clears the current user sent
-                            // by client bc we already have it
-                            String otherUsername = br.readLine();
-                            User toUser = userDatabase.findUser(otherUsername);
-                            TextMessage startMess = new TextMessage("Welcome to your chat with " +
-                                    otherUsername, currUser, toUser);
-                            messageSent = currUser.senDmessage(startMess);
-
-                            if (messageSent) {
-                                userDatabase.replaceUser(currUser.getUsername(), currUser);
-                                userDatabase.replaceUser(otherUsername, toUser);
-                                pw.println("true");
-                                pw.flush();
-                            } else {
-                                pw.println("false - message failed to send"); //can add more
-                                // variations with try catches?
-                                pw.flush();
-                            }
+                    if (!chatAction.equals("Chat not found")) {
+                        BufferedReader reader = new BufferedReader(new FileReader(chatAction));
+                        String mess = reader.readLine();
+                        while (mess != null) {
+                            pw.println(mess);
+                            pw.flush();
+                            mess = reader.readLine();
                         }
                     }
+                    pw.println("END");
+                    pw.flush();
+
+                    String chatAct = br.readLine();
+                    while (!chatAct.equals("empty")) {
+                        if (chatAct.equals("delete")) {
+                            Message m = new TextMessage(br.readLine(), currUser, toUser);
+                            boolean success = currUser.deleteMessage(m); //potentially send back so as to display successful JOP?
+                            pw.println(success);
+                            pw.flush();
+                        } else if (chatAct.equals("send")) {
+                            Message m = new TextMessage(br.readLine(), currUser, toUser);
+                            boolean success = currUser.senDmessage(m);
+                            pw.println(success);
+                            pw.flush();
+                        } else { //refresh
+                            BufferedReader reader; //reinitializing reader so that we start from beginning
+                            if (chatAction.equals("Chat not found")) {
+                                reader = new BufferedReader(new FileReader(currUser.getDmFiles().getLast()));
+                            } else {
+                                reader = new BufferedReader(new FileReader(chatAction));
+                            }
+                            //sending messages to client
+                            String mess = reader.readLine();
+                            while (mess != null) {
+                                pw.println(mess);
+                                pw.flush();
+                                mess = reader.readLine();
+                            }
+                            pw.println("END");
+                            pw.flush();
+                        }
+                        chatAct = br.readLine();
+                    }
+
+
+//                    if (chatAction.equals("message existing user")) { //change phrase to actual phrase
+//                        currUser = userDatabase.findUser(br.readLine());
+//                        ArrayList<User> chattingWith = currUser.getPeopleDming();
+//                        for (User s : chattingWith) {
+//                            pw.println(s.getUsername());
+//                        }
+//                        pw.println("END");
+//                        pw.flush();
+//
+//                        if (br.readLine().equals("chat with")) {
+//                            String user = br.readLine();
+//                            System.out.println(user);
+//                            User otherUser = userDatabase.findUser(user);
+//                            int dmIndex = -1;
+//                            for (int i = 0; i < chattingWith.size(); i++) {
+//                                if (chattingWith.get(i).getUsername().equals(otherUser.getUsername())) {
+//                                    dmIndex = i;
+//                                }
+//                            }
+//                            File DmFile = currUser.getDmFiles().get(dmIndex);
+//                            try(BufferedReader bfr = new BufferedReader(new FileReader(DmFile))) {
+//                                String message = bfr.readLine();
+//                                while(message != null){
+//                                    pw.println(message);
+//                                    pw.flush();
+//                                    message = bfr.readLine();
+//                                }
+//                                pw.println("END");
+//                                pw.flush();
+//
+//                            } catch (Exception e) {
+//                                e.printStackTrace();
+//                            }
+//                            String msgAction = br.readLine();
+//                            if (msgAction.equals("send")) {
+//                                System.out.println("send");
+//                                String msg = br.readLine();
+//                                System.out.println(msg);
+//                                TextMessage newMess = new TextMessage(msg, currUser, otherUser);
+//                                currUser.senDmessage(newMess);
+//                                //pw.println(DmFile);
+//                            } else if (msgAction.equals("delete")) {
+//                                String msg = br.readLine();
+//                                currUser.deleteMessage(new TextMessage(msg, currUser, otherUser));
+//                                //pw.println(DmFile);
+//                            }
+//                        }
+//                    } else {
+////                            System.out.println(chatAction);
+//                        boolean messageSent = false;
+//                        while (!messageSent) {
+//                            currUser = userDatabase.findUser(br.readLine()); //clears the current user sent
+//                            // by client bc we already have it
+//                            String otherUsername = br.readLine();
+//                            User toUser = userDatabase.findUser(otherUsername);
+//                            TextMessage startMess = new TextMessage("Welcome to your chat with " +
+//                                    otherUsername, currUser, toUser);
+//                            messageSent = currUser.senDmessage(startMess);
+//
+//                            if (messageSent) {
+//                                userDatabase.replaceUser(currUser.getUsername(), currUser);
+//                                userDatabase.replaceUser(otherUsername, toUser);
+//                                pw.println("true");
+//                                pw.flush();
+//                            } else {
+//                                pw.println("false - message failed to send"); //can add more
+//                                // variations with try catches?
+//                                pw.flush();
+//                            }
+//                        }
+//                    }
                 }
             }
 

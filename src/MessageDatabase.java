@@ -227,6 +227,22 @@ public class MessageDatabase implements
         return "Chat not found";
     }
 
+    public static String findChat(User fromUser, User toUser) {
+        //traverse through chat ArrayList
+        ArrayList<User> currMessages = fromUser.getPeopleDming();
+        File f = null;
+        for (int i = 0; i < currMessages.size(); i++) {
+            if (currMessages.get(i).getUsername().equals(toUser.getUsername())) {
+                f = fromUser.getDmFiles().get(i);
+                break;
+            }
+        }
+        if (f != null) {
+            return f.getName();
+        }
+        return "Chat not found";
+    }
+
     //creates and starts a new chat with User user
     public boolean createChat(User user) {
         //traverse through chat ArrayList
