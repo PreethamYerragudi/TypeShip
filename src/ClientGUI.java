@@ -1419,17 +1419,23 @@ public class ClientGUI implements ClientGUIInterface {
         while (mess != null && !mess.equals("END")) {
             Message m = Message.convertToMessage(mess);
             String holder = m.getFromUser().getUsername();
+            if (holder.equals(globalUsername)) {
+                holder = "Me";
+            }
             holder += ": " + m.getMessage();
-            JLabel next = new JLabel(holder);
+            JLabel next = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" + holder + "</div></html>");
             next.setFont(new Font("Courier New", Font.PLAIN, 12));
             next.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
             next.setAlignmentX(Component.CENTER_ALIGNMENT);
             if (m.getFromUser().getUsername().equals(globalUsername)) {
-                next.setBackground(Color.black);
+                next.setBackground(new Color(0x6A9490));
+                next.setForeground(Color.white);
+                next.setOpaque(true);
             } else {
-                next.setBackground(Color.green);
+                next.setBackground(new Color(0x98A681));
+                next.setForeground(Color.white);
+                next.setOpaque(true);
             }
-            next.setForeground(Color.white);
             msgPanel.add(next);
             mess = get();
         }
@@ -1499,7 +1505,7 @@ public class ClientGUI implements ClientGUIInterface {
                 String message = messageText.getText();
                 //adds stuff to screen
                 JLabel txt = new JLabel();
-                txt.setText("<html> <div style=\"width: 280px;\">" + "Me: " + message + "<hr></div></html>");
+                txt.setText("<html> <div style=\"width: 280px; text-align: center\">" + "Me: " + message + "</div></html>");
                 txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                 txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                 txt.setBackground(new Color(0x6A9490));
@@ -1616,19 +1622,32 @@ public class ClientGUI implements ClientGUIInterface {
 
                 msgPanel.removeAll(); //clear message panel
 
+                JLabel begin = new JLabel("Welcome to chat!");
+                begin.setFont(new Font("Courier New", Font.PLAIN, 12));
+                begin.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
+                begin.setAlignmentX(Component.CENTER_ALIGNMENT);
+                begin.setForeground(Color.white);
+                msgPanel.add(begin);
+
                 for (Message m : messages) {
                     String text = m.getFromUser().getUsername();
+                    if (text.equals(globalUsername)) {
+                        text = "Me";
+                    }
                     text += ": " + m.getMessage();
-                    JLabel txt = new JLabel(text);
+                    JLabel txt = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" + text + "</div></html>");
                     txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                     txt.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
                     txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                     if (m.getFromUser().getUsername().equals(globalUsername)) {
-                        txt.setBackground(Color.black);
+                        txt.setBackground(new Color(0x6A9490));
+                        txt.setForeground(Color.white);
+                        txt.setOpaque(true);
                     } else {
-                        txt.setBackground(Color.green);
+                        txt.setBackground(new Color(0x98A681));
+                        txt.setForeground(Color.white);
+                        txt.setOpaque(true);
                     }
-                    txt.setForeground(Color.white);
                     msgPanel.add(txt);
                 }
 
