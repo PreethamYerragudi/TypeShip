@@ -294,7 +294,8 @@ public class User implements UserInterface, Serializable {
         }
         try (PrintWriter pw = new PrintWriter(new FileWriter(f))) { // overwrites what is already in the file
             for (Message m : messages) {
-                pw.print(m);
+                pw.println(m);
+                pw.flush();
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -340,11 +341,18 @@ public class User implements UserInterface, Serializable {
     //overloaded method for the addPeopleDming, decreases complexity for the programmer so that they do not need to
     // remember whether this is a repeat addition or not
     public void addPeopleDming(User u, String filename) {
-        if (peopleDming.isEmpty() || !peopleDming.contains(u)) {
-            peopleDming.add(u);
-            File f = new File(filename);
-            DmFiles.add(f);
-            u.addPeopleDming(this, filename, true);
+        try {
+            if (peopleDming.isEmpty() || !peopleDming.contains(u)) {
+                peopleDming.add(u);
+                File f = new File(filename);
+                boolean isFileCreated = f.createNewFile();
+                System.out.println(f.getAbsolutePath());
+                DmFiles.add(f);
+                u.addPeopleDming(this, filename, true);
+            }
+        } catch (IOException e) {
+            System.out.println("file creation failed");
+            e.printStackTrace();
         }
     }
 
