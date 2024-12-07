@@ -4,14 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-<<<<<<< HEAD
-    <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="">
+    <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="cleaning up code">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainUserDatabase.txt" beforeDir="false" afterPath="$PROJECT_DIR$/mainUserDatabase.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/ClientGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ClientGUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
     </list>
-=======
-    <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="" />
->>>>>>> 3cfaa6be2f8e757e3e3305b48bbf36609b5e0a95
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -59,7 +59,7 @@
     "Application.UserDatabase.executor": "Run",
     "JUnit.RunUserDatabaseTest.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Messaging__GUI",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -74,9 +74,9 @@
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.Unnamed">
-    <configuration name="Client" type="Application" factoryName="Application" singleton="false" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="Client" />
+  <component name="RunManager" selected="Application.ClientGUI">
+    <configuration name="ClientGUI" type="Application" factoryName="Application" singleton="false">
+      <option name="MAIN_CLASS_NAME" value="ClientGUI" />
       <module name="CS180-TeamProject" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -84,13 +84,6 @@
     </configuration>
     <configuration name="Server" type="Application" factoryName="Application" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="Server" />
-      <module name="CS180-TeamProject" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Unnamed" type="Application" factoryName="Application" singleton="false" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="ClientGUI" />
       <module name="CS180-TeamProject" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -110,8 +103,7 @@
       </method>
     </configuration>
     <list>
-      <item itemvalue="Application.Client" />
-      <item itemvalue="Application.Unnamed" />
+      <item itemvalue="Application.ClientGUI" />
       <item itemvalue="Application.Server" />
     </list>
   </component>
@@ -140,9 +132,30 @@
       <workItem from="1733504497863" duration="180000" />
       <workItem from="1733504840647" duration="4585000" />
     </task>
+    <task id="LOCAL-00001" summary="cleaning up code">
+      <option name="closed" value="true" />
+      <created>1733520378920</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1733520378920</updated>
+    </task>
+    <task id="LOCAL-00002" summary="cleaning up code">
+      <option name="closed" value="true" />
+      <created>1733522365789</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1733522365789</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="cleaning up code" />
+    <option name="LAST_COMMIT_MESSAGE" value="cleaning up code" />
   </component>
 </project>

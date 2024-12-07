@@ -222,7 +222,6 @@ public class User implements UserInterface, Serializable {
 
     // this sends Message message parameter to the toUser and writes it into the Dm File. returns true if successful
     public boolean senDmessage(Message message) {
-        System.out.println("hello");
         int index = -1;
         File f;
         User toUser = message.getToUser();
