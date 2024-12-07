@@ -145,13 +145,21 @@ public class Server implements Runnable, ServerInterface {
                 } else if (action.equals("search user")) {
                     System.out.println("Searching user");
                     String searchedString = br.readLine();
-                    while (searchedString == null) {
-                        searchedString = br.readLine();
-                    }
-                    for (User u : userDatabase.getAllUsers()) {
-                        if (u.getUsername().contains(searchedString)) {
+                    System.out.println("searching for:" + searchedString);
+                    while(searchedString == null) {searchedString = br.readLine();}
+
+                    if (searchedString.equals("search user")) {
+                        for (User u: userDatabase.getAllUsers()) {
+                            System.out.println("prayers");
                             pw.println(u.getUsername());
-                            pw.flush();
+                        }
+                    } else {
+                        for(User u: userDatabase.getAllUsers()){
+                            System.out.println("here:" + u.getUsername());
+                            if (u.getUsername().contains(searchedString)) {
+                                System.out.println("here");
+                                pw.println(u.getUsername());
+                            }
                         }
                     }
                     pw.println("END");
@@ -275,6 +283,18 @@ public class Server implements Runnable, ServerInterface {
                             userDatabase.replaceUser(currUser.getUsername(), currUser);
                             userDatabase.replaceUser(blockedUser.getUsername(), blockedUser);
                         }
+                    }
+                } else if (action.equals("get current chats")) {
+                    String username = br.readLine();
+                    while (username == null) {username = br.readLine();}
+                    User currUser = userDatabase.findUser(username);
+                    if (currUser != null) {
+                        ArrayList<User> chattingWith = currUser.getPeopleDming();
+                        for (User s : chattingWith) {
+                            pw.println(s.getUsername());
+                        }
+                        pw.println("END");
+                        pw.flush();
                     }
                 } else if (action.equals("chat with users")) {
 

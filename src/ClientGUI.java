@@ -434,7 +434,7 @@ public class ClientGUI implements ClientGUIInterface {
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
 
         String friendReqName = get();
-        while (!friendReqName.equals("END")) {
+        while (friendReqName != null && !friendReqName.equals("END")) {
             requestNames.add(friendReqName);
             friendReqName = get();
         }
@@ -757,7 +757,7 @@ public class ClientGUI implements ClientGUIInterface {
         ArrayList<String> blockedNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
 
         String blockedName = get();
-        while (!blockedName.equals("END")) {
+        while (blockedName != null && !blockedName.equals("END")) {
             blockedNames.add(blockedName);
             blockedName = get();
         }
@@ -963,7 +963,6 @@ public class ClientGUI implements ClientGUIInterface {
         enterSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                send("search user");
                 searchedString = searchUsers.getText();
                 frame.remove(scrPane);
                 searchRes = refreshSearches(searchedString);
@@ -981,18 +980,31 @@ public class ClientGUI implements ClientGUIInterface {
         cancelSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                stopSearch = true;
+                searchUsers.setText("");
+                searchedString = searchUsers.getText();
+                frame.remove(scrPane);
+                searchRes = refreshSearches(searchedString);
+                scrPane = new JScrollPane(searchRes);
+                searchRes.setBackground(Color.decode("#667580"));
+                scrPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+                scrPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+                scrPane.setPreferredSize(new Dimension(393, 500));
+                frame.add(scrPane, BorderLayout.SOUTH);
+                frame.setVisible(true);
+                refreshButton = false;
             }
         });
     }
 
 
     public static JPanel refreshSearches(String user) {
-        ArrayList<String> searchedUsers = new ArrayList<>();
-        System.out.println(user);
+        send("search user");
         send(user);
+
+        ArrayList<String> searchedUsers = new ArrayList<>();
+        System.out.println("refresh Search");
         String potentialUsers = get();
-        while (!potentialUsers.equals("END")) {
+        while(potentialUsers != null && !potentialUsers.equals("END")) {
             System.out.println(potentialUsers);
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
@@ -1000,6 +1012,8 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
+
+
 
 
         for (int i = 0; i < searchedUsers.size(); i++) {
@@ -1132,27 +1146,20 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
     public static JScrollPane getCurrentChats() {
-
+        send("get current chats");
+        send(globalUsername);
 
         ArrayList<String> allCurrChats = new ArrayList<>(); //LIST OF ALL CURRENT CHAT USERNAMES
+
         allCurrChats.add("Bob");
         allCurrChats.add("Reginald");
         allCurrChats.add("Steve");
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
+
+//        String chat = get();
+//        while(chat != null && !chat.equals("END")) {
+//            allCurrChats.add(chat);
+//            chat = get();
+//        }
 
 
         ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
@@ -1411,7 +1418,7 @@ public class ClientGUI implements ClientGUIInterface {
 
 
         String mess = get();
-        while (!mess.equals("END")) {
+        while (mess != null && !mess.equals("END")) {
             Message m = Message.convertToMessage(mess);
             String holder = m.getFromUser().getUsername();
             holder += ": " + m.getMessage();
@@ -1603,7 +1610,7 @@ public class ClientGUI implements ClientGUIInterface {
                 pw.flush();
                 ArrayList<Message> messages = new ArrayList<Message>();
                 String mess = get();
-                while (!mess.equals("END")) {
+                while(mess != null && !mess.equals("END")) {
                     Message m = Message.convertToMessage(mess);
                     messages.add(m);
                     mess = get();
