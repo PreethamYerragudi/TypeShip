@@ -287,6 +287,7 @@ public class Server implements Runnable, ServerInterface {
                 } else if (action.equals("get current chats")) {
                     String username = br.readLine();
                     while (username == null) {username = br.readLine();}
+                    System.out.println(username);
                     User currUser = userDatabase.findUser(username);
                     if (currUser != null) {
                         ArrayList<User> chattingWith = currUser.getPeopleDming();
@@ -301,18 +302,25 @@ public class Server implements Runnable, ServerInterface {
                     User currUser = userDatabase.findUser(br.readLine());
                     User toUser = userDatabase.findUser(br.readLine());
 
+//                    String chatAction = currUser.findingChatWith(toUser);
                     String chatAction = MessageDatabase.findChat(currUser, toUser);
-                    System.out.println(chatAction);
 
-                    if (!chatAction.equals("Chat not found")) {
-                        BufferedReader reader = new BufferedReader(new FileReader(chatAction));
-                        String mess = reader.readLine();
-                        while (mess != null) {
-                            pw.println(mess);
-                            pw.flush();
-                            mess = reader.readLine();
-                        }
+                    if (chatAction.equals("Chat not found")) {
+                        currUser.addPeopleDming(toUser, currUser.getUsername() + "&" +
+                                toUser.getUsername() + "-DMFile.txt");
+                        toUser.addPeopleDming(currUser, toUser.getUsername() +
+                                "&" + currUser.getUsername() + "-DMFile.txt");
+                        chatAction = MessageDatabase.findChat(currUser, toUser);
                     }
+                    System.out.println("chat: " + chatAction);
+                    BufferedReader reader = new BufferedReader(new FileReader(chatAction));
+                    String mess = reader.readLine();
+                    while (mess != null) {
+                        pw.println(mess);
+                        pw.flush();
+                        mess = reader.readLine();
+                    }
+                    reader.close();
                     pw.println("END");
                     pw.flush();
 
@@ -329,19 +337,20 @@ public class Server implements Runnable, ServerInterface {
                             pw.println(success);
                             pw.flush();
                         } else { //refresh
-                            BufferedReader reader; //reinitializing reader so that we start from beginning
+                            //reinitializing reader so that we start from beginning
                             if (chatAction.equals("Chat not found")) {
                                 reader = new BufferedReader(new FileReader(currUser.getDmFiles().getLast()));
                             } else {
                                 reader = new BufferedReader(new FileReader(chatAction));
                             }
                             //sending messages to client
-                            String mess = reader.readLine();
-                            while (mess != null) {
-                                pw.println(mess);
+                            String mess2 = reader.readLine();
+                            while (mess2 != null) {
+                                pw.println(mess2);
                                 pw.flush();
-                                mess = reader.readLine();
+                                mess2 = reader.readLine();
                             }
+                            reader.close();
                             pw.println("END");
                             pw.flush();
                         }

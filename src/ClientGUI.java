@@ -171,11 +171,11 @@ public class ClientGUI implements ClientGUIInterface {
                 send(username.getText());
                 send(password.getText());
                 if (Boolean.parseBoolean(get())) {
+                    globalUsername = username.getText();
                     frame.dispose();
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                    globalUsername = username.getText();
                 } else {
                     JOptionPane.showMessageDialog(frame, "Wrong Credentials");
                 }
@@ -231,11 +231,11 @@ public class ClientGUI implements ClientGUIInterface {
                 send(username.getText());
                 send(password.getText());
                 if (Boolean.parseBoolean(get())) {
+                    globalUsername = username.getText();
                     frame.dispose();
                     homepage();
                     frame.getContentPane().revalidate();
                     frame.getContentPane().repaint();
-                    globalUsername = username.getText();
                 } else {
                     JOptionPane.showMessageDialog(frame, "Username Taken");
                 }
@@ -614,7 +614,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
         String friend = get();
-        while (!friend.equals("END")) {
+        while (friend != null && !friend.equals("END")) {
             requestNames.add(friend);
             friend = get();
         }
@@ -1071,9 +1071,11 @@ public class ClientGUI implements ClientGUIInterface {
                 @Override
                 public void actionPerformed(ActionEvent e) {
 
-
                     //VIEW USER METHOD
-
+                    frame.dispose();
+                    profile(searchedUsers.get(finalI));
+                    frame.getContentPane().revalidate();
+                    frame.getContentPane().repaint();
 
                 }
             });
@@ -1151,15 +1153,11 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<String> allCurrChats = new ArrayList<>(); //LIST OF ALL CURRENT CHAT USERNAMES
 
-        allCurrChats.add("Bob");
-        allCurrChats.add("Reginald");
-        allCurrChats.add("Steve");
-
-//        String chat = get();
-//        while(chat != null && !chat.equals("END")) {
-//            allCurrChats.add(chat);
-//            chat = get();
-//        }
+        String chat = get();
+        while(chat != null && !chat.equals("END")) {
+            allCurrChats.add(chat);
+            chat = get();
+        }
 
 
         ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
@@ -1361,7 +1359,7 @@ public class ClientGUI implements ClientGUIInterface {
                 send("chat with users");
                 send(globalUsername);
                 send(usernameLocal);
-                messagingGUI();
+                messagingGUI(usernameLocal);
                 frame.getContentPane().revalidate();
                 frame.getContentPane().repaint();
             }
@@ -1387,7 +1385,7 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
 
-    public static void messagingGUI() {
+    public static void messagingGUI(String localUsername) {
         /*JFrame CREATION FOR MESSAGING*/
 
         //JFrame
@@ -1400,7 +1398,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.getContentPane().setBackground(new Color(0x667580));
 
         //HEADER JPanel
-        msgHeader(frame);
+        msgHeader(frame, localUsername);
 
         //CONTENT/TXT MSG JPanel
         msgPanel = new JPanel();
@@ -1528,7 +1526,7 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
-    public static void msgHeader(JFrame frame) {
+    public static void msgHeader(JFrame frame, String localUsername) {
         /*HEADING*/
 
         //HEADER JPanel
@@ -1579,7 +1577,7 @@ public class ClientGUI implements ClientGUIInterface {
         c.gridy = 0;
 
         //username
-        JLabel nameLabel = new JLabel("username");
+        JLabel nameLabel = new JLabel(localUsername);
         nameLabel.setFont(new Font("Courier New", Font.PLAIN, 21));
         nameLabel.setForeground(Color.WHITE);
 

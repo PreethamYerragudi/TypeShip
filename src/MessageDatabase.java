@@ -15,9 +15,9 @@ public class MessageDatabase implements
         MessageDatabaseInterface {
 
     //ArrayList containing every user
-    static ArrayList<String> userArrayList;
+    static ArrayList<String> userArrayList = new ArrayList<>();
     //ArrayList containing txt file names corresponding to chat
-    static ArrayList<String> chatArrayList;
+    static ArrayList<String> chatArrayList = new ArrayList<>();
     /***** Instantiates variables *****/
     //text file of every user
     private static String fileOfUsersIn;
@@ -41,6 +41,14 @@ public class MessageDatabase implements
     }
 
     /***** METHODS *****/
+
+    public static ArrayList<String> getUserArrayList() {
+        return userArrayList;
+    }
+
+    public static ArrayList<String> getChatArrayList() {
+        return chatArrayList;
+    }
 
     //reads fileOfUsers text file
     public boolean readAllUsers() {
@@ -266,7 +274,7 @@ public class MessageDatabase implements
             String newChattxt = currentUser + "&" + user.getUsername() + "-DMFile.txt";
 
             synchronized (gatekeeper) {
-                pw.println(currentUser + "," + user.getUsername() + "," + newChattxt);
+                pw.append(currentUser + "," + user.getUsername() + "," + newChattxt);
             }
 
             //adds to ArrayList
