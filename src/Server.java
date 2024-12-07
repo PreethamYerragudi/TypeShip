@@ -293,6 +293,7 @@ public class Server implements Runnable, ServerInterface {
                         ArrayList<User> chattingWith = currUser.getPeopleDming();
                         for (User s : chattingWith) {
                             pw.println(s.getUsername());
+                            pw.flush();
                         }
                         pw.println("END");
                         pw.flush();
@@ -308,8 +309,8 @@ public class Server implements Runnable, ServerInterface {
                     if (chatAction.equals("Chat not found")) {
                         currUser.addPeopleDming(toUser, currUser.getUsername() + "&" +
                                 toUser.getUsername() + "-DMFile.txt");
-                        toUser.addPeopleDming(currUser, toUser.getUsername() +
-                                "&" + currUser.getUsername() + "-DMFile.txt");
+//                        toUser.addPeopleDming(currUser, toUser.getUsername() +
+//                                "&" + currUser.getUsername() + "-DMFile.txt");
                         chatAction = MessageDatabase.findChat(currUser, toUser);
                     }
                     System.out.println("chat: " + chatAction);
