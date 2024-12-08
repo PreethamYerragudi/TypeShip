@@ -1,6 +1,0 @@
-hungryPanda,blocked,user
-joyfulCaterpillar,active,friend
-sereneSong,active,user
-bassMusician,active,friend
-rainbowHedgehog,blocked,user
-tinyComputer,active,user

@@ -1,3 +1,0 @@
-User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: SophiaRocks, 1234, verified = false, messageRestriction = false-> running test
-User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: SophiaRocks, 1234, verified = false, messageRestriction = false-> running test
-User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: SophiaRocks, 1234, verified = false, messageRestriction = false-> running test
