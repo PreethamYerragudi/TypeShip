@@ -34,7 +34,6 @@ public class ClientGUI implements ClientGUIInterface {
     private static JFrame frame;
     static String searchedString = "";
     static boolean refreshButton = false;
-    static boolean stopSearch = false;
     static JPanel searchRes;
     private static JScrollPane scrPane;
     private static JScrollPane scrPane2;
@@ -62,13 +61,13 @@ public class ClientGUI implements ClientGUIInterface {
         }
     }
 
-
+    //method to send a message to Server.java
     private static void send(String message) {
         pw.println(message);
         pw.flush();
     }
 
-
+    //method to read message sent from Server.java
     private static String get() {
         try {
             return bfr.readLine();
@@ -78,6 +77,7 @@ public class ClientGUI implements ClientGUIInterface {
         return null;
     }
 
+    //starting page prompting user to log in or create account
     public static void openMenu() {
         frame = new JFrame("Type Ship");
         frame.setSize(393, 852);
@@ -105,6 +105,7 @@ public class ClientGUI implements ClientGUIInterface {
         createAccountButton.setOpaque(true);
         logInButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //opens log in screen
                 send("true");
                 frame.dispose();
                 logInPage();
@@ -114,6 +115,7 @@ public class ClientGUI implements ClientGUIInterface {
         });
         createAccountButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //opens create user screen
                 send("false");
                 frame.dispose();
                 createUser();
@@ -137,7 +139,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
     }
 
-
+    //log in screen prompting for username and password
     public static void logInPage() {
         frame = new JFrame("Log In");
         frame.setSize(393, 852);
@@ -168,9 +170,12 @@ public class ClientGUI implements ClientGUIInterface {
         loginButton.setOpaque(true);
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //sends inputted username and password
+                //server checks if the username and password is correct
                 send(username.getText());
                 send(password.getText());
                 if (Boolean.parseBoolean(get())) {
+                    //if log in is successful, user is sent to homepage screen
                     globalUsername = username.getText();
                     frame.dispose();
                     homepage();
@@ -198,6 +203,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
     }
 
+    //create account screen prompting for username and password
+    //requires a re-entry of password to check that created password is the same
     public static void createUser() {
         frame = new JFrame("Create User");
         frame.setSize(393, 852);
@@ -228,9 +235,13 @@ public class ClientGUI implements ClientGUIInterface {
         loginButton.setOpaque(true);
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //sends inputted username and password
+                //server checks if the username is already taken or not
+                //if the username is taken, a JOptionPane appears
                 send(username.getText());
                 send(password.getText());
                 if (Boolean.parseBoolean(get())) {
+                    //if account creation is successful, user is sent to homepage screen
                     globalUsername = username.getText();
                     frame.dispose();
                     homepage();
@@ -258,6 +269,9 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
     }
 
+    //homepage consisting of multiple functions
+    //functionalities include: existing chats, see friends, see blocked, search, see friend requests
+    //user is taken to this screen upon successful log in
     public static void homepage() {
         frame = new JFrame();
         frame.setTitle("Homepage");
@@ -270,13 +284,11 @@ public class ClientGUI implements ClientGUIInterface {
         content.setSize(frame.getContentPane().getSize());
         content.setBackground(new Color(0x667580));
 
-
         JLabel title = new JLabel("TYPE SHIP");
         title.setBackground(new Color(0x667580));
         title.setBorder(BorderFactory.createEmptyBorder(10, 0, 25, 0));
         title.setFont(new Font("Courier New", Font.PLAIN, 50));
         title.setForeground(Color.WHITE);
-
 
         JLabel existingChatsLabel = new JLabel("Existing Chats");
         existingChatsLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
@@ -293,6 +305,8 @@ public class ClientGUI implements ClientGUIInterface {
         JButton search = new JButton("Search");
         search.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //tells server that user is searching for user
+                //calls the friendOrBlockUsersGUI which includes search functionality
                 send("search user");
                 frame.dispose();
                 friendOrBlockUsersGUI();
@@ -309,6 +323,8 @@ public class ClientGUI implements ClientGUIInterface {
         JButton seeFriends = new JButton("See Friends");
         seeFriends.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //tells server that user wants to see friends
+                //calls the FriendsListGUI
                 send("see friends");
                 frame.dispose();
                 createFriendsListGUI();
@@ -325,6 +341,8 @@ public class ClientGUI implements ClientGUIInterface {
         JButton seeBlocked = new JButton("See Blocked");
         seeBlocked.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //tells server that user wants to see blocked users
+                //calls the BlockedUsersListGUI
                 send("see blocked");
                 frame.dispose();
                 createBlockedUsersListGUI();
@@ -341,6 +359,8 @@ public class ClientGUI implements ClientGUIInterface {
         JButton friendReqs = new JButton("Friend Requests");
         friendReqs.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                //tells server that user wants to see friend requests they have
+                //calls the friendRequestsGUI
                 send("see friend requests");
                 frame.dispose();
                 createFriendRequestsGUI();
@@ -370,7 +390,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
     }
 
-
+    //shows the friends requests of the current user
+    //client sends over the username of the current user
     public static void createFriendRequestsGUI() {
         send(globalUsername);
         frame = new JFrame("Friend Requests");
@@ -395,6 +416,8 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setFont(new Font("Courier New", Font.BOLD, 21));
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
+
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("empty");
@@ -424,15 +447,9 @@ public class ClientGUI implements ClientGUIInterface {
 
         frame.getContentPane().add(emptySpace);
 
-
-        //frame.getContentPane().add();
-
-
-        //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
-
-
         ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
 
+        //receives from server all the present friend requests
         String friendReqName = get();
         while (friendReqName != null && !friendReqName.equals("END")) {
             requestNames.add(friendReqName);
@@ -448,11 +465,11 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
+        int numFriendReqs = requestNames.size();
 
         ArrayList<JPanel> requests = new ArrayList<>();
 
-
+        //displays all friend requests
         for (int i = 0; i < numFriendReqs; i++) {
 
 
@@ -479,6 +496,7 @@ public class ClientGUI implements ClientGUIInterface {
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //accepts the friend request
                     acceptRequest(friendName.getText());
                 }
             });
@@ -495,6 +513,7 @@ public class ClientGUI implements ClientGUIInterface {
             reject.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //rejects the friend request
                     rejectRequest(friendName.getText());
                 }
             });
@@ -529,18 +548,21 @@ public class ClientGUI implements ClientGUIInterface {
 
     }
 
-
+    //tells the server that the friend request was accepted
+    //JOptionPane shows user that the request was accepted
     public static void acceptRequest(String friendName) {
         send("accept");
         send(friendName);
-        JOptionPane.showMessageDialog(frame, friendName + " Accepted", "Accepted", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(frame, friendName + " Accepted", "Accepted",
+                JOptionPane.INFORMATION_MESSAGE);
         frame.dispose();
         homepage();
         frame.getContentPane().revalidate();
         frame.getContentPane().repaint();
     }
 
-
+    //tells the server that the friend request was rejected
+    //JOptionPane shows user that the request was rejected
     public static void rejectRequest(String friendName) {
         send("reject");
         send(friendName);
@@ -551,7 +573,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.getContentPane().repaint();
     }
 
-
+    //shows the friends of the current user
+    //client sends over the username of the current user
     public static void createFriendsListGUI() {
         send(globalUsername);
         frame = new JFrame("Friends List");
@@ -576,6 +599,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
 
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("empty");
@@ -605,14 +629,9 @@ public class ClientGUI implements ClientGUIInterface {
 
         frame.getContentPane().add(emptySpace);
 
+        ArrayList<String> requestNames = new ArrayList<>();
 
-        //frame.getContentPane().add();
-
-
-        //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
-
-
-        ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
+        //receives all the user's friends from the server
         String friend = get();
         while (friend != null && !friend.equals("END")) {
             requestNames.add(friend);
@@ -627,8 +646,10 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.gridy = 0;
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        int numFriendReqs = requestNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
+        int numFriendReqs = requestNames.size();
         ArrayList<JPanel> requests = new ArrayList<>();
+
+        //displays all the user's friends
         for (int i = 0; i < numFriendReqs; i++) {
             JPanel currReq = new JPanel();
             currReq.setPreferredSize(new Dimension(frame.getContentPane().getWidth(), 30));
@@ -652,6 +673,7 @@ public class ClientGUI implements ClientGUIInterface {
             accept.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //takes user to the screen of the user's profile
                     viewUser();
                     frame.dispose();
                     profile(requestNames.get(finalI));
@@ -692,7 +714,8 @@ public class ClientGUI implements ClientGUIInterface {
         System.out.println("View Profile button clicked");
     }
 
-
+    //shows the blocked users for the current user
+    //client sends over the username of the current user
     public static void createBlockedUsersListGUI() {
         send(globalUsername);
         frame = new JFrame("Blocked List");
@@ -718,6 +741,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
 
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 send("empty");
@@ -747,15 +771,9 @@ public class ClientGUI implements ClientGUIInterface {
 
         frame.getContentPane().add(emptySpace);
 
+        ArrayList<String> blockedNames = new ArrayList<>();
 
-        //frame.getContentPane().add();
-
-
-        //NEED TO ENSURE NUMFRIENDREQS IS SAME AS LENGTH OF REQUESTNAMES ARRAY
-
-
-        ArrayList<String> blockedNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
-
+        //receives from the server the blocked users
         String blockedName = get();
         while (blockedName != null && !blockedName.equals("END")) {
             blockedNames.add(blockedName);
@@ -773,13 +791,13 @@ public class ClientGUI implements ClientGUIInterface {
         gbc.weightx = 1;
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        int numFriendReqs = blockedNames.size(); //NUMBER OF FRIEND REQS NEED TO GET SOMEHOW
+        int totalBlocked = blockedNames.size();
 
 
         ArrayList<JPanel> blockedPanels = new ArrayList<>();
 
-
-        for (int i = 0; i < numFriendReqs; i++) {
+        //displays the blockedUsers
+        for (int i = 0; i < totalBlocked; i++) {
 
 
             JPanel currBlocked = new JPanel();
@@ -804,6 +822,7 @@ public class ClientGUI implements ClientGUIInterface {
             unblock.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //unblocks the blocked user
                     unblockUser(friendName.getText());
                 }
             });
@@ -837,7 +856,8 @@ public class ClientGUI implements ClientGUIInterface {
 
     }
 
-
+    //tells server to unblock the user
+    //shows JOptionPane to signal unblocked and returns user to homepage
     public static void unblockUser(String blockedName) {
         System.out.println("unblock user pressed");
         send("unblock");
@@ -850,7 +870,8 @@ public class ClientGUI implements ClientGUIInterface {
         frame.getContentPane().repaint();
     }
 
-
+    //screen for users to search for users
+    //allows for user to friend, block, and/or view a profile for searched user
     public static void friendOrBlockUsersGUI() {
         frame = new JFrame("User Search");
         frame.setSize(393, 852);
@@ -877,6 +898,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
 
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
@@ -895,11 +917,9 @@ public class ClientGUI implements ClientGUIInterface {
 
         header.add(menuButton);
         header.add(titleLabel);
-//        header.add(Box.createVerticalStrut(10));
 
 
         frame.add(header, BorderLayout.NORTH);
-        ArrayList<String> searchedUsers = new ArrayList<>();//usernames of all friend requests NEED TO GET SOMEHOW
         JPanel buttons = new JPanel();
         buttons.setBackground(Color.decode("#667580"));
         buttons.setPreferredSize(new Dimension(200, 20));
@@ -963,6 +983,8 @@ public class ClientGUI implements ClientGUIInterface {
         enterSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //searches for the user with the username
+                //updates the JScrollPane
                 searchedString = searchUsers.getText();
                 frame.remove(scrPane);
                 searchRes = refreshSearches(searchedString);
@@ -980,6 +1002,7 @@ public class ClientGUI implements ClientGUIInterface {
         cancelSearch.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //cancels the search and shows all users of the program in the JScrollPane
                 searchUsers.setText("");
                 searchedString = searchUsers.getText();
                 frame.remove(scrPane);
@@ -996,26 +1019,26 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
-
+    //tells the server to search for a user
+    //sends the name of the user being searched for
     public static JPanel refreshSearches(String user) {
         send("search user");
         send(user);
 
+        //receives all potential users from the server
         ArrayList<String> searchedUsers = new ArrayList<>();
         System.out.println("refresh Search");
         String potentialUsers = get();
-        while(potentialUsers != null && !potentialUsers.equals("END")) {
+        while (potentialUsers != null && !potentialUsers.equals("END")) {
             System.out.println(potentialUsers);
             searchedUsers.add(potentialUsers);
             potentialUsers = get();
         }
 
 
-        ArrayList<JPanel> searchedResultsPanels = new ArrayList<>(); //NEED TO SET
+        ArrayList<JPanel> searchedResultsPanels = new ArrayList<>();
 
-
-
-
+        //displays search results
         for (int i = 0; i < searchedUsers.size(); i++) {
 
 
@@ -1035,6 +1058,7 @@ public class ClientGUI implements ClientGUIInterface {
             addFriend.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //sends a friend request to the selected user
                     addFriend(userName.getText());
                 }
             });
@@ -1052,6 +1076,7 @@ public class ClientGUI implements ClientGUIInterface {
             blockUser.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
+                    //blocks the user
                     blockUser(userName.getText());
                 }
             });
@@ -1070,8 +1095,7 @@ public class ClientGUI implements ClientGUIInterface {
             viewProfile.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-
-                    //VIEW USER METHOD
+                    //sends the user to the selected user's profile
                     frame.dispose();
                     profile(searchedUsers.get(finalI));
                     frame.getContentPane().revalidate();
@@ -1079,29 +1103,6 @@ public class ClientGUI implements ClientGUIInterface {
 
                 }
             });
-
-
-            viewProfile = new JButton();
-            viewProfile.setText("View");
-            viewProfile.setFont(new Font("Courier New", Font.PLAIN, 10));
-            viewProfile.setBackground(Color.decode("#D1AD82"));
-            viewProfile.setForeground(Color.black);
-            viewProfile.setOpaque(true);
-            viewProfile.setFocusPainted(false);
-            viewProfile.setBorderPainted(false);
-            viewProfile.setPreferredSize(new Dimension(70, 20));
-            viewProfile.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-
-                    frame.dispose();
-                    profile(searchedUsers.get(finalI));
-                    frame.getContentPane().revalidate();
-                    frame.getContentPane().repaint();
-
-                }
-            });
-
 
             JPanel currUserPanel = new JPanel();
             currUserPanel.setPreferredSize(new Dimension(393, 30));
@@ -1147,14 +1148,16 @@ public class ClientGUI implements ClientGUIInterface {
         return searchResults;
     }
 
+    //shows the existing chats on the homepage
     public static JScrollPane getCurrentChats() {
         send("get current chats");
         send(globalUsername);
 
         ArrayList<String> allCurrChats = new ArrayList<>(); //LIST OF ALL CURRENT CHAT USERNAMES
 
+        //receives all existing chats from the server
         String chat = get();
-        while(chat != null && !chat.equals("END")) {
+        while (chat != null && !chat.equals("END")) {
             allCurrChats.add(chat);
             chat = get();
         }
@@ -1162,7 +1165,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         ArrayList<JPanel> currChatsPanels = new ArrayList<>(); //NEED TO SET
 
-
+        //displays the existing chats
         for (int i = 0; i < allCurrChats.size(); i++) {
 
 
@@ -1182,7 +1185,7 @@ public class ClientGUI implements ClientGUIInterface {
             enterChat.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    //ADD FUNCTIONALITY TO OPEN USER'S CHAT!!!!!
+                    //opens the chat with the specified user
                     frame.dispose();
                     send("chat with users");
                     send(globalUsername);
@@ -1244,24 +1247,24 @@ public class ClientGUI implements ClientGUIInterface {
 
     }
 
-
+    //sends a friend request to a specified user
+    //JOptionPane for failure or success in sending request
     public static void addFriend(String toUsername) {
         send("friend request");
         send(globalUsername);
         send(toUsername);
         String reaction = get();
         if (reaction.equals("true")) {
-            JOptionPane.showMessageDialog(null, "Friend Request Sent to " + toUsername);
+            JOptionPane.showMessageDialog(null, "Friend Request Sent to " +
+                    toUsername);
         } else {
             JOptionPane.showMessageDialog(null, "Friend Request Failed");
         }
     }
 
-    public static void searchEntered(String x) {
-        System.out.println("Searched " + x);
-    }
-
-
+    //blocks the specified user
+    //send over information to the server to block the user
+    //JOptionPane for failure or success in blocking
     public static void blockUser(String toUsername) {
         send("blocking user");
         send(globalUsername);
@@ -1275,6 +1278,8 @@ public class ClientGUI implements ClientGUIInterface {
         System.out.println("user blocked");
     }
 
+    //displays the profile of a user with default profile pic and the user's username
+    //buttons for messaging the user, blocking, and friending
     public static void profile(String usernameLocal) {
         frame = new JFrame("Profile");
         frame.setSize(393, 852);
@@ -1295,6 +1300,7 @@ public class ClientGUI implements ClientGUIInterface {
         menuButton.setBorderPainted(false);
         menuButton.setOpaque(true);
 
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 frame.dispose();
@@ -1354,10 +1360,23 @@ public class ClientGUI implements ClientGUIInterface {
         buttonContainer.add(sendFriendRequest);
         buttonContainer.setBackground(new Color(0x445369));
 
+        sendFriendRequest.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                //sends a friend request to the user
+                //returns user to the homepage
+                frame.dispose();
+                addFriend(usernameLabel.getText());
+                homepage();
+                frame.revalidate();
+                frame.repaint();
+            }
+        });
 
         message.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //opens the chat with the specific user
                 frame.dispose();
                 send("chat with users");
                 send(globalUsername);
@@ -1371,6 +1390,8 @@ public class ClientGUI implements ClientGUIInterface {
         block.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                //blocks the user and sends over information to the server
+                //returns the user to the homepage
                 frame.dispose();
                 blockUser(usernameLabel.getText());
                 homepage();
@@ -1387,7 +1408,10 @@ public class ClientGUI implements ClientGUIInterface {
         frame.setVisible(true);
     }
 
-
+    //chat and messaging
+    //displays the chat
+    //allows users to send and delete messages
+    //refresh button to receive new/incoming messages
     public static void messagingGUI(String localUsername) {
         /*JFrame CREATION FOR MESSAGING*/
 
@@ -1417,7 +1441,7 @@ public class ClientGUI implements ClientGUIInterface {
         begin.setForeground(Color.white);
         msgPanel.add(begin);
 
-
+        //populates chat (JScrollPane) with the existing messages between the users
         String mess = get();
         while (mess != null && !mess.equals("END")) {
             Message m = Message.convertToMessage(mess);
@@ -1426,7 +1450,8 @@ public class ClientGUI implements ClientGUIInterface {
                 holder = "Me";
             }
             holder += ": " + m.getMessage();
-            JLabel next = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" + holder + "</div></html>");
+            JLabel next = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" +
+                    holder + "</div></html>");
             next.setFont(new Font("Courier New", Font.PLAIN, 12));
             next.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
             next.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -1474,6 +1499,7 @@ public class ClientGUI implements ClientGUIInterface {
         frame.getContentPane().add(footer, BorderLayout.SOUTH);
         frame.setVisible(true);
 
+        //returns to homepage
         menuButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 pw.println("empty");
@@ -1484,6 +1510,7 @@ public class ClientGUI implements ClientGUIInterface {
             }
         });
 
+        //deletes first message corresponding to the message that the user typed in the textbox
         delete.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
@@ -1503,6 +1530,7 @@ public class ClientGUI implements ClientGUIInterface {
             }
         });
 
+        //sends the message that user typed in the textbox
         send.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 String message = messageText.getText();
@@ -1535,6 +1563,7 @@ public class ClientGUI implements ClientGUIInterface {
         });
     }
 
+    //header for the messaging/chat GUI
     public static void msgHeader(JFrame frame, String localUsername) {
         /*HEADING*/
 
@@ -1610,6 +1639,7 @@ public class ClientGUI implements ClientGUIInterface {
         c.weightx = 0.05;
         heading.add(refresh, c);
 
+        //refreshes the chat to show the updated chat log
         refresh.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 //add code to reset the messaging file
@@ -1617,7 +1647,7 @@ public class ClientGUI implements ClientGUIInterface {
                 pw.flush();
                 ArrayList<Message> messages = new ArrayList<Message>();
                 String mess = get();
-                while(mess != null && !mess.equals("END")) {
+                while (mess != null && !mess.equals("END")) {
                     Message m = Message.convertToMessage(mess);
                     messages.add(m);
                     mess = get();
@@ -1638,7 +1668,8 @@ public class ClientGUI implements ClientGUIInterface {
                         text = "Me";
                     }
                     text += ": " + m.getMessage();
-                    JLabel txt = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" + text + "</div></html>");
+                    JLabel txt = new JLabel("<html> <div style=\"width: 280px; text-align: center\">" +
+                            text + "</div></html>");
                     txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                     txt.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
                     txt.setAlignmentX(Component.CENTER_ALIGNMENT);

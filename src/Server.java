@@ -53,6 +53,7 @@ public class Server implements Runnable, ServerInterface {
             while (choice == null) {
                 choice = br.readLine();
             }
+            //logging in
             boolean logIn = Boolean.parseBoolean(choice);
             if (logIn) {
                 System.out.println("Logging in");
@@ -85,6 +86,7 @@ public class Server implements Runnable, ServerInterface {
                     break;
                 }
             } else {
+                //creating an account
                 System.out.println("Creating new account");
                 String username;
                 String password;
@@ -293,6 +295,7 @@ public class Server implements Runnable, ServerInterface {
                         ArrayList<User> chattingWith = currUser.getPeopleDming();
                         for (User s : chattingWith) {
                             pw.println(s.getUsername());
+                            pw.flush();
                         }
                         pw.println("END");
                         pw.flush();
@@ -302,14 +305,11 @@ public class Server implements Runnable, ServerInterface {
                     User currUser = userDatabase.findUser(br.readLine());
                     User toUser = userDatabase.findUser(br.readLine());
 
-//                    String chatAction = currUser.findingChatWith(toUser);
                     String chatAction = MessageDatabase.findChat(currUser, toUser);
 
                     if (chatAction.equals("Chat not found")) {
                         currUser.addPeopleDming(toUser, currUser.getUsername() + "&" +
                                 toUser.getUsername() + "-DMFile.txt");
-                        toUser.addPeopleDming(currUser, toUser.getUsername() +
-                                "&" + currUser.getUsername() + "-DMFile.txt");
                         chatAction = MessageDatabase.findChat(currUser, toUser);
                     }
                     System.out.println("chat: " + chatAction);
@@ -356,79 +356,6 @@ public class Server implements Runnable, ServerInterface {
                         }
                         chatAct = br.readLine();
                     }
-
-
-//                    if (chatAction.equals("message existing user")) { //change phrase to actual phrase
-//                        currUser = userDatabase.findUser(br.readLine());
-//                        ArrayList<User> chattingWith = currUser.getPeopleDming();
-//                        for (User s : chattingWith) {
-//                            pw.println(s.getUsername());
-//                        }
-//                        pw.println("END");
-//                        pw.flush();
-//
-//                        if (br.readLine().equals("chat with")) {
-//                            String user = br.readLine();
-//                            System.out.println(user);
-//                            User otherUser = userDatabase.findUser(user);
-//                            int dmIndex = -1;
-//                            for (int i = 0; i < chattingWith.size(); i++) {
-//                                if (chattingWith.get(i).getUsername().equals(otherUser.getUsername())) {
-//                                    dmIndex = i;
-//                                }
-//                            }
-//                            File DmFile = currUser.getDmFiles().get(dmIndex);
-//                            try(BufferedReader bfr = new BufferedReader(new FileReader(DmFile))) {
-//                                String message = bfr.readLine();
-//                                while(message != null){
-//                                    pw.println(message);
-//                                    pw.flush();
-//                                    message = bfr.readLine();
-//                                }
-//                                pw.println("END");
-//                                pw.flush();
-//
-//                            } catch (Exception e) {
-//                                e.printStackTrace();
-//                            }
-//                            String msgAction = br.readLine();
-//                            if (msgAction.equals("send")) {
-//                                System.out.println("send");
-//                                String msg = br.readLine();
-//                                System.out.println(msg);
-//                                TextMessage newMess = new TextMessage(msg, currUser, otherUser);
-//                                currUser.senDmessage(newMess);
-//                                //pw.println(DmFile);
-//                            } else if (msgAction.equals("delete")) {
-//                                String msg = br.readLine();
-//                                currUser.deleteMessage(new TextMessage(msg, currUser, otherUser));
-//                                //pw.println(DmFile);
-//                            }
-//                        }
-//                    } else {
-////                            System.out.println(chatAction);
-//                        boolean messageSent = false;
-//                        while (!messageSent) {
-//                            currUser = userDatabase.findUser(br.readLine()); //clears the current user sent
-//                            // by client bc we already have it
-//                            String otherUsername = br.readLine();
-//                            User toUser = userDatabase.findUser(otherUsername);
-//                            TextMessage startMess = new TextMessage("Welcome to your chat with " +
-//                                    otherUsername, currUser, toUser);
-//                            messageSent = currUser.senDmessage(startMess);
-//
-//                            if (messageSent) {
-//                                userDatabase.replaceUser(currUser.getUsername(), currUser);
-//                                userDatabase.replaceUser(otherUsername, toUser);
-//                                pw.println("true");
-//                                pw.flush();
-//                            } else {
-//                                pw.println("false - message failed to send"); //can add more
-//                                // variations with try catches?
-//                                pw.flush();
-//                            }
-//                        }
-//                    }
                 }
             }
 
