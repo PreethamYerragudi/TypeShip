@@ -1694,4 +1694,6 @@ public class ClientGUI implements ClientGUIInterface {
         //HEADING JPanel
         heading.setPreferredSize(new Dimension(383, 50));
         heading.setBackground(new Color(0x445369));
-        newFram
+        newFrame.getContentPane().add(heading, BorderLayout.NORTH);
+    }
+}

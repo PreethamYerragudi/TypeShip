@@ -322,3 +322,4 @@ public class TestCaseUser {
         String expected = "User: PurduePete, BoilerUp!, verified = false, messageRestriction = true";
         assertEquals("Make sure toString returns correct value!", pete.toString(), expected);
     }
+}
