@@ -1566,7 +1566,7 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
     //header for the messaging/chat GUI
-    public static void msgHeader(JFrame frame, String localUsername) {
+    public static void msgHeader(JFrame newFrame, String localUsername) {
         /*HEADING*/
 
         //HEADER JPanel
@@ -1694,6 +1694,6 @@ public class ClientGUI implements ClientGUIInterface {
         //HEADING JPanel
         heading.setPreferredSize(new Dimension(383, 50));
         heading.setBackground(new Color(0x445369));
-        frame.getContentPane().add(heading, BorderLayout.NORTH);
+        newFrame.getContentPane().add(heading, BorderLayout.NORTH);
     }
 }

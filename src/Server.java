@@ -365,9 +365,4 @@ public class Server implements Runnable, ServerInterface {
 
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, e.getMessage(), "Error",
-                    JOptionPane.ERROR_MESSAGE);
-            e.printStackTrace();
-        }
-
-    }
-}
+  

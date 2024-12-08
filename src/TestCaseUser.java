@@ -205,7 +205,7 @@ public class TestCaseUser {
         actualOutput = lines.get(lines.size() - 1);
         System.out.println(actualOutput);
 
-        assertEquals("Make sure sendMessage is writing correctly to the file!", input.toString()+"\n", actualOutput);
+        assertEquals("Make sure sendMessage is writing correctly to the file!", input.toString() + "\n", actualOutput);
         //this will throw error if run multiple times & the files containing the DMs are not deleted before running
         // every subsequent time
 
