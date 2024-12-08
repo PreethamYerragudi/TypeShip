@@ -5,7 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="24cf6ba2-1b9f-4cd1-ad69-2aef631437a4" name="Changes" comment="cleaning up code">
-      <change beforePath="$PROJECT_DIR$/src/ClientGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/ClientGUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Server.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/User.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/UserDatabase.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/UserDatabase.java" afterDir="false" />
@@ -134,7 +134,7 @@
       <workItem from="1733416173853" duration="13214000" />
       <workItem from="1733504497863" duration="180000" />
       <workItem from="1733504840647" duration="4585000" />
-      <workItem from="1733693054074" duration="2879000" />
+      <workItem from="1733693054074" duration="4140000" />
     </task>
     <task id="LOCAL-00001" summary="cleaning up code">
       <option name="closed" value="true" />
@@ -158,4 +158,8 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="VcsMa
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="cleaning up code" />
+    <option name="LAST_COMMIT_MESSAGE" value="cleaning up code" />
+  </component>
+</project>

@@ -19,8 +19,9 @@ import java.util.ArrayList;
 
 public class Client implements ClientInterface {
     private static final String[] USER_OPTIONS = {"Log in to Existing User", "Create New User"};
-    private static final String[] USER_ACTIONS = {"Search Users", "Add Friend", "Block User",
-            "Chat with Users", "See Friend Requests", "See Friends", "See Blocked Users"};
+    private static final String[] USER_ACTIONS =
+            {"Search Users", "Add Friend", "Block User", "Chat with Users",
+                    "See Friend Requests", "See Friends", "See Blocked Users"};
     private static final String[] CHAT_OPTIONS = {"Message Existing Chat", "Start New Chat"};
     private static final String[] MESSAGE_OPTIONS = {"Send", "Delete"};
     private static String currentUser;
