@@ -204,7 +204,6 @@ public class ClientGUI implements ClientGUIInterface {
     }
 
     //create account screen prompting for username and password
-    //requires a re-entry of password to check that created password is the same
     public static void createUser() {
         frame = new JFrame("Create User");
         frame.setSize(393, 852);
