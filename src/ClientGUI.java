@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.border.LineBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -446,7 +445,7 @@ public class ClientGUI implements ClientGUIInterface {
 
         frame.getContentPane().add(emptySpace);
 
-        ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests NEED TO GET SOMEHOW
+        ArrayList<String> requestNames = new ArrayList<>(); //usernames of all friend requests
 
         //receives from server all the present friend requests
         String friendReqName = get();
@@ -565,7 +564,8 @@ public class ClientGUI implements ClientGUIInterface {
     public static void rejectRequest(String friendName) {
         send("reject");
         send(friendName);
-        JOptionPane.showMessageDialog(frame, friendName + " Rejected", "Rejected", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(frame, friendName + " Rejected", "Rejected",
+                JOptionPane.ERROR_MESSAGE);
         frame.dispose();
         homepage();
         frame.getContentPane().revalidate();
@@ -1535,7 +1535,8 @@ public class ClientGUI implements ClientGUIInterface {
                 String message = messageText.getText();
                 //adds stuff to screen
                 JLabel txt = new JLabel();
-                txt.setText("<html> <div style=\"width: 280px; text-align: center\">" + "Me: " + message + "</div></html>");
+                txt.setText("<html> <div style=\"width: 280px; text-align: center\">" + "Me: " +
+                        message + "</div></html>");
                 txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                 txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                 txt.setBackground(new Color(0x6A9490));
@@ -1636,12 +1637,12 @@ public class ClientGUI implements ClientGUIInterface {
         c.gridx = 3;
         c.gridy = 0;
         c.weightx = 0.05;
-        heading.add(refresh, c);
+        heading.add(refresh, c); //adds refresh button on the upper lefthand side
 
         //refreshes the chat to show the updated chat log
         refresh.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                //add code to reset the messaging file
+                //code to reset the messaging file
                 pw.println("refresh");
                 pw.flush();
                 ArrayList<Message> messages = new ArrayList<Message>();
