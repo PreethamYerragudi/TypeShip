@@ -120,7 +120,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
             return; // Exit the method if file is empty
         }
         try (ObjectInputStream br = new
-        ObjectInputStream(new FileInputStream(file.getName()))) {
+                ObjectInputStream(new FileInputStream(file.getName()))) {
             allUsers.clear();
             synchronized (fileLock) {
                 User user;
@@ -139,9 +139,6 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
             e.printStackTrace();
         }
     }
-
-
-
 
 
     public void readUsers(String filename) {
@@ -338,7 +335,7 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
 
     }
 
-    public boolean replaceUser(String username, User user){
+    public boolean replaceUser(String username, User user) {
         synchronized (mainLock) {
             for (int i = 0; i < allUsers.size(); i++) {
                 if (allUsers.get(i).getUsername().equals(username)) {

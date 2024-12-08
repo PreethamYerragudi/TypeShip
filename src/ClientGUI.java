@@ -1523,7 +1523,8 @@ public class ClientGUI implements ClientGUIInterface {
                     JOptionPane.showMessageDialog(null, "Message deleted successfully!",
                             "Success", JOptionPane.INFORMATION_MESSAGE);
                 } else {
-                    JOptionPane.showMessageDialog(null, "Error encountered when deleting message",
+                    JOptionPane.showMessageDialog(null,
+                            "Error encountered when deleting message",
                             "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
@@ -1535,7 +1536,8 @@ public class ClientGUI implements ClientGUIInterface {
                 String message = messageText.getText();
                 //adds stuff to screen
                 JLabel txt = new JLabel();
-                txt.setText("<html> <div style=\"width: 280px; text-align: center\">" + "Me: " + message + "</div></html>");
+                txt.setText("<html> <div style=\"width: 280px; text-align: center\">" +
+                        "Me: " + message + "</div></html>");
                 txt.setFont(new Font("Courier New", Font.PLAIN, 12));
                 txt.setAlignmentX(Component.CENTER_ALIGNMENT);
                 txt.setBackground(new Color(0x6A9490));
@@ -1555,7 +1557,8 @@ public class ClientGUI implements ClientGUIInterface {
                     JOptionPane.showMessageDialog(null, "Message sent successfully!",
                             "Success", JOptionPane.INFORMATION_MESSAGE);
                 } else {
-                    JOptionPane.showMessageDialog(null, "Error encountered when sending message",
+                    JOptionPane.showMessageDialog(null,
+                            "Error encountered when sending message",
                             "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }

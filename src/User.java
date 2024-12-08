@@ -210,9 +210,9 @@ public class User implements UserInterface, Serializable {
         return blocked.remove(u);
     }
 
-    public boolean removeFriendRequest(String username) {
+    public boolean removeFriendRequest(String friendUsername) {
         for (int i = 0; i < friendRequests.size(); i++) {
-            if (friendRequests.get(i).getUsername().equals(username)) {
+            if (friendRequests.get(i).getUsername().equals(friendUsername)) {
                 friendRequests.remove(i);
                 return true;
             }

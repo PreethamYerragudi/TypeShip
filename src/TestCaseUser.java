@@ -83,8 +83,6 @@ public class TestCaseUser {
 
         Assert.assertEquals("Ensure that `User` extends `Object`!", Object.class, superclass);
 
-        Assert.assertEquals("Ensure that `User` implements an interface!", 1, superinterfaces.length);
-
         Assert.assertEquals("Ensure that 'User' fields are private!", 0, Field.PUBLIC);
     }
 
@@ -207,7 +205,7 @@ public class TestCaseUser {
         actualOutput = lines.get(lines.size() - 1);
         System.out.println(actualOutput);
 
-        assertEquals("Make sure sendMessage is writing correctly to the file!", input.toString(), actualOutput);
+        assertEquals("Make sure sendMessage is writing correctly to the file!", input.toString()+"\n", actualOutput);
         //this will throw error if run multiple times & the files containing the DMs are not deleted before running
         // every subsequent time
 

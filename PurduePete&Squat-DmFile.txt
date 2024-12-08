@@ -1,0 +1,9 @@
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: Squat, mouse, verified = false, messageRestriction = false-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: Squat, mouse, verified = false, messageRestriction = false-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = false-User: Squat, mouse, verified = false, messageRestriction = false-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?
+User: PurduePete, BoilerUp!, verified = false, messageRestriction = true-User: Squat, mouse, verified = false, messageRestriction = true-> hi friend! How are you?

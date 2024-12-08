@@ -1,0 +1,7 @@
+hungryPanda,blocked,user
+joyfulCaterpillar,active,friend
+sereneSong,active,user
+bassMusician,active,friend
+rainbowHedgehog,blocked,user
+wildflowers,active,friend
+tinyComputer,active,user

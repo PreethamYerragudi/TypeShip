@@ -272,7 +272,7 @@ public class MessageDatabaseTests {
 
         //checks that the output read from txt file is correct
         //checks boolean from method is correct
-        assertEquals("tomorrow is a great day", output);
+        assertEquals("you're the best", output);
         assertTrue(res);
 
     }

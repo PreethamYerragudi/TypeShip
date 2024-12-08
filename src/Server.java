@@ -148,15 +148,17 @@ public class Server implements Runnable, ServerInterface {
                     System.out.println("Searching user");
                     String searchedString = br.readLine();
                     System.out.println("searching for:" + searchedString);
-                    while(searchedString == null) {searchedString = br.readLine();}
+                    while (searchedString == null) {
+                        searchedString = br.readLine();
+                    }
 
                     if (searchedString.equals("search user")) {
-                        for (User u: userDatabase.getAllUsers()) {
+                        for (User u : userDatabase.getAllUsers()) {
                             System.out.println("prayers");
                             pw.println(u.getUsername());
                         }
                     } else {
-                        for(User u: userDatabase.getAllUsers()){
+                        for (User u : userDatabase.getAllUsers()) {
                             System.out.println("here:" + u.getUsername());
                             if (u.getUsername().contains(searchedString)) {
                                 System.out.println("here");
@@ -288,7 +290,9 @@ public class Server implements Runnable, ServerInterface {
                     }
                 } else if (action.equals("get current chats")) {
                     String username = br.readLine();
-                    while (username == null) {username = br.readLine();}
+                    while (username == null) {
+                        username = br.readLine();
+                    }
                     System.out.println(username);
                     User currUser = userDatabase.findUser(username);
                     if (currUser != null) {
