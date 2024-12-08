@@ -18,7 +18,7 @@ public class User implements UserInterface, Serializable {
     private final ArrayList<User> friendRequests;
     private final ArrayList<User> blocked; // an arraylist of blocked Users
     private final ArrayList<User> peopleDming; // an arraylist of Users with whom the current User has Dm'd with
-    private final ArrayList<File> DmFiles; // a parallel arraylist of file names that correspond with Users the
+    private final ArrayList<File> dmFiles; // a parallel arraylist of file names that correspond with Users the
     // the current User has previously Dm'd
     private String username; // username of the User
     private String password; // password of the User
@@ -36,7 +36,7 @@ public class User implements UserInterface, Serializable {
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
         this.peopleDming = new ArrayList<User>();
-        this.DmFiles = new ArrayList<File>();
+        this.dmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.verified = false;
         this.messageRestriction = false;
@@ -55,7 +55,7 @@ public class User implements UserInterface, Serializable {
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
         this.peopleDming = new ArrayList<User>();
-        this.DmFiles = new ArrayList<File>();
+        this.dmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
@@ -71,7 +71,7 @@ public class User implements UserInterface, Serializable {
         this.friends = new ArrayList<User>();
         this.blocked = new ArrayList<User>();
         this.peopleDming = new ArrayList<User>();
-        this.DmFiles = new ArrayList<File>();
+        this.dmFiles = new ArrayList<File>();
         this.friendRequests = new ArrayList<>();
         this.pfpLocation = null;
     }
@@ -243,7 +243,7 @@ public class User implements UserInterface, Serializable {
             index = peopleDming.indexOf(toUser);
         }
         // sets the Dm file
-        f = DmFiles.get(index);
+        f = dmFiles.get(index);
         System.out.println(f.getAbsolutePath());
         //Now, we print the message toString to the filename
         try (PrintWriter pw = new PrintWriter(new FileOutputStream(f, true))) {
@@ -265,7 +265,7 @@ public class User implements UserInterface, Serializable {
         if (peopleDming.isEmpty() || !peopleDming.contains(toUser)) {
             return false;
         } else {
-            f = DmFiles.get(peopleDming.indexOf(toUser));
+            f = dmFiles.get(peopleDming.indexOf(toUser));
         }
         // reading messages from Dm file
         try (BufferedReader bfr = new BufferedReader(new FileReader(f))) {
@@ -312,7 +312,7 @@ public class User implements UserInterface, Serializable {
 
     // returns ArrayList of the user files
     public ArrayList<File> getDmFiles() {
-        return DmFiles;
+        return dmFiles;
     }
 
     // adds User u to the peopleDming ArrayList. Additionally, adds the filename to the parallel ArrayList DmFiles.
@@ -328,12 +328,12 @@ public class User implements UserInterface, Serializable {
         if ((peopleDming.isEmpty() || !peopleDming.contains(u)) && !repeat) {
             peopleDming.add(u);
             File f = new File(filename);
-            DmFiles.add(f);
+            dmFiles.add(f);
             u.addPeopleDming(this, filename, true);
         } else if (peopleDming.isEmpty() || !peopleDming.contains(u)) {
             peopleDming.add(u);
             File f = new File(filename);
-            DmFiles.add(f);
+            dmFiles.add(f);
         }
         return true;
     }
@@ -347,7 +347,7 @@ public class User implements UserInterface, Serializable {
                 File f = new File(filename);
                 boolean isFileCreated = f.createNewFile();
                 System.out.println(f.getAbsolutePath());
-                DmFiles.add(f);
+                dmFiles.add(f);
                 u.addPeopleDming(this, filename, true);
             }
         } catch (IOException e) {
