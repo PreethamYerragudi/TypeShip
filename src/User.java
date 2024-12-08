@@ -384,4 +384,6 @@ public class User implements UserInterface, Serializable {
         if (give.endsWith(", ")) {
             give = give.substring(0, give.length() - 2);
         }
-        return gi
+        return give;
+    }
+}

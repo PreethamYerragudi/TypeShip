@@ -346,4 +346,6 @@ public class UserDatabase implements UserDatabaseInterface, Serializable {
             }
         }
         return false;
-  
+    }
+
+}
